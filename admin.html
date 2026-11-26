@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>FinControl Admin v2.37 Pro</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class'}</script>
+<style>body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}</style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+
+<!-- LOGIN -->
+<div id="loginBox" class="min-h-screen flex items-center justify-center p-4">
+  <form id="loginForm" class="bg-white w-full max-w-sm rounded-3xl shadow-xl p-8 space-y-4">
+    <div class="text-center">
+      <h1 class="text-xl font-extrabold">FinControl <span class="text-indigo-600">Admin</span></h1>
+      <p class="text-xs text-slate-400 mt-1">v2.37 Pro · acesso restrito ao administrador</p>
+    </div>
+    <div><label class="block text-xs font-semibold text-slate-500 mb-1" for="lEmail">E-mail</label><input id="lEmail" type="email" required autocomplete="username" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50"></div>
+    <div><label class="block text-xs font-semibold text-slate-500 mb-1" for="lPass">Senha</label><input id="lPass" type="password" required autocomplete="current-password" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50"></div>
+    <p id="lErr" class="hidden text-xs text-rose-600 font-semibold"></p>
+    <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl text-sm">Entrar</button>
+  </form>
+</div>
+
+<!-- PAINEL -->
+<div id="panel" class="hidden max-w-6xl mx-auto p-4 sm:p-6 space-y-5">
+  <header class="flex flex-wrap items-center justify-between gap-3">
+    <div><h1 class="text-xl font-extrabold">FinControl <span class="text-indigo-600">Admin</span> <span class="text-xs font-semibold text-slate-400">v2.37 Pro</span></h1><p class="text-xs text-slate-500">Usuários, acessos e licenças</p></div>
+    <div class="flex gap-2">
+      <button id="btnNew" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-xs font-bold">+ Novo usuário</button>
+      <button id="btnReload" class="bg-white border border-slate-200 px-4 py-2 rounded-xl text-xs font-bold">Atualizar</button>
+      <button id="btnOut" class="bg-white border border-slate-200 px-4 py-2 rounded-xl text-xs font-bold">Sair</button>
+    </div>
+  </header>
+  <p id="msg" class="hidden text-xs font-semibold rounded-xl px-4 py-2"></p>
+  <div class="bg-white rounded-3xl shadow-sm overflow-x-auto">
+    <table class="w-full text-sm min-w-[820px]">
+      <thead class="text-[11px] uppercase tracking-wider text-slate-400 text-left"><tr><th class="p-4">Usuário</th><th class="p-4">Perfil</th><th class="p-4">Licença</th><th class="p-4">Status</th><th class="p-4 text-right">Ações</th></tr></thead>
+      <tbody id="rows" class="divide-y divide-slate-100"></tbody>
+    </table>
+  </div>
+  <p class="text-[11px] text-slate-400">Cada acréscimo de dias soma ao saldo restante da licença. As senhas não ficam visíveis: use “Redefinir senha” para gerar uma senha temporária (mostrada uma única vez); o usuário é obrigado a trocá-la no próximo acesso.</p>
+</div>
+
+<!-- MODAL: novo / editar -->
+<div id="mUser" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
+  <form id="fUser" class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 space-y-3">
+    <h3 id="mTitle" class="font-bold">Novo usuário</h3>
+    <input type="hidden" id="uId">
+    <div><label class="block text-xs font-semibold text-slate-500 mb-1" for="uName">Nome</label><input id="uName" required class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50"></div>
+    <div><label class="block text-xs font-semibold text-slate-500 mb-1" for="uEmail">E-mail</label><input id="uEmail" type="email" required class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50"></div>
+    <div class="grid grid-cols-2 gap-3">
+      <div><label class="block text-xs font-semibold text-slate-500 mb-1" for="uRole">Perfil</label><select id="uRole" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50"><option value="user">Usuário</option><option value="admin">Administrador</option></select></div>
+      <div id="uDaysWrap"><label class="block text-xs font-semibold text-slate-500 mb-1" for="uDays">Dias de teste</label><input id="uDays" type="number" min="1" max="3650" value="7" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50"></div>
+    </div>
+    <div class="flex justify-end gap-2 pt-2"><button type="button" data-close class="px-4 py-2 text-xs font-semibold text-slate-500">Cancelar</button><button class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-xs font-bold">Salvar</button></div>
+  </form>
+</div>
+
+<!-- MODAL: licença -->
+<div id="mLic" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 space-y-4">
+    <div><h3 class="font-bold">Licença</h3><p id="licWho" class="text-xs text-slate-500"></p><p id="licNow" class="text-sm font-semibold mt-1"></p></div>
+    <div class="grid grid-cols-3 gap-2">
+      <button data-add="7" class="border border-slate-200 rounded-xl py-2 text-xs font-bold hover:bg-slate-50">+ 7 dias<br><span class="font-normal text-slate-400">teste</span></button>
+      <button data-add="30" class="border border-slate-200 rounded-xl py-2 text-xs font-bold hover:bg-slate-50">+ 30 dias<br><span class="font-normal text-slate-400">mensal</span></button>
+      <button data-add="365" class="border border-slate-200 rounded-xl py-2 text-xs font-bold hover:bg-slate-50">+ 365 dias<br><span class="font-normal text-slate-400">anual</span></button>
+    </div>
+    <div class="flex gap-2"><input id="lcDays" type="number" min="1" max="3650" placeholder="Outro número de dias" class="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50"><button id="lcAdd" class="bg-indigo-600 text-white px-4 rounded-xl text-xs font-bold">Somar</button></div>
+    <div class="flex flex-wrap gap-2 justify-between pt-1">
+      <div class="flex gap-2"><button id="lcLife" class="border border-emerald-300 text-emerald-700 rounded-xl px-3 py-2 text-xs font-bold hover:bg-emerald-50">Vitalícia</button><button id="lcRevoke" class="border border-rose-300 text-rose-700 rounded-xl px-3 py-2 text-xs font-bold hover:bg-rose-50">Revogar</button></div>
+      <button data-close class="px-4 py-2 text-xs font-semibold text-slate-500">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: senha temporária -->
+<div id="mPw" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 space-y-3">
+    <h3 class="font-bold">Senha temporária</h3>
+    <p id="pwWho" class="text-xs text-slate-500"></p>
+    <div class="flex gap-2"><input id="pwVal" readonly class="flex-1 font-mono text-lg border border-slate-200 rounded-xl px-3 py-2 bg-slate-50"><button id="pwCopy" class="bg-slate-800 text-white px-4 rounded-xl text-xs font-bold">Copiar</button></div>
+    <p class="text-[11px] text-amber-700 bg-amber-50 rounded-xl px-3 py-2">Esta senha aparece só agora. Repasse ao usuário por um canal seguro; ele será obrigado a trocá-la no primeiro acesso.</p>
+    <div class="flex justify-end"><button data-close class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-xs font-bold">Pronto</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var token=null,me=null,users=[],licUser=null;
+  try{token=sessionStorage.getItem('fc_admin_token');}catch(e){}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function show(id){$(id).classList.remove('hidden')}
+  function hide(id){$(id).classList.add('hidden')}
+  function flash(t,bad){var m=$('msg');m.textContent=t;m.className='text-xs font-semibold rounded-xl px-4 py-2 '+(bad?'bg-rose-50 text-rose-700':'bg-emerald-50 text-emerald-700');setTimeout(function(){m.classList.add('hidden')},6000)}
+  function fmtDate(iso){return iso?new Date(iso).toLocaleDateString('pt-BR'):''}
+  function licText(l){return l.lifetime?'Vitalícia':(l.expired?'Expirada'+(l.expiresAt?' em '+fmtDate(l.expiresAt):''):l.daysLeft+' dia(s) restante(s) · até '+fmtDate(l.expiresAt))}
+  function licBadge(l){var c=l.lifetime?'bg-emerald-100 text-emerald-700':(l.expired?'bg-rose-100 text-rose-700':(l.daysLeft<=7?'bg-amber-100 text-amber-700':'bg-sky-100 text-sky-700'));return '<span class="px-2 py-1 rounded-lg text-xs font-bold '+c+'">'+esc(licText(l))+'</span>'}
+
+  async function api(action,body){
+    var r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify(Object.assign({action:action},body||{}))});
+    var j={};try{j=await r.json()}catch(e){}
+    if(r.status===401){logout('Sessão expirada. Entre novamente.');throw new Error('401')}
+    if(!r.ok)throw new Error(j.error||('Erro HTTP '+r.status));
+    return j;
+  }
+  function logout(msg){token=null;try{sessionStorage.removeItem('fc_admin_token')}catch(e){}hide('panel');show('loginBox');if(msg){$('lErr').textContent=msg;show('lErr')}}
+
+  $('loginForm').addEventListener('submit',async function(e){
+    e.preventDefault();hide('lErr');
+    try{
+      var r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('lEmail').value,password:$('lPass').value})});
+      var j=await r.json();
+      if(!r.ok)throw new Error(j.error||'Falha no login');
+      if(j.user.role!=='admin')throw new Error('Esta área é restrita ao administrador.');
+      token=j.token;try{sessionStorage.setItem('fc_admin_token',token)}catch(x){}
+      $('lPass').value='';hide('loginBox');show('panel');load();
+    }catch(x){$('lErr').textContent=x.message;show('lErr')}
+  });
+  $('btnOut').onclick=function(){logout()};
+  $('btnReload').onclick=function(){load()};
+
+  async function load(){
+    try{var j=await api('list');users=j.users;me=j.me;render()}
+    catch(x){if(x.message!=='401'){flash(x.message,true);if(/restrito/i.test(x.message))logout(x.message)}}
+  }
+  function render(){
+    $('rows').innerHTML=users.map(function(u){
+      var self=u.id===me;
+      return '<tr><td class="p-4"><div class="font-semibold">'+esc(u.name)+(self?' <span class="text-[10px] text-slate-400">(você)</span>':'')+'</div><div class="text-xs text-slate-500">'+esc(u.email)+'</div></td>'
+      +'<td class="p-4 text-xs">'+(u.role==='admin'?'<span class="px-2 py-1 rounded-lg bg-indigo-100 text-indigo-700 font-bold">Administrador</span>':'Usuário')+'</td>'
+      +'<td class="p-4">'+licBadge(u.license)+'</td>'
+      +'<td class="p-4 text-xs">'+(u.active?'<span class="text-emerald-600 font-bold">Ativo</span>':'<span class="text-rose-600 font-bold">Bloqueado</span>')+(u.mustChange?'<div class="text-amber-600">trocar senha</div>':'')+'</td>'
+      +'<td class="p-4 text-right whitespace-nowrap space-x-1">'
+      +'<button data-a="lic" data-id="'+esc(u.id)+'" class="border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold hover:bg-slate-50">Licença</button>'
+      +'<button data-a="edit" data-id="'+esc(u.id)+'" class="border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold hover:bg-slate-50">Editar</button>'
+      +'<button data-a="reset" data-id="'+esc(u.id)+'" class="border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold hover:bg-slate-50">Redefinir senha</button>'
+      +(self?'':'<button data-a="block" data-id="'+esc(u.id)+'" class="border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold hover:bg-slate-50">'+(u.active?'Bloquear':'Desbloquear')+'</button><button data-a="del" data-id="'+esc(u.id)+'" class="border border-rose-200 text-rose-600 rounded-lg px-2.5 py-1 text-xs font-bold hover:bg-rose-50">Excluir</button>')
+      +'</td></tr>';
+    }).join('')||'<tr><td colspan="5" class="p-6 text-center text-slate-400">Nenhum usuário.</td></tr>';
+  }
+  function byId(id){return users.find(function(u){return u.id===id})}
+  function showPw(u,pw){$('pwWho').textContent=u.name+' · '+u.email;$('pwVal').value=pw;show('mPw')}
+
+  $('rows').addEventListener('click',async function(e){
+    var b=e.target.closest('button[data-a]');if(!b)return;var u=byId(b.dataset.id);if(!u)return;
+    try{
+      if(b.dataset.a==='lic'){openLic(u)}
+      else if(b.dataset.a==='edit'){openUser(u)}
+      else if(b.dataset.a==='reset'){if(!confirm('Gerar nova senha temporária para '+u.name+'? A senha atual deixa de funcionar e a sessão aberta é encerrada.'))return;var j=await api('reset',{id:u.id});showPw(j.user,j.tempPassword);load()}
+      else if(b.dataset.a==='block'){await api('update',{id:u.id,active:!u.active});flash(u.active?'Usuário bloqueado.':'Usuário desbloqueado.');load()}
+      else if(b.dataset.a==='del'){if(!confirm('EXCLUIR '+u.name+' e todos os dados financeiros dele? Esta ação não pode ser desfeita pelo aplicativo.'))return;await api('delete',{id:u.id});flash('Usuário excluído.');load()}
+    }catch(x){if(x.message!=='401')flash(x.message,true)}
+  });
+
+  // novo / editar
+  function openUser(u){
+    $('mTitle').textContent=u?'Editar usuário':'Novo usuário';
+    $('uId').value=u?u.id:'';$('uName').value=u?u.name:'';$('uEmail').value=u?u.email:'';$('uRole').value=u?u.role:'user';
+    $('uRole').disabled=!!(u&&u.id===me);$('uDaysWrap').style.display=u?'none':'';$('uDays').value=7;show('mUser');
+  }
+  $('btnNew').onclick=function(){openUser(null)};
+  $('fUser').addEventListener('submit',async function(e){
+    e.preventDefault();var id=$('uId').value;
+    try{
+      if(id){await api('update',{id:id,name:$('uName').value,email:$('uEmail').value,role:$('uRole').value});flash('Usuário atualizado.')}
+      else{var j=await api('create',{name:$('uName').value,email:$('uEmail').value,role:$('uRole').value,days:$('uDays').value});hide('mUser');showPw(j.user,j.tempPassword);flash('Usuário criado com '+$('uDays').value+' dia(s) de teste.')}
+      hide('mUser');load();
+    }catch(x){if(x.message!=='401')flash(x.message,true)}
+  });
+
+  // licença
+  function openLic(u){licUser=u;$('licWho').textContent=u.name+' · '+u.email;$('licNow').textContent='Situação atual: '+licText(u.license);$('lcDays').value='';show('mLic')}
+  async function lic(body){
+    try{var j=await api('license',Object.assign({id:licUser.id},body));licUser=j.user;$('licNow').textContent='Situação atual: '+licText(j.user.license);flash('Licença atualizada: '+licText(j.user.license));load()}
+    catch(x){if(x.message!=='401')flash(x.message,true)}
+  }
+  document.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){lic({kind:'add',days:b.dataset.add})}});
+  $('lcAdd').onclick=function(){lic({kind:'add',days:$('lcDays').value})};
+  $('lcLife').onclick=function(){if(confirm('Tornar a licença vitalícia?'))lic({kind:'lifetime'})};
+  $('lcRevoke').onclick=function(){if(confirm('Revogar a licença agora? O usuário perde o acesso aos dados imediatamente.'))lic({kind:'revoke'})};
+
+  $('pwCopy').onclick=function(){var v=$('pwVal');v.select();try{navigator.clipboard.writeText(v.value)}catch(e){document.execCommand('copy')}$('pwCopy').textContent='Copiado'};
+  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){['mUser','mLic','mPw'].forEach(hide);$('pwVal').value='';$('pwCopy').textContent='Copiar'})});
+
+  if(token){hide('loginBox');show('panel');load()}
+})();
+</script>
+</body>
+</html>
