@@ -3168,10 +3168,10 @@
    const toolbar=document.querySelector('.ms-toolbar')||document.querySelector('#appContainer');
    if(!toolbar)return;
    const el=document.createElement('div');el.id='fcSaveIndicator';el.className='flex items-center gap-2 text-[11px] font-semibold px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-600';
-   el.innerHTML='<span id="fcSaveDot" class="inline-block w-2 h-2 rounded-full bg-slate-400"></span><span id="fcSaveState">Aguardando alterações</span><span class="hidden sm:inline text-slate-400">·</span><span id="fcSaveTime" class="text-slate-500 dark:text-slate-400">Último salvamento: —</span>';
+   el.innerHTML='<span id="fcSaveDot" class="inline-block w-2 h-2 rounded-full bg-slate-400"></span><span id="fcSaveState">Aguardando alterações</span><span id="fcSaveTime" class="hidden"></span>';
    toolbar.appendChild(el);
  }
- function saveUi(state,msg){ensureSaveIndicator();const dot=$('fcSaveDot'),st=$('fcSaveState'),tm=$('fcSaveTime');if(!dot||!st)return;st.textContent=msg||({saving:'Salvando…',saved:'Salvo no servidor',local:'Cópia local salva',error:'Falha ao salvar'}[state]||'Aguardando alterações');dot.className='inline-block w-2 h-2 rounded-full '+(state==='saving'?'bg-amber-500 animate-pulse':state==='saved'?'bg-emerald-500':state==='error'?'bg-rose-500':'bg-slate-400');if(tm){const v=localStorage.getItem('fc_last_remote_save');tm.textContent='Último salvamento: '+(v?new Date(v).toLocaleString('pt-BR'):'ainda não confirmado');}}
+ function saveUi(state,msg){ensureSaveIndicator();const dot=$('fcSaveDot'),st=$('fcSaveState'),tm=$('fcSaveTime');if(!dot||!st)return;st.textContent=msg||({saving:'Salvando…',saved:'Salvo no servidor',local:'Cópia local salva',error:'Falha ao salvar'}[state]||'Aguardando alterações');dot.className='inline-block w-2 h-2 rounded-full '+(state==='saving'?'bg-amber-500 animate-pulse':state==='saved'?'bg-emerald-500':state==='error'?'bg-rose-500':'bg-slate-400');const v=localStorage.getItem('fc_last_remote_save');if(v)st.textContent+=' ('+new Date(v).toLocaleString('pt-BR')+')';}
  const oldSave=window.saveDataToFile;
  let lastSnapshot='';
  window.saveDataToFile=async function(){
