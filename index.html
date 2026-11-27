@@ -157,7 +157,7 @@
           <i class="fa-solid fa-vault"></i>
         </div>
         <h1 class="text-xl font-extrabold tracking-tight text-slate-800 dark:text-white ml-1">FinControl <span class="text-indigo-600 dark:text-indigo-400">v2.37 Pro</span></h1>
-        <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Sincronizado em nuvem · build 4</p>
+        <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Sincronizado em nuvem · build 5</p>
       </div>
 
       <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
@@ -4787,7 +4787,7 @@ const oAn=window.renderAnalyticsFC;if(typeof oAn==='function'&&!oAn.__pdf){const
 
 // ---------- 3. Manual descritivo e histórico de atualizações ----------
 const CHANGELOG=[
-  {v:'v2.37 Pro',d:'26/11/2026',t:['Investimentos: novo botão “Aportar” em cada aplicação, com duas opções: aportar dinheiro de uma conta em R$ (a conta é debitada e o investimento aumenta, com lançamento no Extrato) ou atualizar o rendimento, somando os juros ou informando o saldo atual. Cada janela mostra os últimos movimentos do investimento.','Acesso reformulado: login validado no servidor, com senhas protegidas por hash e sessão com expiração; a senha única de acesso foi eliminada.','Cada usuário passa a ter o próprio banco de dados no GitHub, criado automaticamente no primeiro acesso; um banco antigo é migrado pelo servidor.','Licenças: teste de 7 dias, mensal, anual ou vitalícia, configuradas pelo administrador (cada acréscimo soma ao saldo restante). O login informa se a licença é vitalícia ou quantos dias restam, e o acesso é bloqueado quando ela expira.','Nova página /admin, separada do aplicativo, para criar usuários, bloquear, redefinir senha e gerenciar licenças.','Configurações › Minha conta: dados de acesso, licença e troca de senha pelo próprio usuário; senhas temporárias exigem troca no primeiro acesso.','Removida a senha padrão do código; o banco de cada usuário nunca contém senhas nem dados de outros usuários.','Configurações: novo painel “Pix para reembolso” (tipo e chave Pix, nome do recebedor e cidade), com o botão “Gerar QR de teste (R$ 1,00)” para conferir a leitura no banco.','Demonstrativo: o QR Code Pix, com o valor a pagar e a chave cadastrada, aparece no topo à direita, ao lado do devedor, com o código “copia e cola” logo abaixo; a chave continua escrita em caixa própria.','Demonstrativo: o aplicativo não pergunta mais a chave Pix ao visualizar; usa o cadastro das Configurações. Sem saldo pendente, o QR não é gerado.','Versão v2.37 Pro exibida em todo o aplicativo, inclusive na tela de login. Manual e histórico de versões atualizados.']},
+  {v:'v2.37 Pro',d:'26/11/2026',t:['Investimentos: novo botão “Aportar” em cada aplicação, com duas opções: aportar dinheiro de uma conta em R$ (a conta é debitada e o investimento aumenta, com lançamento no Extrato) ou atualizar o rendimento, somando os juros ou informando o saldo atual. Abaixo das aplicações, uma tabela mostra as movimentações do investimento selecionado (clique na aplicação para trocar).','Acesso reformulado: login validado no servidor, com senhas protegidas por hash e sessão com expiração; a senha única de acesso foi eliminada.','Cada usuário passa a ter o próprio banco de dados no GitHub, criado automaticamente no primeiro acesso; um banco antigo é migrado pelo servidor.','Licenças: teste de 7 dias, mensal, anual ou vitalícia, configuradas pelo administrador (cada acréscimo soma ao saldo restante). O login informa se a licença é vitalícia ou quantos dias restam, e o acesso é bloqueado quando ela expira.','Nova página /admin, separada do aplicativo, para criar usuários, bloquear, redefinir senha e gerenciar licenças.','Configurações › Minha conta: dados de acesso, licença e troca de senha pelo próprio usuário; senhas temporárias exigem troca no primeiro acesso.','Removida a senha padrão do código; o banco de cada usuário nunca contém senhas nem dados de outros usuários.','Configurações: novo painel “Pix para reembolso” (tipo e chave Pix, nome do recebedor e cidade), com o botão “Gerar QR de teste (R$ 1,00)” para conferir a leitura no banco.','Demonstrativo: o QR Code Pix, com o valor a pagar e a chave cadastrada, aparece no topo à direita, ao lado do devedor, com o código “copia e cola” logo abaixo; a chave continua escrita em caixa própria.','Demonstrativo: o aplicativo não pergunta mais a chave Pix ao visualizar; usa o cadastro das Configurações. Sem saldo pendente, o QR não é gerado.','Versão v2.37 Pro exibida em todo o aplicativo, inclusive na tela de login. Manual e histórico de versões atualizados.']},
   {v:'v2.36 Pro',d:'26/11/2026',t:['Correção: os títulos das colunas do Extrato e de Terceiros estavam trocados (o cabeçalho da tabela errada tinha sido alterado na v2.33). Extrato: Data Compra, Descrição, Origem / Destino, Valor e Ação. Terceiros: Data, Pessoa, Cartão, Item / Parcela, Valor e Ação.','Importar / Exportar faturas (padrão djc-card-invoices v1, compatível com Controler27 e CFFC): novo botão na barra superior e na aba Terceiros, além da aba Cartões, onde já existia.','Exportação padrão: compras de terceiros cuja fatura está totalmente reembolsada vão marcadas como reembolsadas no arquivo.','Versão v2.36 Pro exibida em todo o aplicativo, inclusive na tela de login. Manual e histórico de versões atualizados.']},
   {v:'v2.35 Pro',d:'25/11/2026',t:['Terceiros: novo botão “Reembolso geral”, que registra um único recebimento para as faturas da pessoa filtrada; o valor é distribuído da fatura com data limite mais antiga para a mais nova e aceita pagamento parcial.','Terceiros: o reembolso geral cria um único lançamento de entrada no Extrato, com o total recebido; “estornar” desfaz o recebimento inteiro.','Terceiros: o botão “Registrar reembolso” de cada fatura foi removido; o reembolso passa a ser feito apenas pelo Reembolso geral (inclusive quando só há uma fatura).','Demonstrativo: ao gerar, o app pergunta a chave Pix para o reembolso; ela aparece somente no documento e não é salva no aplicativo.','Demonstrativo: os recebimentos do reembolso geral são listados em cada fatura atendida.','Versão v2.35 Pro exibida em todo o aplicativo, inclusive na tela de login. Manual e histórico de versões atualizados.']},
   {v:'v2.34 Pro',d:'25/11/2026',t:['Terceiros: reembolso de verdade — registre a data, o valor recebido e a conta de destino; o app cria a entrada no Extrato e soma o valor ao saldo da conta.','Terceiros: aceita reembolso parcial; a fatura passa de Pendente para Parcial e depois Reembolsado, e cada recebimento pode ser estornado.','Terceiros: o status agora fica na fatura (pessoa + cartão + vencimento) e não mais em cada compra; as compras aparecem agrupadas por fatura.','Demonstrativo: data limite para reembolso em destaque; vencimentos 5 e 6 aparecem como dia 5 e vencimentos 20 e 25 como dia 20 (a data fiel permanece no cadastro do cartão); mostra recebimentos e saldo por fatura.','Demonstrativo: o botão passou a visualizar o documento, com as opções Salvar JPG, Salvar PDF ou Imprimir.','Cartões e Relatórios: “A receber de terceiros” e o filtro de reembolso passam a considerar o saldo da fatura.','Versão v2.34 Pro exibida em todo o aplicativo, inclusive na tela de login. Manual e histórico de versões atualizados.']},
@@ -4824,7 +4824,7 @@ const MANUAL=[
  ['Terceiros',['Controla compras feitas no seu cartão para outras pessoas. As compras aparecem agrupadas por fatura (pessoa + cartão + vencimento) e o status — Pendente, Parcial ou Reembolsado — fica na fatura, não em cada compra. Filtros: pessoa, status da fatura, cartão, fatura, vencimento (por dia, como todo dia 5 ou 20, ou por data), período e busca por texto.','Data de cobrança: para cobrar o devedor, cartões que vencem nos dias 5 e 6 são tratados como dia 5, e os que vencem nos dias 20 e 25, como dia 20; os demais usam o dia cadastrado. A data fiel continua no cadastro do cartão e não é alterada. A data limite para reembolso aparece na linha da fatura e em destaque no demonstrativo.','Reembolso geral: selecione a pessoa (e, se quiser, filtre por cartão, vencimento ou período) e clique em “Reembolso geral”. Informe a data, o valor recebido e a conta de destino em reais. O valor vem preenchido com o saldo de todas as faturas da lista, mas pode ser parcial; a janela mostra como ele será distribuído: das faturas com data limite mais antiga para as mais novas, quitando uma a uma. O app cria um único lançamento de entrada no Extrato da conta, com o total, e soma o valor ao saldo. Cada fatura passa a Parcial ou Reembolsado e lista o recebimento. Para desfazer, use “estornar” ao lado de um recebimento: o recebimento inteiro é desfeito (o lançamento sai do Extrato, o valor sai do saldo da conta e todas as faturas atendidas voltam ao estado anterior). Excluir a entrada pelo Extrato tem o mesmo efeito sobre as faturas. Reembolsos de versões anteriores continuam valendo.','Demonstrativo: selecione uma pessoa e clique em “Visualizar demonstrativo”. Na visualização escolha Salvar JPG, Salvar PDF ou Imprimir. O documento traz as compras por fatura, o cartão, a data limite em destaque, os recebimentos, o saldo e o Pix (veja a seção “Pix no demonstrativo”). É individual: com mais de uma pessoa na lista, escolha uma antes. Os totais por fatura consideram a fatura inteira, mesmo que a busca ou o período escondam algumas compras.']],
  ['Pix no demonstrativo',['Cadastre o Pix em Configurações, no painel “Pix para reembolso”: tipo e chave Pix, nome do recebedor (até 25 caracteres) e cidade (até 15). Esses dados ficam salvos no banco de dados do aplicativo, como os demais cadastros.','Ao visualizar o demonstrativo, o aplicativo usa o cadastro, calcula o valor a pagar (saldo das faturas pendentes da pessoa) e gera o QR Code Pix no topo à direita, ao lado de “Devedor”, com o código “copia e cola” logo abaixo, para quem receber o PDF ou o JPG no celular. A chave também aparece escrita em uma caixa sob a data limite. Sem saldo pendente o QR não é gerado, e sem Pix cadastrado o demonstrativo sai sem ele.','Teste: em Configurações, “Gerar QR de teste” cria um QR de R$ 1,00 para você conferir a leitura no aplicativo do seu banco (não é preciso pagar). O QR é estático: o pagamento não é confirmado automaticamente, então registre o recebimento no Reembolso geral.']],
  ['Agendamentos',['Contas a pagar e a receber (créditos e depósitos futuros), únicos, mensais ou parcelados, com conta relacionada para aparecer como previsão no extrato dessa conta.','Visão por mês ou geral, com totais a pagar e a receber. O lápis edita; “Efetivar” dá baixa e lança o valor na conta. A previsão futura não altera o saldo atual. Faturas de cartão fechadas e não pagas aparecem em destaque em Contas a pagar: ao clicar em “Pagar”, escolha a conta e a data; o pagamento entra no Extrato da conta (como movimentação, sem contar de novo como despesa) e a fatura sai da lista. Excluir esse lançamento no Extrato reabre a fatura.']],
- ['Investimentos',['Cadastro de aplicações em CDB (banco, valor, % do CDI e data). É possível transferir entre investimentos ou resgatar para uma conta, com histórico.','O rendimento só entra quando o valor do investimento é atualizado. A aba Análises guarda o valor do último dia de cada mês.','Botão “Aportar” em cada aplicação: na opção “Aportar de uma conta”, informe a conta (em R$), o valor e a data; a conta é debitada, o investimento aumenta e o aporte aparece no Extrato. Na opção “Atualizar rendimento”, some os juros recebidos ou informe o saldo atual, e o app registra a diferença no histórico do investimento.']],
+ ['Investimentos',['Cadastro de aplicações em CDB (banco, valor, % do CDI e data). É possível transferir entre investimentos ou resgatar para uma conta, com histórico.','O rendimento só entra quando o valor do investimento é atualizado. A aba Análises guarda o valor do último dia de cada mês.','Botão “Aportar” em cada aplicação: na opção “Aportar de uma conta”, informe a conta (em R$), o valor e a data; a conta é debitada, o investimento aumenta e o aporte aparece no Extrato. Na opção “Atualizar rendimento”, some os juros recebidos ou informe o saldo atual, e o app registra a diferença no histórico do investimento. Abaixo da lista, a tabela “Movimentações” mostra, para a aplicação selecionada (clique nela), cada aporte, rendimento e resgate, com data, origem ou destino e valor.']],
  ['Globais',['Contas em moeda estrangeira exibidas em tabela no mesmo padrão visual da listagem de Contas: cada linha identifica a instituição pelo logotipo, nome e banco, e apresenta moeda, saldo original, saldo convertido para reais, cotação aplicada e ações. A tabela se adapta a telas menores com rolagem horizontal, sem esconder os valores.','Clique na linha para abrir os lançamentos da conta. Use “Movimentar” em cada conta para abrir uma janela própria e registrar entrada, saída, compra ou venda de moeda e ajuste de saldo (o formulário deixou de ficar fixo abaixo da tabela); o ícone de lixeira exclui a conta após a confirmação. Logo acima da tabela, uma linha em fonte maior mostra as cotações atuais, e o botão “Atualizar cotações” fica nessa mesma linha. O histórico lista os movimentos recentes com valor e cotação utilizada.']],
  ['Análises',['Quatro seções: 1. Contas, 2. Globais, 3. Cartões, 4. Investimentos, com indicadores, gráficos e tabelas.','Períodos: Mês atual, Últimos 3 meses, Últimos 6 meses, Último ano, 6 meses atrás e 6 à frente, e Tudo.','Os gráficos de pizza mostram percentuais e uma análise abaixo, com botão de PDF próprio. “Visualizar em PDF” no topo gera o relatório completo (todas as seções, gráficos, análises e tabelas) do período selecionado.']],
  ['Relatórios',['Consulta com filtros personalizados em todos os campos e exportação CSV do resultado filtrado.']],
@@ -5642,18 +5642,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       else el.textContent=v>0?'Novo valor do investimento: R$ '+fmt(r2(i.amount+v)):'';
     }
   }
-  function hist(i,u){
-    var rows=[];
+  function nameOf(u,type,id){
+    var o=type==='inv'?(u.cdbInvestments||[]).find(function(x){return String(x.id)===String(id)}):(u.accounts||[]).find(function(x){return String(x.id)===String(id)});
+    return o?(o.name||o.bank||''):'(removido)';
+  }
+  function rowsOf(i,u){
+    var rows=[],n=0,id=String(i.id);
     (u.transferHistory||[]).forEach(function(t){
-      if(t.toType==='inv'&&String(t.toId)===String(i.id))rows.push({d:t.date,t:'Aporte',v:t.amount,pos:true});
-      if(t.fromType==='inv'&&String(t.fromId)===String(i.id))rows.push({d:t.date,t:'Saída',v:t.amount,pos:false});
+      n++;
+      if(t.toType==='inv'&&String(t.toId)===id)rows.push({d:t.date,t:t.kind==='aporte'||t.fromType==='acc'?'Aporte':'Recebido de investimento',who:'De: '+nameOf(u,t.fromType,t.fromId),v:t.amount,pos:true,n:n});
+      else if(t.fromType==='inv'&&String(t.fromId)===id)rows.push({d:t.date,t:t.toType==='acc'?'Resgate':'Transferência para investimento',who:'Para: '+nameOf(u,t.toType,t.toId),v:t.amount,pos:false,n:n});
     });
     (u.investmentTransfers||[]).forEach(function(t){
-      if(String(t.fromInvestmentId)===String(i.id))rows.push({d:t.date,t:'Resgate / transferência',v:t.amount,pos:false});
-      if(t.to==='inv:'+i.id)rows.push({d:t.date,t:'Recebido de outro investimento',v:t.amount,pos:true});
+      n++;
+      if(String(t.fromInvestmentId)===id){var to=String(t.to||'').split(':');rows.push({d:t.date,t:to[0]==='acc'?'Resgate':'Transferência para investimento',who:'Para: '+nameOf(u,to[0],to[1]),v:t.amount,pos:false,n:n});}
+      else if(t.to==='inv:'+id)rows.push({d:t.date,t:'Recebido de investimento',who:'De: '+nameOf(u,'inv',t.fromInvestmentId),v:t.amount,pos:true,n:n});
     });
-    (u.investmentYields||[]).forEach(function(y){if(String(y.investmentId)===String(i.id))rows.push({d:y.date,t:'Rendimento',v:Math.abs(y.amount),pos:y.amount>=0});});
-    rows.sort(function(a,b){return String(b.d).localeCompare(String(a.d))});
+    (u.investmentYields||[]).forEach(function(y){
+      n++;
+      if(String(y.investmentId)===id)rows.push({d:y.date,t:'Rendimento'+(y.amount<0?' (redução)':''),who:y.mode==='saldo'?'Saldo informado: R$ '+fmt(y.balanceAfter):'Juros somados',v:Math.abs(y.amount),pos:y.amount>=0,n:n,y:1});
+    });
+    rows.sort(function(a,b){return String(b.d).localeCompare(String(a.d))||b.n-a.n});
+    return rows;
+  }
+  function hist(i,u){
+    var rows=rowsOf(i,u);
     $('fcApHist').innerHTML=rows.slice(0,6).map(function(r){
       var dt=r.d?new Date(r.d+'T12:00:00').toLocaleDateString('pt-BR'):'';
       return '<div class="flex justify-between gap-2"><span>'+esc(dt)+' · '+esc(r.t)+'</span><b class="'+(r.pos?'text-emerald-600':'text-rose-500')+'">'+(r.pos?'+':'-')+'R$ '+fmt(r.v)+'</b></div>';
@@ -5703,17 +5716,45 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   window.fcOpenAporte=open;
 
+  var selInv=null;
+  function panel(){
+    var l=$('cdbInvestmentsList'),u=U();if(!l||!u)return;
+    var invs=u.cdbInvestments||[],box=$('fcInvMovPanel');
+    if(!invs.length){if(box)box.remove();return}
+    if(!invs.some(function(x){return String(x.id)===String(selInv)}))selInv=invs[0].id;
+    var i=invs.find(function(x){return String(x.id)===String(selInv)});
+    if(!box){l.insertAdjacentHTML('afterend','<section id="fcInvMovPanel" class="mt-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-3"></section>');box=$('fcInvMovPanel')}
+    var rows=rowsOf(i,u),ap=0,yl=0,out=0;
+    rows.forEach(function(r){if(r.y)yl+=r.pos?r.v:-r.v;else if(r.pos)ap+=r.v;else out+=r.v});
+    var body=rows.map(function(r){
+      var dt=r.d?new Date(r.d+'T12:00:00').toLocaleDateString('pt-BR'):'';
+      return '<tr class="border-t border-slate-100 dark:border-slate-800"><td class="py-2 pr-3 whitespace-nowrap">'+esc(dt)+'</td><td class="py-2 pr-3 font-semibold">'+esc(r.t)+'</td><td class="py-2 pr-3 text-slate-500">'+esc(r.who)+'</td><td class="py-2 text-right font-bold whitespace-nowrap '+(r.pos?'text-emerald-600':'text-rose-500')+'">'+(r.pos?'+':'-')+'R$ '+fmt(r.v)+'</td></tr>';
+    }).join('')||'<tr><td colspan="4" class="py-4 text-center text-slate-400 italic">Nenhuma movimentação registrada para este investimento.</td></tr>';
+    box.innerHTML='<div class="flex flex-wrap items-center justify-between gap-2"><div><h4 class="font-extrabold text-sm text-slate-800 dark:text-white">Movimentações: '+esc(i.name||i.bank||'')+'</h4><p class="text-[11px] text-slate-500">Clique em outra aplicação acima para ver as movimentações dela. Valor atual: <b>R$ '+fmt(i.amount)+'</b></p></div><button type="button" id="fcInvMovAdd" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">Aportar / atualizar rendimento</button></div>'
+     +'<div class="overflow-x-auto"><table class="w-full text-xs"><thead class="text-[10px] uppercase tracking-wider text-slate-400 text-left"><tr><th class="pb-2 pr-3">Data</th><th class="pb-2 pr-3">Movimento</th><th class="pb-2 pr-3">Origem / destino</th><th class="pb-2 text-right">Valor</th></tr></thead><tbody>'+body+'</tbody></table></div>'
+     +'<div class="flex flex-wrap gap-x-5 gap-y-1 text-[11px] text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800"><span>Aportes e entradas: <b class="text-emerald-600">R$ '+fmt(ap)+'</b></span><span>Rendimentos registrados: <b class="'+(yl>=0?'text-emerald-600':'text-rose-500')+'">'+(yl<0?'-':'')+'R$ '+fmt(Math.abs(yl))+'</b></span><span>Resgates e saídas: <b class="text-rose-500">R$ '+fmt(out)+'</b></span></div>';
+    $('fcInvMovAdd').onclick=function(){open(i.id,'aporte')};
+  }
   function decorate(){
     var l=$('cdbInvestmentsList');if(!l)return;
     var bs=l.querySelectorAll('button[onclick^="openInvestmentTransferFC(\'"]');
     for(var k=0;k<bs.length;k++){
-      var b=bs[k];if(b.previousElementSibling&&b.previousElementSibling.getAttribute&&b.previousElementSibling.getAttribute('data-fc-ap'))continue;
+      var b=bs[k];
       var m=(b.getAttribute('onclick')||'').match(/openInvestmentTransferFC\('([^']+)'\)/);if(!m)continue;
+      var art=b.closest('article');if(art){art.setAttribute('data-fc-inv',m[1]);art.style.cursor='pointer';
+        var on=String(m[1])===String(selInv);art.classList.toggle('ring-2',on);art.classList.toggle('ring-indigo-500',on);}
+      if(b.previousElementSibling&&b.previousElementSibling.getAttribute&&b.previousElementSibling.getAttribute('data-fc-ap'))continue;
       var n=document.createElement('button');n.type='button';n.setAttribute('data-fc-ap','1');n.title='Aportar de uma conta ou atualizar o rendimento (juros)';
       n.className='px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold';n.textContent='Aportar';
       (function(id){n.addEventListener('click',function(){open(id,'aporte')})})(m[1]);
       b.parentNode.insertBefore(n,b);
     }
+    panel();
+    if(!l.__fcSel){l.__fcSel=1;l.addEventListener('click',function(e){
+      if(e.target.closest('button'))return;
+      var a=e.target.closest('article[data-fc-inv]');if(!a)return;
+      selInv=a.getAttribute('data-fc-inv');decorate();
+    });}
   }
   var oldRender=window.renderInvestments;
   if(typeof oldRender==='function'&&!oldRender.__fcAp){
