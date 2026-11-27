@@ -157,7 +157,7 @@
           <i class="fa-solid fa-vault"></i>
         </div>
         <h1 class="text-xl font-extrabold tracking-tight text-slate-800 dark:text-white ml-1">FinControl <span class="text-indigo-600 dark:text-indigo-400">v2.37 Pro</span></h1>
-        <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Sincronizado em nuvem</p>
+        <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Sincronizado em nuvem · build 3</p>
       </div>
 
       <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
@@ -4477,12 +4477,13 @@ function wrap(){
   const om=window.openModal;if(typeof om==='function'&&!om.__tx20){const w=function(id){const r=om.apply(this,arguments);if(id==='newTxModal'){build();setType('out');}return r;};w.__tx20=1;window.openModal=w;}
   const old=window.handleCreateTransaction;if(typeof old==='function'&&!old.__tx20){
     const h=async function(e){
+      if(window.__fcTxNeg)return old.call(this,e); // já convertido por esta camada: evita aplicar a conversão duas vezes
       const amt=$('txAmount'),src=($('txPaymentSource')||{}).value||'',v=Number(amt&&amt.value);
       if(T==='in'){
         if(!String(src).startsWith('acc_')){e&&e.preventDefault();alert('Para registrar uma entrada, escolha a conta que recebeu o valor.');return;}
         if(!(v>0)){e&&e.preventDefault();alert('Informe o valor recebido (maior que zero).');return;}
-        const orig=amt.value;amt.value=String(-Math.abs(v));
-        try{return await old.call(this,e);}finally{amt.value=orig;const m=$('newTxModal');if(m&&m.classList.contains('hidden'))setType('out');}
+        const orig=amt.value;amt.value=String(-Math.abs(v));window.__fcTxNeg=true;
+        try{return await old.call(this,e);}finally{window.__fcTxNeg=false;amt.value=orig;const m=$('newTxModal');if(m&&m.classList.contains('hidden'))setType('out');}
       }
       if(v<0&&!confirm('Valor negativo é lançado como ENTRADA na conta. Para registrar um depósito ou PIX recebido, use o botão "Entrada". Continuar assim mesmo?')){e&&e.preventDefault();return;}
       return old.call(this,e);};
