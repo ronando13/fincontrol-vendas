@@ -4901,6 +4901,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      try{return await original.apply(this,args);}
      finally{window.__fcBatch226Active=was;window.__fcBatch226Asked=false;}
    };
+   try{Object.keys(original).forEach(k=>{wrapped[k]=original[k];});}catch(_){} // preserva as marcas (__tx20 etc.) para que outras camadas não embrulhem a função de novo
    wrapped.__fcBatch226=true;window[name]=wrapped;
  }
  ['handleCreateTransaction','handleSaveSchedule','fcCardsSaveBuy','saveEditTx','fcSaveEditTransaction'].forEach(wrapLaunch);
