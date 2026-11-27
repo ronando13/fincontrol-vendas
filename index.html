@@ -2,8 +2,19 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FinControl v2.37 Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="FinControl">
+  <meta name="theme-color" content="#1f5fae">
+  <script>
+  /* v2.38: detecção de dispositivo. ?view=mobile | ?view=desktop | ?view=auto força/limpa a escolha (vale na sessão). */
+  (function(){var v=null;try{var q=location.search.match(/[?&]view=(mobile|desktop|auto)/);if(q){if(q[1]==='auto')sessionStorage.removeItem('fc_view');else sessionStorage.setItem('fc_view',q[1]);}v=sessionStorage.getItem('fc_view');}catch(e){}
+  var ua=navigator.userAgent||'',phone=/iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|Opera Mini/i.test(ua)||(!/iPad|Macintosh/.test(ua)&&(navigator.maxTouchPoints||0)>1&&Math.min(screen.width,screen.height)<=500);
+  window.FC_MOBILE=v?v==='mobile':phone;if(window.FC_MOBILE)document.documentElement.classList.add('fc-m');})();
+  </script>
+  <title>FinControl v2.38 Pro</title>
   <meta name="description" content="Sistema completo de gestão financeira no estilo clássico Microsoft Money Plus com navegação superior e persistência em fincontrol_bd_203.json.">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -156,7 +167,7 @@
         <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 mb-3 text-2xl shadow-sm">
           <i class="fa-solid fa-vault"></i>
         </div>
-        <h1 class="text-xl font-extrabold tracking-tight text-slate-800 dark:text-white ml-1">FinControl <span class="text-indigo-600 dark:text-indigo-400">v2.37 Pro</span></h1>
+        <h1 class="text-xl font-extrabold tracking-tight text-slate-800 dark:text-white ml-1">FinControl <span class="text-indigo-600 dark:text-indigo-400">v2.38 Pro</span></h1>
         <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Sincronizado em nuvem · build 6</p>
       </div>
 
@@ -188,7 +199,7 @@
           <div class="w-4 h-4 rounded-full bg-white/25 border border-white/40 flex items-center justify-center text-[10px] shadow-xs">
             <i class="fa-solid fa-coins text-amber-200"></i>
           </div>
-          <span class="text-xs font-semibold tracking-wide drop-shadow-xs">FinControl v2.37 Pro</span>
+          <span class="text-xs font-semibold tracking-wide drop-shadow-xs">FinControl v2.38 Pro</span>
           <span class="text-[10px] text-blue-100 bg-blue-900/60 px-2 py-0.5 rounded border border-blue-400/40 hidden sm:inline-block">
             <i class="fa-solid fa-database text-amber-300 mr-1"></i>BD: Banco pessoal (GitHub Conectado)
           </span>
@@ -252,7 +263,7 @@
             <div class="hidden group-hover:block group-focus-within:block absolute right-0 top-full bg-white border border-[#8faecf] shadow-lg rounded-xs py-1 w-60 z-50 text-slate-800 text-xs">
               <a href="javascript:void(0)" onclick="openModal('backupModal')" class="block px-3 py-1 hover:bg-[#3399ff] hover:text-white"><span>Backup e Importação JSON</span></a>
               <a href="javascript:void(0)" onclick="exportReportToCSV()" class="block px-3 py-1 hover:bg-[#3399ff] hover:text-white"><span>Exportar CSV</span></a>
-              <a href="javascript:void(0)" onclick="openModal('aboutModal')" class="block px-3 py-1 hover:bg-[#3399ff] hover:text-white"><span>Sobre o FinControl v2.37 Pro</span></a>
+              <a href="javascript:void(0)" onclick="openModal('aboutModal')" class="block px-3 py-1 hover:bg-[#3399ff] hover:text-white"><span>Sobre o FinControl v2.38 Pro</span></a>
               <div class="border-t border-slate-200 my-1"></div>
               <a href="javascript:void(0)" onclick="logout()" class="block px-3 py-1 hover:bg-rose-600 hover:text-white"><span>Sair</span></a>
             </div>
@@ -304,7 +315,7 @@
             
             <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-[#c8ddf2] gap-3">
               <div>
-                <h1 class="text-2xl font-bold text-[#143e74] tracking-tight">Meu Dinheiro <span class="text-xs font-normal text-[#486b99]">(FinControl v2.37 Pro)</span></h1>
+                <h1 class="text-2xl font-bold text-[#143e74] tracking-tight">Meu Dinheiro <span class="text-xs font-normal text-[#486b99]">(FinControl v2.38 Pro)</span></h1>
                 <div class="flex items-center gap-2 mt-1.5 text-xs">
                   <span class="font-bold text-[#143e74]">Escolha uma tarefa:</span>
                   <select id="msMoneyTaskSelect" class="border border-[#7fa8d5] bg-white px-2 py-1 text-xs text-[#143e74] rounded-xs shadow-inner focus:outline-none">
@@ -965,7 +976,7 @@
   <div id="aboutModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-xl w-full p-6 shadow-2xl text-slate-700 dark:text-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
-        <h3 class="text-base font-extrabold">FinControl <span class="text-indigo-500">v2.37 Pro</span></h3>
+        <h3 class="text-base font-extrabold">FinControl <span class="text-indigo-500">v2.38 Pro</span></h3>
         <button onclick="closeModal('aboutModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <p class="text-xs opacity-80 leading-relaxed">
@@ -1732,6 +1743,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      if(window.FC_MOBILE)return;
       document.body.classList.add('ms-money-mode');
       bootApp();
     });
@@ -2505,7 +2517,7 @@
           col(TPM + 24, 'TOTAL DAS COMPRAS', doc.total, '#0f172a'); col(TPM + 360, 'JÁ REEMBOLSADO', doc.paid, '#059669'); col(TPM + 680, 'VALOR A PAGAR', doc.pend, doc.pend > 0.005 ? '#dc2626' : '#059669', true);
         }
       });
-      g.font = `18px ${F}`; g.fillStyle = '#94a3b8'; g.textAlign = 'left'; g.fillText('Gerado pelo FinControl v2.37 Pro', TPM, H - 28);
+      g.font = `18px ${F}`; g.fillStyle = '#94a3b8'; g.textAlign = 'left'; g.fillText('Gerado pelo FinControl v2.38 Pro', TPM, H - 28);
       if (total > 1) { g.textAlign = 'right'; g.fillText(`Página ${idx + 1} de ${total}`, TPW - TPM, H - 28); }
       return c;
     }
@@ -2825,6 +2837,7 @@
       $('txPaymentSource').addEventListener('change', e => $('txInstWrap').classList.toggle('hidden', !e.target.value.startsWith('card_')));
       $('aboutModal').firstElementChild.classList.add('max-h-[85vh]', 'overflow-y-auto');
       $('aboutModal').firstElementChild.insertAdjacentHTML('beforeend', `<div class="border-t border-slate-200 dark:border-slate-700 pt-3 space-y-3"><h4 class="text-xs font-extrabold uppercase tracking-wide"><i class="fa-solid fa-clock-rotate-left text-indigo-500"></i> Registro de alterações</h4>
+        <div class="text-xs space-y-1"><div class="font-bold">v2.38 Pro</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Nova versão Mobile para iPhone (telas pequenas), com o mesmo login e o mesmo banco; o sistema identifica automaticamente se está em desktop ou celular</li></ul></div>
         <div class="text-xs space-y-1"><div class="font-bold">v2.13 Pro</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Conferência: removidos o quadro repetido e as flags Pendente/Conferido/Divergência; agora há uma caixinha de check na coluna Ações de cada lançamento (contas, extrato e cartões)</li><li>Aba Cartões: visual escuro do Controler27 (resumo, cartões e limites, distribuição por pessoa), independente do tema do FinControl</li><li>Conferência: o check agora destaca a linha e confirma na tela; o selo Pendente/Pago do cartão pode ser clicado para alternar</li><li>Cartões: editar o número da parcela renumera as parcelas passadas e futuras da compra (e o total de parcelas); valida o intervalo</li><li>Início: botão de navegação por mês; mostra as faturas que vencem no mês selecionado (com status) e usa o mês nos totais de receitas, despesas e a pagar</li><li>Painel Empresarial & Fluxo de Caixa: clicar em Receitas/Despesas abre o Extrato do mês filtrado; A receber/A pagar abre a Agenda do mês</li><li>Versão atualizada para v2.13 Pro</li></ul></div>
         <div class="text-xs space-y-1"><div class="font-bold">v2.12 Pro</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Cartões: ambiente completo do Controler27 (resumo, compradores, fatura por mês, pagar/reabrir fatura, reembolsos, configurações) usando o mesmo BD do FinControl</li><li>Análises com cartões de crédito; faturas fechadas e não pagas aparecem em Contas a pagar</li>
           </ul></div>
@@ -3486,7 +3499,7 @@ const FC_CARDS_SRC="";
   };
   const todayLabel = () => new Date().toLocaleDateString('pt-BR');
 
-  document.title = 'FinControl v2.37 Pro';
+  document.title = 'FinControl v2.38 Pro';
 
   // Totais diários: somente contas cuja moeda é BRL; contas USD/EUR e demais moedas ficam fora.
   function updateAccountsTotals() {
@@ -4093,7 +4106,7 @@ function openPdf(chart){
    th,td{padding:7px 8px;border-bottom:1px solid #e2e8f0;text-align:left}th{font-size:11px;text-transform:uppercase;color:#64748b}.r{text-align:right}.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
    tfoot td{font-weight:700}.foot{margin-top:22px;font-size:10px;color:#94a3b8}@media print{.bar{display:none}body{padding:0}}</style></head><body>
    <div class="bar"><span>Pré-visualização. Use “Salvar como PDF” e escolha “Salvar como PDF” como destino de impressão.</span><button onclick="window.print()">Salvar como PDF / Imprimir</button><button class="g" onclick="window.close()">Fechar</button></div>
-   <h1>${esc(title)}</h1><div class="sub">${period?esc(period)+' · ':''}Gerado em ${esc(when)}${user?' · '+esc(user):''} · FinControl v2.37 Pro</div>
+   <h1>${esc(title)}</h1><div class="sub">${period?esc(period)+' · ':''}Gerado em ${esc(when)}${user?' · '+esc(user):''} · FinControl v2.38 Pro</div>
    ${img?`<img src="${img}" alt="Gráfico">`:''}<h2>Análise</h2><ul>${a.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
    <h2>Detalhamento</h2><table><thead><tr><th>Item</th><th class="r">Valor</th><th class="r">%</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Total</td><td class="r">${R(a.total)}</td><td class="r">100,0%</td></tr></tfoot></table>
    <div class="foot">Relatório gerado pelo FinControl. Valores em reais (BRL).</div>
@@ -4727,7 +4740,7 @@ const p2=n=>String(n).padStart(2,'0');
 const ymNow=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1);};
 const addM=(ym,k)=>{let y=+ym.slice(0,4),m=+ym.slice(5,7)+k;while(m>12){m-=12;y++;}while(m<1){m+=12;y--;}return y+'-'+p2(m);};
 const mlab=ym=>{const s=new Date(+ym.slice(0,4),+ym.slice(5,7)-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});return s.charAt(0).toUpperCase()+s.slice(1);};
-const VERSION='v2.37 Pro';
+const VERSION='v2.38 Pro';
 
 // ---------- 1. Início: caixa de seleção do mês ----------
 window.fcHomeSelect=function(u,ym){
@@ -4788,7 +4801,7 @@ const oAn=window.renderAnalyticsFC;if(typeof oAn==='function'&&!oAn.__pdf){const
 
 // ---------- 3. Manual descritivo e histórico de atualizações ----------
 const CHANGELOG=[
-  {v:'v2.37 Pro',d:'26/11/2026',t:['Início › Contas, faturas e depósitos: faturas de cartões com vencimento anterior ao fechamento (ex.: fecha dia 29, vence dia 5) agora aparecem no mês do vencimento, como as demais; o mês da fatura passa a ser sempre o mês do vencimento, e a lista é ordenada por data.','Investimentos: novo botão “Aportar” em cada aplicação, com duas opções: aportar dinheiro de uma conta em R$ (a conta é debitada e o investimento aumenta, com lançamento no Extrato) ou atualizar o rendimento, somando os juros ou informando o saldo atual. Abaixo das aplicações, uma tabela mostra as movimentações do investimento selecionado (clique na aplicação para trocar).','Acesso reformulado: login validado no servidor, com senhas protegidas por hash e sessão com expiração; a senha única de acesso foi eliminada.','Cada usuário passa a ter o próprio banco de dados no GitHub, criado automaticamente no primeiro acesso; um banco antigo é migrado pelo servidor.','Licenças: teste de 7 dias, mensal, anual ou vitalícia, configuradas pelo administrador (cada acréscimo soma ao saldo restante). O login informa se a licença é vitalícia ou quantos dias restam, e o acesso é bloqueado quando ela expira.','Nova página /admin, separada do aplicativo, para criar usuários, bloquear, redefinir senha e gerenciar licenças.','Configurações › Minha conta: dados de acesso, licença e troca de senha pelo próprio usuário; senhas temporárias exigem troca no primeiro acesso.','Removida a senha padrão do código; o banco de cada usuário nunca contém senhas nem dados de outros usuários.','Configurações: novo painel “Pix para reembolso” (tipo e chave Pix, nome do recebedor e cidade), com o botão “Gerar QR de teste (R$ 1,00)” para conferir a leitura no banco.','Demonstrativo: o QR Code Pix, com o valor a pagar e a chave cadastrada, aparece no topo à direita, ao lado do devedor, com o código “copia e cola” logo abaixo; a chave continua escrita em caixa própria.','Demonstrativo: o aplicativo não pergunta mais a chave Pix ao visualizar; usa o cadastro das Configurações. Sem saldo pendente, o QR não é gerado.','Versão v2.37 Pro exibida em todo o aplicativo, inclusive na tela de login. Manual e histórico de versões atualizados.']},
+  {v:'v2.38 Pro',d:'26/11/2026',t:['Início › Contas, faturas e depósitos: faturas de cartões com vencimento anterior ao fechamento (ex.: fecha dia 29, vence dia 5) agora aparecem no mês do vencimento, como as demais; o mês da fatura passa a ser sempre o mês do vencimento, e a lista é ordenada por data.','Investimentos: novo botão “Aportar” em cada aplicação, com duas opções: aportar dinheiro de uma conta em R$ (a conta é debitada e o investimento aumenta, com lançamento no Extrato) ou atualizar o rendimento, somando os juros ou informando o saldo atual. Abaixo das aplicações, uma tabela mostra as movimentações do investimento selecionado (clique na aplicação para trocar).','Acesso reformulado: login validado no servidor, com senhas protegidas por hash e sessão com expiração; a senha única de acesso foi eliminada.','Cada usuário passa a ter o próprio banco de dados no GitHub, criado automaticamente no primeiro acesso; um banco antigo é migrado pelo servidor.','Licenças: teste de 7 dias, mensal, anual ou vitalícia, configuradas pelo administrador (cada acréscimo soma ao saldo restante). O login informa se a licença é vitalícia ou quantos dias restam, e o acesso é bloqueado quando ela expira.','Nova página /admin, separada do aplicativo, para criar usuários, bloquear, redefinir senha e gerenciar licenças.','Configurações › Minha conta: dados de acesso, licença e troca de senha pelo próprio usuário; senhas temporárias exigem troca no primeiro acesso.','Removida a senha padrão do código; o banco de cada usuário nunca contém senhas nem dados de outros usuários.','Configurações: novo painel “Pix para reembolso” (tipo e chave Pix, nome do recebedor e cidade), com o botão “Gerar QR de teste (R$ 1,00)” para conferir a leitura no banco.','Demonstrativo: o QR Code Pix, com o valor a pagar e a chave cadastrada, aparece no topo à direita, ao lado do devedor, com o código “copia e cola” logo abaixo; a chave continua escrita em caixa própria.','Demonstrativo: o aplicativo não pergunta mais a chave Pix ao visualizar; usa o cadastro das Configurações. Sem saldo pendente, o QR não é gerado.','Versão v2.38 Pro exibida em todo o aplicativo, inclusive na tela de login. Manual e histórico de versões atualizados.']},
   {v:'v2.36 Pro',d:'26/11/2026',t:['Correção: os títulos das colunas do Extrato e de Terceiros estavam trocados (o cabeçalho da tabela errada tinha sido alterado na v2.33). Extrato: Data Compra, Descrição, Origem / Destino, Valor e Ação. Terceiros: Data, Pessoa, Cartão, Item / Parcela, Valor e Ação.','Importar / Exportar faturas (padrão djc-card-invoices v1, compatível com Controler27 e CFFC): novo botão na barra superior e na aba Terceiros, além da aba Cartões, onde já existia.','Exportação padrão: compras de terceiros cuja fatura está totalmente reembolsada vão marcadas como reembolsadas no arquivo.','Versão v2.36 Pro exibida em todo o aplicativo, inclusive na tela de login. Manual e histórico de versões atualizados.']},
   {v:'v2.35 Pro',d:'25/11/2026',t:['Terceiros: novo botão “Reembolso geral”, que registra um único recebimento para as faturas da pessoa filtrada; o valor é distribuído da fatura com data limite mais antiga para a mais nova e aceita pagamento parcial.','Terceiros: o reembolso geral cria um único lançamento de entrada no Extrato, com o total recebido; “estornar” desfaz o recebimento inteiro.','Terceiros: o botão “Registrar reembolso” de cada fatura foi removido; o reembolso passa a ser feito apenas pelo Reembolso geral (inclusive quando só há uma fatura).','Demonstrativo: ao gerar, o app pergunta a chave Pix para o reembolso; ela aparece somente no documento e não é salva no aplicativo.','Demonstrativo: os recebimentos do reembolso geral são listados em cada fatura atendida.','Versão v2.35 Pro exibida em todo o aplicativo, inclusive na tela de login. Manual e histórico de versões atualizados.']},
   {v:'v2.34 Pro',d:'25/11/2026',t:['Terceiros: reembolso de verdade — registre a data, o valor recebido e a conta de destino; o app cria a entrada no Extrato e soma o valor ao saldo da conta.','Terceiros: aceita reembolso parcial; a fatura passa de Pendente para Parcial e depois Reembolsado, e cada recebimento pode ser estornado.','Terceiros: o status agora fica na fatura (pessoa + cartão + vencimento) e não mais em cada compra; as compras aparecem agrupadas por fatura.','Demonstrativo: data limite para reembolso em destaque; vencimentos 5 e 6 aparecem como dia 5 e vencimentos 20 e 25 como dia 20 (a data fiel permanece no cadastro do cartão); mostra recebimentos e saldo por fatura.','Demonstrativo: o botão passou a visualizar o documento, com as opções Salvar JPG, Salvar PDF ou Imprimir.','Cartões e Relatórios: “A receber de terceiros” e o filtro de reembolso passam a considerar o saldo da fatura.','Versão v2.34 Pro exibida em todo o aplicativo, inclusive na tela de login. Manual e histórico de versões atualizados.']},
@@ -4814,7 +4827,7 @@ const CHANGELOG=[
  {v:'v2.14 Pro',d:'data não registrada',t:['Simplificação financeira e segurança: resumo de saldos em BRL, zeragem financeira com confirmação, backup JSON e ponto de restauração.']},
  {v:'v2.13 e anteriores',d:'data não registrada',t:['Agenda (recorrência, parcelamento, edição de séries), transferência de investimentos, cotação de contas globais, relatório com gráficos de 12 meses, salvamento ao sair, modo mobile, logos de bancos e bandeiras, extrato por período, relatórios com exportação CSV, central de usuários. Detalhes em Sobre › Registro de alterações.']}];
 const MANUAL=[
- ['Visão geral',['Esta edição é a versão v2.37 Pro; a identificação da versão é exibida de forma consistente na tela de login, no topo do aplicativo, na janela Sobre, na Ajuda e nos relatórios. O FinControl Pro é um controle financeiro pessoal que reúne contas correntes, contas internacionais, cartões de crédito, investimentos em CDB, agendamentos de contas a pagar e a receber, extrato, compras para terceiros, análises e relatórios, com vários usuários no mesmo aplicativo.','Gravação em fila: ao criar, editar ou excluir um lançamento ou informação, a alteração é guardada na cópia local do navegador e entra em uma fila. Um aviso laranja ao lado do seu nome, no topo, mostra quantas atualizações estão pendentes de gravar; clique em “Gravar” para enviar tudo de uma vez ao banco em nuvem (só então aparece a janela “atualizando”). O botão de sincronização da barra também grava. O botão Logoff (ao lado do nome) força a gravação final no servidor e só encerra a sessão após confirmação; se a gravação falhar, você permanece conectado. “Recarregar BD” avisa que pendências seriam descartadas. O indicador de gravação mostra o estado e o horário do último salvamento no servidor.','O menu superior (faixa) tem as abas Início, Contas, Agendamentos, Investimentos, Extrato, Análises, Terceiros, Relatórios, Configurações, Cartões, Globais e Ajuda. Em Configurações, personalize a ordem pelo painel “Personalizar ordem das abas”; a escolha fica salva neste navegador. O botão de tema alterna entre claro e escuro. O aviso de pendências pisca em laranja até a gravação ser confirmada.']],
+ ['Visão geral',['Esta edição é a versão v2.38 Pro; a identificação da versão é exibida de forma consistente na tela de login, no topo do aplicativo, na janela Sobre, na Ajuda e nos relatórios. O FinControl Pro é um controle financeiro pessoal que reúne contas correntes, contas internacionais, cartões de crédito, investimentos em CDB, agendamentos de contas a pagar e a receber, extrato, compras para terceiros, análises e relatórios, com vários usuários no mesmo aplicativo.','Gravação em fila: ao criar, editar ou excluir um lançamento ou informação, a alteração é guardada na cópia local do navegador e entra em uma fila. Um aviso laranja ao lado do seu nome, no topo, mostra quantas atualizações estão pendentes de gravar; clique em “Gravar” para enviar tudo de uma vez ao banco em nuvem (só então aparece a janela “atualizando”). O botão de sincronização da barra também grava. O botão Logoff (ao lado do nome) força a gravação final no servidor e só encerra a sessão após confirmação; se a gravação falhar, você permanece conectado. “Recarregar BD” avisa que pendências seriam descartadas. O indicador de gravação mostra o estado e o horário do último salvamento no servidor.','O menu superior (faixa) tem as abas Início, Contas, Agendamentos, Investimentos, Extrato, Análises, Terceiros, Relatórios, Configurações, Cartões, Globais e Ajuda. Em Configurações, personalize a ordem pelo painel “Personalizar ordem das abas”; a escolha fica salva neste navegador. O botão de tema alterna entre claro e escuro. O aviso de pendências pisca em laranja até a gravação ser confirmada.']],
  ['Acesso e usuários',['Ao entrar, o aplicativo sempre abre na aba Início, no mês atual. A sessão é encerrada por inatividade (as atualizações pendentes são gravadas antes). A tela de login informa “Sincronizado em nuvem” e não mostra a janela de atualização do banco.','Cada usuário entra com e-mail e senha e tem o próprio banco de dados, criado no primeiro acesso. Ao entrar, o aplicativo informa se a licença é vitalícia ou quantos dias restam; a mesma informação fica na barra superior e em Configurações › Minha conta, onde você altera sua senha. Se a licença expirar, o acesso é bloqueado até a renovação. Usuários, licenças e senhas temporárias são gerenciados pelo administrador na página /admin.']],
  ['Início',['Mostra o resumo do mês escolhido: saldo das contas favoritas, contas a pagar e depósitos a receber, receitas × despesas, distribuição dos gastos (cartão, débito e terceiros) e rastreador de cartões com a fatura do mês e o limite.','Seletor de mês: use a caixa de seleção (ou as setas ‹ ›) para escolher o mês; “Mês atual” volta ao mês corrente. Todo o painel acompanha o mês escolhido.','Clique em uma conta, cartão ou valor para abrir o detalhe correspondente; o seletor “Ir” abre telas de lançamento e agendamento.']],
  ['Contas',['As contas aparecem em tabela, no mesmo modelo dos cartões, com o logotipo do banco: ordem (use as setas ou clique no número para escolher a posição), conta, saldo, entradas e saídas do mês, moeda, banco e ações, mais uma linha com o total em reais. “Nova Conta” cadastra; os ícones à direita atualizam o saldo, editam (nome, banco, tipo e moeda) ou excluem a conta.','“Ajustar saldo” corrige o valor da conta sem criar lançamento no extrato.','Clique na conta para ver os lançamentos do mês dela, navegar entre meses, editar ou excluir lançamentos. “Transferir entre Contas” move dinheiro entre suas contas (não conta como receita nem despesa).']],
@@ -5579,7 +5592,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <script>
 (()=>{const n=()=>{const a=document.getElementById('aboutModal')&&document.getElementById('aboutModal').firstElementChild;if(!a||a.querySelector('[data-fc-v237]'))return;
-a.insertAdjacentHTML('beforeend','<div data-fc-v237 class="border-t border-slate-200 dark:border-slate-700 pt-3 text-xs space-y-1"><div class="font-bold">v2.37 Pro · 26/11/2026</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Investimentos: botão “Aportar” em cada aplicação, para transferir dinheiro de uma conta ou atualizar o rendimento (juros).</li><li>Login no servidor, banco individual por usuário, licenças com aviso dos dias restantes e troca de senha em Configurações › Minha conta; usuários na página /admin.</li><li>Configurações: painel “Pix para reembolso” (chave, recebedor e cidade) e QR de teste.</li><li>Demonstrativo: QR Code Pix com o valor a pagar e código “copia e cola”, no topo à direita.</li><li>Versão exibida em todas as telas, inclusive no login; manual e histórico atualizados.</li></ul></div>');};
+a.insertAdjacentHTML('beforeend','<div data-fc-v237 class="border-t border-slate-200 dark:border-slate-700 pt-3 text-xs space-y-1"><div class="font-bold">v2.38 Pro · 26/11/2026</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Investimentos: botão “Aportar” em cada aplicação, para transferir dinheiro de uma conta ou atualizar o rendimento (juros).</li><li>Login no servidor, banco individual por usuário, licenças com aviso dos dias restantes e troca de senha em Configurações › Minha conta; usuários na página /admin.</li><li>Configurações: painel “Pix para reembolso” (chave, recebedor e cidade) e QR de teste.</li><li>Demonstrativo: QR Code Pix com o valor a pagar e código “copia e cola”, no topo à direita.</li><li>Versão exibida em todas as telas, inclusive no login; manual e histórico atualizados.</li></ul></div>');};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',n);else n();window.addEventListener('load',n);})();
 </script>
 
@@ -5794,6 +5807,219 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(window.MutationObserver) new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var a=ms[i].addedNodes; for(var j=0;j<a.length;j++){ var n=a[j]; if(n.nodeType===1){ if(n.tagName==='INPUT') conv(n); else scan(n); } } } }).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
+<style id="fc-m-css">
+html.fc-m #appContainer,html.fc-m #authContainer,html.fc-m #fcBootMsg,html.fc-m #fcToast{display:none!important}
+#mApp{display:none}
+html.fc-m #mApp{display:flex}
+html.fc-m,html.fc-m body{background:var(--bg)!important;margin:0;overscroll-behavior:none}
+html.fc-m{--bg:#f2f5fa;--card:#fff;--tx:#14233b;--mut:#6b7c93;--bd:#dde5f0;--pri:#1f5fae;--ok:#12805c;--no:#d1344b;--bar:rgba(255,255,255,.92)}
+html.fc-m.dark{--bg:#0b1220;--card:#131d2f;--tx:#e6edf7;--mut:#8da0ba;--bd:#25354d;--pri:#5b9bff;--ok:#34d399;--no:#fb7185;--bar:rgba(15,23,40,.92)}
+#mApp{position:fixed;inset:0;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Plus Jakarta Sans',sans-serif;color:var(--tx);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#mApp *{box-sizing:border-box}
+#mApp input,#mApp select{font-size:16px;width:100%;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);-webkit-appearance:none;appearance:none;user-select:text;-webkit-user-select:text}
+#mApp button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+.m-top{padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;display:flex;align-items:center;gap:8px;background:var(--bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.m-top h1{font-size:19px;font-weight:800;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-pill{font-size:11px;font-weight:700;padding:5px 9px;border-radius:99px;background:var(--card);border:1px solid var(--bd);color:var(--mut);white-space:nowrap}
+.m-pill.d{background:#ffedd5;color:#9a3412;border-color:#f97316}.m-pill.e{background:#ffe4e6;color:#be123c;border-color:#fb7185}
+.m-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 24px}
+.m-nav{display:flex;padding:6px 6px calc(env(safe-area-inset-bottom) + 4px);background:var(--bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--bd)}
+.m-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:700;color:var(--mut);padding:6px 0;min-height:48px}
+.m-nav button i{font-size:19px}.m-nav button.on{color:var(--pri)}
+.m-card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:10px}
+.m-hero{background:linear-gradient(135deg,#1f5fae,#2b7de0);color:#fff;border:0}
+.m-hero small{opacity:.8;font-size:12px}.m-hero b{display:block;font-size:30px;margin-top:2px;letter-spacing:-.5px}
+.m-row{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--bd);min-height:52px;width:100%;text-align:left}
+.m-row:last-child{border:0}.m-row .t{flex:1;min-width:0}.m-row .t b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-row .t small{color:var(--mut);font-size:12px}.m-row .v{font-weight:800;font-size:15px;white-space:nowrap}
+.neg{color:var(--no)}.pos{color:var(--ok)}
+.m-h{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin:16px 4px 6px}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m-btn{background:var(--pri);color:#fff!important;border-radius:14px;padding:14px;font-weight:700;font-size:15px;width:100%;min-height:48px}
+.m-btn.s{background:var(--card);color:var(--pri)!important;border:1px solid var(--bd)}.m-btn.r{background:var(--no)}
+.m-mon{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.m-mon button{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--bd);font-size:18px}.m-mon b{font-size:16px}
+.m-fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 68px);width:56px;height:56px;border-radius:28px;background:var(--pri);color:#fff;font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:5}
+.m-ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-end}
+.m-sh{background:var(--bg);width:100%;max-height:92%;overflow-y:auto;border-radius:22px 22px 0 0;padding:14px 14px calc(env(safe-area-inset-bottom) + 16px);color:var(--tx)}
+.m-sh h2{margin:0 0 12px;font-size:18px;display:flex;justify-content:space-between;align-items:center}.m-sh label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:10px 2px 4px}
+.m-seg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:3px}.m-seg button{flex:1;padding:10px;border-radius:9px;font-weight:700;color:var(--mut)}.m-seg button.on{background:var(--pri);color:#fff}
+.m-login{margin:auto;width:100%;max-width:380px;padding:24px}.m-login .m-card{padding:22px}
+.m-err{color:var(--no);font-size:13px;font-weight:600;text-align:center;margin-top:10px}
+.m-empty{text-align:center;color:var(--mut);padding:28px 10px;font-size:14px}
+.m-bar{height:7px;border-radius:4px;background:var(--bd);overflow:hidden;margin-top:8px}.m-bar i{display:block;height:100%;background:var(--pri)}
+</style>
+<div id="mApp"></div>
+<script id="fc-mobile">
+(()=>{'use strict';
+if(!window.FC_MOBILE)return;
+const A=document.getElementById('mApp'),esc=window.fcEsc||(s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+const r2=v=>Math.round((+v||0)*100)/100,p2=n=>String(n).padStart(2,'0');
+const R=n=>'R$ '+(+n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const td=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const mlab=ym=>MES[+ym.slice(5)-1]+' '+ym.slice(0,4);
+const addM=(ym,n)=>{let y=+ym.slice(0,4),m=+ym.slice(5)-1+n;y+=Math.floor(m/12);m=((m%12)+12)%12;return y+'-'+p2(m+1)};
+const dmy=d=>d?d.slice(8,10)+'/'+d.slice(5,7):'';
+const S={tab:'home',ym:td().slice(0,7),sub:null,sha:null,dirty:false,saving:false,err:false,q:'',msg:''};
+let DBX={users:[],financialData:{}},timer=null,SESS=null;
+const KEY=()=>sessionStorage.getItem('fc_key'),H=()=>({Authorization:'Bearer '+KEY()});
+const clr=()=>{sessionStorage.removeItem('fc_key');sessionStorage.removeItem('fc_sess');SESS=null};
+const U=()=>{const em=(DBX.users[0]&&DBX.users[0].email)||(SESS&&SESS.user&&SESS.user.email)||'local';if(!DBX.users.length&&SESS)DBX.users.push({id:SESS.user.id,name:SESS.user.name,email:SESS.user.email});const f=DBX.financialData=DBX.financialData||{};const u=f[em]=f[em]||{};['accounts','cards','transactions','cdbInvestments','schedules','tpPayments','settledSchedules'].forEach(k=>{if(!Array.isArray(u[k]))u[k]=[]});return u};
+const acc=(u,id)=>u.accounts.find(a=>a.id===id),card=(u,id)=>u.cards.find(c=>c.id===id);
+const isBRL=a=>!a.currency||String(a.currency).toUpperCase()==='BRL';
+const local=()=>{try{const s=JSON.stringify(DBX);localStorage.setItem('fincontrol_db_v205',s);localStorage.setItem('fincontrol_db',s)}catch(_){}};
+function cardYM(date,c){let ym=date.slice(0,7);if(c){const d=+date.slice(8,10),cl=+c.closingDay||1,du=+c.dueDay||1;if(d>cl)ym=addM(ym,1);if(du<=cl)ym=addM(ym,1)}return ym}
+/* ---------- rede ---------- */
+async function load(silent){
+ try{const r=await fetch('/api/db?t='+Date.now(),{cache:'no-store',headers:H()});
+  if(r.status===401){expired('Sessão expirada. Entre novamente.');return false}
+  if(r.status===402){expired('Sua licença expirou. Fale com o administrador.');return false}
+  if(r.ok){const d=await r.json();S.sha=d.sha;if(d.license&&SESS){SESS.license=d.license;try{sessionStorage.setItem('fc_sess',JSON.stringify(SESS))}catch(_){}}
+   const j=JSON.parse(decodeURIComponent(escape(atob(d.content))));if(j&&j.financialData){DBX=j;local();S.dirty=false;S.err=false;return true}}
+ }catch(e){}
+ if(!silent){const l=localStorage.getItem('fincontrol_db_v205')||localStorage.getItem('fincontrol_db');if(l){try{DBX=JSON.parse(l);S.err=true;return true}catch(_){}}}
+ return false}
+async function flush(){
+ if(S.saving||!KEY())return;clearTimeout(timer);S.saving=true;hdr();
+ try{const body=JSON.stringify(DBX,null,2),c=btoa(unescape(encodeURIComponent(body)));let ok=false;
+  for(let t=0;t<2&&!ok;t++){
+   const r=await fetch('/api/db',{method:'PUT',headers:{...H(),'Content-Type':'application/json'},body:JSON.stringify({message:'FinControl Mobile: atualização de fincontrol_bd_203.json',content:c,...(S.sha?{sha:S.sha}:{})})});
+   if(r.ok){const j=await r.json();S.sha=j.content.sha;ok=true}
+   else if(r.status===401){expired('Sessão expirada. Entre novamente.');return}
+   else if(r.status===402){expired('Sua licença expirou.');return}
+   else{const g=await fetch('/api/db?t='+Date.now(),{cache:'no-store',headers:H()});if(g.ok){const d=await g.json();S.sha=d.sha}}}
+  S.dirty=!ok;S.err=!ok}catch(e){S.err=true}
+ S.saving=false;hdr()}
+function commit(){local();S.dirty=true;clearTimeout(timer);timer=setTimeout(flush,1200);render()}
+function expired(msg){clr();S.msg=msg||'';DBX={users:[],financialData:{}};render()}
+/* ---------- UI base ---------- */
+const ic=n=>`<i class="fa-solid fa-${n}"></i>`;
+function hdr(){const p=document.getElementById('mPill');if(!p)return;p.className='m-pill'+(S.err?' e':S.dirty||S.saving?' d':'');p.textContent=S.saving?'Gravando…':S.err?'Sem sincronia':S.dirty?'Pendente':'Sincronizado'}
+function sheet(t,h){close();const o=document.createElement('div');o.className='m-ov';o.id='mOv';o.innerHTML=`<div class="m-sh"><h2><span>${t}</span><button onclick="mClose()" style="font-size:22px;padding:6px 10px">✕</button></h2>${h}</div>`;o.addEventListener('click',e=>{if(e.target===o)close()});A.appendChild(o)}
+function close(){const o=document.getElementById('mOv');if(o)o.remove()}
+window.mClose=close;
+const mon=()=>`<div class="m-mon"><button onclick="mM(-1)">‹</button><b>${mlab(S.ym)}</b><button onclick="mM(1)">›</button></div>`;
+window.mM=n=>{S.ym=addM(S.ym,n);render()};
+window.mTab=t=>{S.tab=t;S.sub=null;S.q='';render();const b=A.querySelector('.m-body');if(b)b.scrollTop=0};
+window.mSub=s=>{S.sub=s;render()};
+function render(){
+ if(!KEY()||!SESS)return renderLogin();
+ const u=U(),T={home:'Início',acc:'Contas',ext:'Extrato',card:'Cartões',more:'Mais'};
+ let body='';const sub=S.sub;
+ if(S.tab==='home')body=vHome(u);else if(S.tab==='acc')body=vAcc(u);else if(S.tab==='ext')body=vExt(u);else if(S.tab==='card')body=vCard(u);else body=vMore(u);
+ const nm=(DBX.users[0]&&DBX.users[0].name)||(SESS.user&&SESS.user.name)||'';
+ const y=A.querySelector('.m-body'),sc=y?y.scrollTop:0,ov=document.getElementById('mOv');
+ A.innerHTML=`<div class="m-top"><h1>${sub&&sub.t?esc(sub.t):T[S.tab]}</h1><span id="mPill" class="m-pill"></span></div><div class="m-body">${sub&&sub.back?`<button class="m-btn s" style="margin-bottom:10px" onclick="mSub(null)">‹ Voltar</button>`:''}${body}</div>${S.tab==='ext'&&!sub?`<button class="m-fab" onclick="fTx()">${ic('plus')}</button>`:''}<nav class="m-nav">${[['home','house','Início'],['acc','building-columns','Contas'],['ext','list-ul','Extrato'],['card','credit-card','Cartões'],['more','ellipsis','Mais']].map(a=>`<button class="${S.tab===a[0]?'on':''}" onclick="mTab('${a[0]}')">${ic(a[1])}<span>${a[2]}</span></button>`).join('')}</nav>`;
+ if(ov)A.appendChild(ov);const b=A.querySelector('.m-body');if(b)b.scrollTop=sc;hdr()}
+/* ---------- telas ---------- */
+const val=a=>`<span class="${a<0?'pos':'neg'}">${a<0?'+ ':'- '}${R(Math.abs(a))}</span>`;
+function txRow(u,t){const o=t.cardId?(card(u,t.cardId)||{}).name:(acc(u,t.accountId)||{}).name;return `<button class="m-row" onclick="vTx('${t.id}')"><div class="t"><b>${esc(t.description)}</b><small>${dmy(t.date)} · ${esc(o||'—')}${t.installments>1?` · ${t.installmentNumber}/${t.installments}`:''}${t.isThirdParty?' · '+esc(t.thirdPartyName||'terceiro'):''}</small></div><div class="v">${val(+t.amount)}</div></button>`}
+function vHome(u){
+ const tot=u.accounts.filter(isBRL).reduce((s,a)=>s+(+a.balance||0),0),ym=S.ym;
+ const mt=u.transactions.filter(t=>!t.cardId&&!t.isTransfer&&String(t.date).slice(0,7)===ym);
+ const inc=-mt.filter(t=>t.amount<0).reduce((s,t)=>s+t.amount,0),out=mt.filter(t=>t.amount>0).reduce((s,t)=>s+t.amount,0);
+ const inv=u.cards.map(c=>({c,v:u.transactions.filter(t=>t.cardId===c.id&&t.invoiceMonth===ym).reduce((s,t)=>s+(+t.amount||0),0)}));
+ const pend=u.schedules.filter(s=>s.status==='PENDING'&&String(s.dueDate).slice(0,7)===ym);
+ const pay=pend.filter(s=>s.type==='PAYABLE').reduce((s,x)=>s+x.amount,0),rec=pend.filter(s=>s.type!=='PAYABLE').reduce((s,x)=>s+x.amount,0);
+ const foreign=u.accounts.filter(a=>!isBRL(a));
+ return `<div class="m-card m-hero"><small>Saldo em contas (BRL)</small><b>${R(tot)}</b>${foreign.length?`<small>+ ${foreign.length} conta(s) em outra moeda</small>`:''}</div>
+ <div class="m-grid" style="margin-bottom:10px"><button class="m-btn" onclick="fTx()">${ic('plus')} Lançamento</button><button class="m-btn s" onclick="fTr()">${ic('right-left')} Transferir</button></div>
+ ${mon()}<div class="m-grid"><div class="m-card"><small style="color:var(--mut)">Receitas</small><b class="pos" style="display:block;font-size:17px">${R(inc)}</b></div><div class="m-card"><small style="color:var(--mut)">Despesas</small><b class="neg" style="display:block;font-size:17px">${R(out)}</b></div><div class="m-card"><small style="color:var(--mut)">A pagar</small><b class="neg" style="display:block;font-size:17px">${R(pay)}</b></div><div class="m-card"><small style="color:var(--mut)">A receber</small><b class="pos" style="display:block;font-size:17px">${R(rec)}</b></div></div>
+ <div class="m-h">Faturas do mês</div><div class="m-card">${inv.length?inv.map(x=>`<div class="m-row"><div class="t"><b>${esc(x.c.name)}</b><small>vence dia ${x.c.dueDay}</small></div><div class="v">${R(x.v)}</div></div>`).join(''):'<div class="m-empty">Nenhum cartão.</div>'}</div>`}
+function vAcc(u){
+ if(S.sub&&S.sub.acc){const a=acc(u,S.sub.acc),l=u.transactions.filter(t=>t.accountId===a.id).sort((x,y)=>String(y.date).localeCompare(x.date));return `<div class="m-card m-hero"><small>${esc(a.bank||'')}</small><b>${esc(a.currency||'BRL')} ${(+a.balance).toLocaleString('pt-BR',{minimumFractionDigits:2})}</b></div><div class="m-card">${l.length?l.slice(0,150).map(t=>txRow(u,t)).join(''):'<div class="m-empty">Sem lançamentos.</div>'}</div>`}
+ return `<div class="m-card">${u.accounts.length?u.accounts.map(a=>`<button class="m-row" onclick="mSub({acc:'${a.id}',t:'${esc(a.name).replace(/'/g,'')}',back:1})"><div class="t"><b>${esc(a.name)}</b><small>${esc(a.bank||'')} · ${esc(a.currency||'BRL')}</small></div><div class="v ${a.balance<0?'neg':''}">${esc(a.currency||'BRL')} ${(+a.balance).toLocaleString('pt-BR',{minimumFractionDigits:2})}</div></button>`).join(''):'<div class="m-empty">Nenhuma conta.</div>'}</div><button class="m-btn" onclick="fAcc()">${ic('plus')} Nova conta</button>`}
+function vExt(u){
+ const q=S.q.toLowerCase(),l=u.transactions.filter(t=>String(t.date).slice(0,7)===S.ym&&(!q||String(t.description).toLowerCase().includes(q))).sort((a,b)=>String(b.date).localeCompare(a.date));
+ let h='',d='';l.forEach(t=>{if(t.date!==d){d=t.date;h+=`<div class="m-h">${dmy(d)}</div>`}h+=`<div class="m-card" style="padding:2px 12px;margin-bottom:6px">${txRow(u,t)}</div>`});
+ return `${mon()}<input type="search" placeholder="Buscar lançamento…" value="${esc(S.q)}" oninput="S_q(this.value)" style="margin-bottom:6px">${h||'<div class="m-empty">Nenhum lançamento neste mês.</div>'}`}
+window.S_q=v=>{S.q=v;const p=A.querySelector('.m-body');const i=A.querySelector('input[type=search]');render();const n=A.querySelector('input[type=search]');if(n){n.focus();n.setSelectionRange(v.length,v.length)}};
+function vCard(u){
+ if(S.sub&&S.sub.card){const c=card(u,S.sub.card),l=u.transactions.filter(t=>t.cardId===c.id&&t.invoiceMonth===S.ym).sort((a,b)=>String(b.date).localeCompare(a.date)),tot=l.reduce((s,t)=>s+(+t.amount||0),0);
+  return `${mon()}<div class="m-card m-hero"><small>Fatura ${mlab(S.ym)} · vence dia ${c.dueDay}</small><b>${R(tot)}</b></div><div class="m-card">${l.length?l.map(t=>txRow(u,t)).join(''):'<div class="m-empty">Sem compras nesta fatura.</div>'}</div>`}
+ return `${mon()}${u.cards.length?u.cards.map(c=>{const v=u.transactions.filter(t=>t.cardId===c.id&&t.invoiceMonth===S.ym).reduce((s,t)=>s+(+t.amount||0),0),used=u.transactions.filter(t=>t.cardId===c.id&&String(t.invoiceMonth)>=td().slice(0,7)).reduce((s,t)=>s+(+t.amount||0),0),pc=c.limit?Math.min(100,Math.max(0,used/c.limit*100)):0;
+ return `<button class="m-card" style="width:100%;text-align:left" onclick="mSub({card:'${c.id}',t:'${esc(c.name).replace(/'/g,'')}',back:1})"><div style="display:flex;justify-content:space-between"><b>${esc(c.name)}</b><b>${R(v)}</b></div><small style="color:var(--mut)">${esc(c.holder||'')} · fecha dia ${c.closingDay} · vence dia ${c.dueDay}</small>${c.limit?`<div class="m-bar"><i style="width:${pc}%"></i></div><small style="color:var(--mut)">Limite usado ${R(used)} de ${R(c.limit)}</small>`:''}</button>`}).join(''):'<div class="m-empty">Nenhum cartão.</div>'}`}
+function vMore(u){
+ const s=S.sub;
+ if(s&&s.k==='sch'){const l=u.schedules.filter(x=>x.status==='PENDING').sort((a,b)=>String(a.dueDate).localeCompare(b.dueDate));return `<div class="m-card">${l.length?l.map(x=>`<button class="m-row" onclick="vSch('${x.id}')"><div class="t"><b>${esc(x.description)}</b><small>${dmy(x.dueDate)}/${String(x.dueDate).slice(0,4)} · ${x.type==='PAYABLE'?'a pagar':'a receber'}</small></div><div class="v ${x.type==='PAYABLE'?'neg':'pos'}">${R(x.amount)}</div></button>`).join(''):'<div class="m-empty">Nada pendente.</div>'}</div><button class="m-btn" onclick="fSch()">${ic('plus')} Novo agendamento</button>`}
+ if(s&&s.k==='inv')return `<div class="m-card">${u.cdbInvestments.length?u.cdbInvestments.map(x=>`<div class="m-row"><div class="t"><b>${esc(x.name||x.description||'Investimento')}</b><small>${esc(x.bank||x.institution||'')}</small></div><div class="v">${R(x.amount)}</div></div>`).join(''):'<div class="m-empty">Nenhum investimento.</div>'}</div>`;
+ if(s&&s.k==='tp'){const g={};u.transactions.filter(t=>t.isThirdParty&&!t.isReimbursed&&t.amount>0).forEach(t=>{const n=t.thirdPartyName||'Sem nome';g[n]=(g[n]||0)+t.amount});const k=Object.keys(g).sort((a,b)=>g[b]-g[a]);return `<div class="m-card">${k.length?k.map(n=>`<div class="m-row"><div class="t"><b>${esc(n)}</b><small>pendente de reembolso</small></div><div class="v neg">${R(g[n])}</div></div>`).join(''):'<div class="m-empty">Nada pendente com terceiros.</div>'}</div>`}
+ const it=(k,i,t)=>`<button class="m-row" onclick="mSub({k:'${k}',t:'${t}',back:1})"><span style="width:28px;text-align:center;color:var(--pri)">${ic(i)}</span><div class="t"><b>${t}</b></div><span style="color:var(--mut)">›</span></button>`;
+ return `<div class="m-card">${it('sch','calendar-check','Agendamentos')}${it('inv','chart-line','Investimentos')}${it('tp','users','Terceiros')}</div>
+ <div class="m-card"><div class="m-row"><div class="t"><b>${esc(SESS.user.name||'')}</b><small>${esc(SESS.user.email||'')}</small></div></div>
+ <button class="m-row" onclick="mDark()"><span style="width:28px;text-align:center;color:var(--pri)">${ic('moon')}</span><div class="t"><b>Tema claro/escuro</b></div></button>
+ <button class="m-row" onclick="mSync()"><span style="width:28px;text-align:center;color:var(--pri)">${ic('rotate')}</span><div class="t"><b>Sincronizar agora</b></div></button>
+ <button class="m-row" onclick="mDesk()"><span style="width:28px;text-align:center;color:var(--pri)">${ic('desktop')}</span><div class="t"><b>Usar versão desktop</b></div></button></div>
+ <button class="m-btn r" onclick="mOut()">Sair</button><p class="m-empty">FinControl v2.38 Mobile</p>`}
+/* ---------- ações ---------- */
+window.mDark=()=>{document.documentElement.classList.toggle('dark');localStorage.setItem('fc_dark_mode',document.documentElement.classList.contains('dark')?'1':'0')};
+window.mSync=async()=>{if(S.dirty)await flush();else{await load(true)}render()};
+window.mDesk=()=>{sessionStorage.setItem('fc_view','desktop');location.reload()};
+window.mOut=async()=>{if(S.dirty)await flush();clr();DBX={users:[],financialData:{}};render()};
+const srcOpts=u=>`<optgroup label="Contas">${u.accounts.map(a=>`<option value="acc_${a.id}">${esc(a.name)} (${esc(a.currency||'BRL')})</option>`).join('')}</optgroup><optgroup label="Cartões">${u.cards.map(c=>`<option value="card_${c.id}">${esc(c.name)}</option>`).join('')}</optgroup>`;
+window.fTx=()=>{const u=U();window._k=1;sheet('Novo lançamento',`<div class="m-seg"><button id="kOut" class="on" onclick="kSet(1)">Saída</button><button id="kIn" onclick="kSet(-1)">Entrada</button></div><label>Valor (R$)</label><input id="fV" inputmode="decimal" placeholder="0,00"><label>Descrição</label><input id="fD"><label>Data</label><input id="fT" type="date" value="${td()}"><label>Origem</label><select id="fS" onchange="document.getElementById('fPW').style.display=this.value.startsWith('card_')?'block':'none'">${srcOpts(u)}</select><div id="fPW" style="display:none"><label>Parcelas</label><input id="fP" type="number" inputmode="numeric" min="1" max="60" value="1"></div><label style="display:flex;gap:8px;align-items:center"><input id="fTP" type="checkbox" style="width:22px;height:22px;padding:0" onchange="document.getElementById('fTN').style.display=this.checked?'block':'none'">Gasto de terceiro</label><input id="fTN" placeholder="Nome do terceiro" style="display:none"><div style="height:14px"></div><button class="m-btn" onclick="sTx()">Salvar</button>`);document.getElementById('fPW').style.display=document.getElementById('fS').value.startsWith('card_')?'block':'none'};
+window.kSet=k=>{window._k=k;document.getElementById('kOut').classList.toggle('on',k===1);document.getElementById('kIn').classList.toggle('on',k===-1)};
+const num=s=>{s=String(s).trim();if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)};
+window.sTx=()=>{const u=U(),v=num(document.getElementById('fV').value),d=document.getElementById('fD').value.trim(),date=document.getElementById('fT').value,src=document.getElementById('fS').value;
+ if(!(v>0)||!d||!date||!src)return alert('Informe valor, descrição, data e origem.');
+ const amt=r2(v*window._k),isC=src.startsWith('card_'),cid=isC?src.slice(5):null,aid=isC?null:src.slice(4),c=cid?card(u,cid):null,n=isC?Math.max(1,Math.min(60,parseInt(document.getElementById('fP').value,10)||1)):1,
+ tp=document.getElementById('fTP').checked,tn=tp?document.getElementById('fTN').value.trim():null,ts=Date.now(),gid=n>1?'grp_'+ts:null,base=isC?cardYM(date,c):date.slice(0,7),per=r2(amt/n);
+ if(aid){const a=acc(u,aid);if(a)a.balance=r2((+a.balance)-amt)}
+ for(let i=0;i<n;i++){const t={id:n===1?'tx_'+ts:'tx_'+ts+'_'+i,cardId:cid,accountId:aid,description:d,amount:i===n-1?r2(amt-per*(n-1)):per,date,purchaseDate:date,invoiceMonth:addM(base,i),isThirdParty:tp,thirdPartyName:tn,isReimbursed:false};if(n>1){t.installmentGroupId=gid;t.installmentNumber=i+1;t.installments=n}u.transactions.push(t)}
+ close();commit()};
+window.vTx=id=>{const u=U(),t=u.transactions.find(x=>x.id===id);if(!t)return;sheet('Lançamento',`<div class="m-card"><b>${esc(t.description)}</b><div style="margin:6px 0;font-size:22px;font-weight:800">${val(+t.amount)}</div><small style="color:var(--mut)">${t.date} · ${esc((t.cardId?(card(u,t.cardId)||{}).name:(acc(u,t.accountId)||{}).name)||'—')}${t.installments>1?` · parcela ${t.installmentNumber}/${t.installments}`:''}</small></div><button class="m-btn r" onclick="dTx('${t.id}')">${ic('trash')} Excluir</button>`)};
+window.dTx=id=>{const u=U(),i=u.transactions.findIndex(x=>x.id===id);if(i<0)return;if(!confirm('Excluir este lançamento?'))return;const t=u.transactions[i];if(t.accountId){const a=acc(u,t.accountId);if(a)a.balance=r2((+a.balance)+(+t.amount))}u.transactions.splice(i,1);close();commit()};
+window.fTr=()=>{const u=U();if(u.accounts.length<2)return alert('Cadastre ao menos duas contas.');const o=u.accounts.map(a=>`<option value="${a.id}">${esc(a.name)} (${esc(a.currency||'BRL')})</option>`).join('');sheet('Transferência',`<label>De</label><select id="tF">${o}</select><label>Para</label><select id="tD">${o}</select><label>Valor</label><input id="tV" inputmode="decimal" placeholder="0,00"><label>Data</label><input id="tT" type="date" value="${td()}"><div style="height:14px"></div><button class="m-btn" onclick="sTr()">Transferir</button>`);document.getElementById('tD').selectedIndex=1};
+window.sTr=()=>{const u=U(),f=acc(u,document.getElementById('tF').value),d=acc(u,document.getElementById('tD').value),v=num(document.getElementById('tV').value),date=document.getElementById('tT').value;
+ if(!f||!d||f===d||!(v>0)||!date)return alert('Escolha contas diferentes e informe o valor.');
+ if((f.currency||'BRL')!==(d.currency||'BRL'))return alert('Transferência entre moedas diferentes: use a versão desktop (com cotação).');
+ const id='tr_'+Date.now();f.balance=r2(f.balance-v);d.balance=r2(+d.balance+v);
+ const mk=(a,amt,s,x)=>({id:'tx_'+id+x,accountId:a.id,cardId:null,description:'Transferência '+s+' '+(x==='_out'?d.name:f.name),amount:amt,date,purchaseDate:date,invoiceMonth:date.slice(0,7),isTransfer:true,transferId:id,isThirdParty:false,isReimbursed:false});
+ u.transactions.push(mk(f,v,'para','_out'),mk(d,-v,'de','_in'));close();commit()};
+window.fAcc=()=>{const B=(typeof BANK_STYLES!=='undefined'?BANK_STYLES:{OUTRO:{name:'Outro'}});sheet('Nova conta',`<label>Nome</label><input id="aN"><label>Banco</label><select id="aB">${Object.keys(B).map(k=>`<option value="${k}">${esc(B[k].name)}</option>`).join('')}</select><label>Saldo inicial</label><input id="aS" inputmode="decimal" placeholder="0,00"><div style="height:14px"></div><button class="m-btn" onclick="sAcc()">Salvar</button>`)};
+window.sAcc=()=>{const n=document.getElementById('aN').value.trim();if(!n)return alert('Informe o nome.');U().accounts.push({id:'acc_'+Date.now(),name:n,bank:document.getElementById('aB').value,type:'CHECKING',balance:num(document.getElementById('aS').value)||0,currency:'BRL'});close();commit()};
+window.fSch=()=>sheet('Novo agendamento',`<div class="m-seg"><button id="sP" class="on" onclick="window._st='PAYABLE';sP.classList.add('on');sR.classList.remove('on')">A pagar</button><button id="sR" onclick="window._st='RECEIVABLE';sR.classList.add('on');sP.classList.remove('on')">A receber</button></div><label>Descrição</label><input id="sD"><label>Valor</label><input id="sV" inputmode="decimal" placeholder="0,00"><label>Vencimento</label><input id="sT" type="date" value="${td()}"><div style="height:14px"></div><button class="m-btn" onclick="sSch()">Salvar</button>`,window._st='PAYABLE');
+window.sSch=()=>{const d=document.getElementById('sD').value.trim(),v=num(document.getElementById('sV').value),t=document.getElementById('sT').value;if(!d||!(v>0)||!t)return alert('Preencha todos os campos.');U().schedules.push({id:'sch_'+Date.now(),type:window._st||'PAYABLE',description:d,baseDescription:d,amount:v,dueDate:t,status:'PENDING',repeatMode:'ONCE',installment:1,totalInstallments:1});close();commit()};
+window.vSch=id=>{const u=U(),s=u.schedules.find(x=>x.id===id);if(!s)return;sheet(esc(s.description),`<div class="m-card"><div style="font-size:22px;font-weight:800">${R(s.amount)}</div><small style="color:var(--mut)">Vence ${s.dueDate}</small></div><label>${s.type==='PAYABLE'?'Pagar com a conta':'Receber na conta'}</label><select id="zA">${u.accounts.map(a=>`<option value="${a.id}">${esc(a.name)} (${esc(a.currency||'BRL')})</option>`).join('')}</select><label>Data</label><input id="zT" type="date" value="${td()}"><div style="height:14px"></div><button class="m-btn" onclick="sSet('${s.id}')">${s.type==='PAYABLE'?'Marcar como pago':'Marcar como recebido'}</button><div style="height:8px"></div><button class="m-btn r" onclick="dSch('${s.id}')">Excluir</button>`)};
+window.sSet=id=>{const u=U(),i=u.schedules.findIndex(x=>x.id===id),s=u.schedules[i],a=acc(u,document.getElementById('zA').value),date=document.getElementById('zT').value;if(!s||!a||!date)return alert('Escolha a conta e a data.');if(!isBRL(a))return alert('Use uma conta em BRL (ou a versão desktop).');
+ const pay=s.type==='PAYABLE',amt=pay?s.amount:-s.amount,t={id:'tx_sch_'+Date.now(),accountId:a.id,cardId:null,description:s.description,amount:amt,date,purchaseDate:date,invoiceMonth:date.slice(0,7),isThirdParty:false,isReimbursed:false};
+ a.balance=r2(a.balance-amt);u.transactions.push(t);u.schedules.splice(i,1);u.settledSchedules.push({...s,status:pay?'PAID':'RECEIVED',settledAt:date,settlementTransactionId:t.id,settledAccountId:a.id});close();commit()};
+window.dSch=id=>{if(!confirm('Excluir agendamento?'))return;const u=U();u.schedules=u.schedules.filter(x=>x.id!==id);close();commit()};
+/* ---------- login ---------- */
+function renderLogin(){
+ const m=S.msg;A.innerHTML=`<div class="m-login"><div class="m-card"><div style="text-align:center;margin-bottom:18px"><div style="font-size:34px;color:var(--pri)">${ic('vault')}</div><h1 style="margin:6px 0 2px;font-size:22px">FinControl</h1><small style="color:var(--mut)">v2.38 Mobile</small></div>
+ <label style="font-size:12px;font-weight:700;color:var(--mut)">E-mail</label><input id="lE" type="email" autocomplete="username" autocapitalize="none" autocorrect="off" inputmode="email" style="margin:4px 0 10px"><label style="font-size:12px;font-weight:700;color:var(--mut)">Senha</label><input id="lP" type="password" autocomplete="current-password" style="margin:4px 0 16px"><button class="m-btn" id="lB" onclick="mLogin()">Entrar</button><div class="m-err" id="lX">${esc(m)}</div></div></div>`;
+ ['lE','lP'].forEach(i=>document.getElementById(i).addEventListener('keydown',e=>{if(e.key==='Enter')mLogin()}))}
+window.mLogin=async()=>{
+ const e=document.getElementById('lE').value.trim().toLowerCase(),p=document.getElementById('lP').value,x=document.getElementById('lX'),b=document.getElementById('lB');
+ if(!e||!p){x.textContent='Informe o e-mail e a senha.';return}
+ b.disabled=true;b.textContent='Verificando…';x.textContent='';
+ try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,password:p})});let j={};try{j=await r.json()}catch(_){}
+  if(!r.ok){x.textContent=j.error||('Não foi possível validar o acesso (HTTP '+r.status+').');return}
+  const lic=j.user.license;if(lic&&lic.expired){x.textContent='Sua licença expirou. Fale com o administrador.';return}
+  try{const c=JSON.parse(localStorage.getItem('fincontrol_db_v205')||'null'),ce=c&&c.users&&c.users[0]&&String(c.users[0].email||'').toLowerCase();if(ce&&ce!==String(j.user.email).toLowerCase()){localStorage.removeItem('fincontrol_db_v205');localStorage.removeItem('fincontrol_db')}}catch(_){}
+  sessionStorage.setItem('fc_key',j.token);SESS={user:j.user,license:lic,mustChange:!!j.mustChange};sessionStorage.setItem('fc_sess',JSON.stringify(SESS));S.msg='';
+  if(!(await load())){clr();x.textContent='Acesso aceito, mas não foi possível carregar o banco de dados.';return}
+  S.tab='home';S.ym=td().slice(0,7);render();if(SESS.mustChange)fPw(true)
+ }catch(err){x.textContent='Falha ao entrar: '+(err.message||'erro de comunicação.')}
+ finally{b.disabled=false;b.textContent='Entrar'}};
+window.fPw=f=>sheet('Trocar senha',`${f?'<p style="font-size:13px;color:var(--mut)">Por segurança, defina uma nova senha para continuar.</p>':''}<label>Senha atual</label><input id="wA" type="password"><label>Nova senha (mín. 8)</label><input id="wN" type="password"><label>Confirmar</label><input id="wC" type="password"><div class="m-err" id="wX"></div><div style="height:10px"></div><button class="m-btn" onclick="sPw()">Salvar senha</button>`);
+window.sPw=async()=>{const a=wA.value,n=wN.value,c=wC.value,x=document.getElementById('wX');if(n.length<8)return x.textContent='A nova senha deve ter ao menos 8 caracteres.';if(n!==c)return x.textContent='A confirmação não confere.';if(n===a)return x.textContent='A nova senha deve ser diferente.';
+ try{const r=await fetch('/api/senha',{method:'POST',headers:{...H(),'Content-Type':'application/json'},body:JSON.stringify({atual:a,nova:n})});let j={};try{j=await r.json()}catch(_){}if(!r.ok)return x.textContent=j.error||'Não foi possível trocar a senha.';sessionStorage.setItem('fc_key',j.token);SESS.mustChange=false;sessionStorage.setItem('fc_sess',JSON.stringify(SESS));close()}catch(_){x.textContent='Falha de comunicação.'}};
+/* ---------- boot ---------- */
+if(localStorage.getItem('fc_dark_mode')==='1'||(localStorage.getItem('fc_dark_mode')===null&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark');
+document.addEventListener('visibilitychange',()=>{if(!KEY())return;if(document.visibilityState==='hidden'){if(S.dirty)flush()}else if(!S.dirty&&!S.saving)load(true).then(ok=>ok&&render())});
+window.addEventListener('pagehide',()=>{if(S.dirty)flush()});
+let idle;const rst=()=>{clearTimeout(idle);if(KEY())idle=setTimeout(async()=>{if(S.dirty)await flush();expired('Sessão encerrada após 15 minutos sem atividade.')},15*60*1000)};
+['touchstart','click','scroll'].forEach(e=>document.addEventListener(e,rst,{passive:true}));
+window.addEventListener('DOMContentLoaded',async()=>{
+ if(KEY()){try{SESS=JSON.parse(sessionStorage.getItem('fc_sess')||'null')}catch(_){}
+  if(SESS&&await load()){render();rst();return}clr()}
+ render()});
+})();
+</script>
+
 </body>
 </html>
 
