@@ -17,6 +17,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
+    /* Garante que as telas fiquem ocultas mesmo se o Tailwind (CDN) não carregar neste navegador */
+    #appContainer.hidden, #authContainer.hidden { display: none !important; }
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
@@ -144,6 +146,8 @@
 
 </head>
 <body class="bg-[#F4F7FC] dark:bg-slate-950 text-slate-700 dark:text-slate-200 min-h-screen flex flex-col antialiased transition-colors duration-200">
+  <div id="fcBootMsg" style="font-family:system-ui,sans-serif;padding:32px 20px;text-align:center;color:#334155;font-size:15px">Carregando o FinControl… Se esta mensagem não desaparecer, o navegador deste dispositivo é antigo demais ou o JavaScript está desativado: atualize o navegador ou acesse por outro dispositivo.</div>
+
 
   <!-- TELA DE AUTENTICAÇÃO -->
   <div id="authContainer" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#F4F7FC] dark:bg-slate-950">
@@ -259,7 +263,7 @@
             <div id="msCurrentUserAvatar" class="w-5 h-5 rounded-full bg-[#1b4e8e] text-white flex items-center justify-center font-bold text-[10px] overflow-hidden shrink-0">
               <i class="fa-solid fa-user text-[9px]"></i>
             </div>
-            <span id="msCurrentUserName" class="text-xs font-bold text-[#143e74] max-w-[120px] truncate">Ronando</span>
+            <span id="msCurrentUserName" class="text-xs font-bold text-[#143e74] max-w-[120px] truncate">Usuário</span>
           </button>
           <!-- Fila de gravação: atualizações pendentes -->
           <div id="fcPendingBox" role="status" aria-live="polite" title="Aguardando gravação">
@@ -1160,7 +1164,7 @@
       if (!uData) return;
 
       const nameEl = document.getElementById('msCurrentUserName');
-      if (nameEl) nameEl.textContent = window.CURRENT_USER.name || 'Ronando';
+      if (nameEl) nameEl.textContent = window.CURRENT_USER.name || 'Usuário';
 
       renderMsMoneyDashboard(uData);
       renderAccounts(uData);
@@ -1595,14 +1599,14 @@
           } 
           // Formato 2: Backup single user
           else if (parsed.exportType === 'single_user' && parsed.data) {
-            const email = (parsed.user && parsed.user.email) || (window.CURRENT_USER && window.CURRENT_USER.email) || "ronando13@gmail.com";
+            const email = (parsed.user && parsed.user.email) || (window.CURRENT_USER && window.CURRENT_USER.email) || ((window.FC_SESSION && window.FC_SESSION.user && window.FC_SESSION.user.email) || "usuario@local");
             if (!window.DB.financialData) window.DB.financialData = {};
             window.DB.financialData[email] = parsed.data;
             if (parsed.user) window.CURRENT_USER = parsed.user;
           } 
           // Formato 3: Objeto direto com tabelas
           else if (parsed.accounts || parsed.cards || parsed.transactions) {
-            const email = (window.CURRENT_USER && window.CURRENT_USER.email) || "ronando13@gmail.com";
+            const email = (window.CURRENT_USER && window.CURRENT_USER.email) || ((window.FC_SESSION && window.FC_SESSION.user && window.FC_SESSION.user.email) || "usuario@local");
             if (!window.DB.financialData) window.DB.financialData = {};
             window.DB.financialData[email] = {
               accounts: parsed.accounts || [],
@@ -2687,7 +2691,8 @@
     function fcAuthHeaders() { const k = sessionStorage.getItem('fc_key'); return k ? { 'Authorization': 'Bearer ' + k } : {}; }
     function fcClearSession() { sessionStorage.removeItem('fc_key'); sessionStorage.removeItem('fc_sess'); window.FC_SESSION = null; }
     function showAuthError(msg) { const e = $('authError'); if (e) { e.textContent = msg; e.classList.remove('hidden'); } }
-    function showLogin() { $('appContainer').classList.add('hidden'); $('authContainer').classList.remove('hidden'); }
+    function fcHideBoot() { var b = document.getElementById('fcBootMsg'); if (b) b.style.display = 'none'; }
+    function showLogin() { fcHideBoot(); $('appContainer').classList.add('hidden'); $('authContainer').classList.remove('hidden'); }
     function fcSessionExpired() { fcClearSession(); showLogin(); showAuthError('Sessão expirada. Entre novamente.'); }
     function fcLicenseExpired(msg) { fcClearSession(); showLogin(); showAuthError(msg || 'Sua licença expirou. Entre em contato com o administrador para renovar.'); }
     function fcLicText(l) {
@@ -2740,6 +2745,7 @@
     }
     function fcAfterEnter() { if (window.FC_SESSION && window.FC_SESSION.mustChange) fcOpenPwModal(true); }
     function bootApp() {
+      fcHideBoot();
       if (sessionStorage.getItem('fc_key')) {
         try { window.FC_SESSION = JSON.parse(sessionStorage.getItem('fc_sess') || 'null'); } catch (e) { window.FC_SESSION = null; }
         if (!window.FC_SESSION) { fcClearSession(); showLogin(); return; }
@@ -5572,6 +5578,35 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (()=>{const n=()=>{const a=document.getElementById('aboutModal')&&document.getElementById('aboutModal').firstElementChild;if(!a||a.querySelector('[data-fc-v237]'))return;
 a.insertAdjacentHTML('beforeend','<div data-fc-v237 class="border-t border-slate-200 dark:border-slate-700 pt-3 text-xs space-y-1"><div class="font-bold">v2.37 Pro · 26/11/2026</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Login no servidor, banco individual por usuário, licenças com aviso dos dias restantes e troca de senha em Configurações › Minha conta; usuários na página /admin.</li><li>Configurações: painel “Pix para reembolso” (chave, recebedor e cidade) e QR de teste.</li><li>Demonstrativo: QR Code Pix com o valor a pagar e código “copia e cola”, no topo à direita.</li><li>Versão exibida em todas as telas, inclusive no login; manual e histórico atualizados.</li></ul></div>');};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',n);else n();window.addEventListener('load',n);})();
+</script>
+
+<script>
+/* Campos de valor decimal (R$): aceitam vírgula em qualquer navegador, inclusive tablets antigos
+   em que <input type="number"> devolve vazio quando o valor é digitado como "765,00". */
+(function(){
+  function isDec(el){ if(!el||el.tagName!=='INPUT'||el.type!=='number') return false; var st=el.getAttribute('step'); return st==='any'||(!!st&&st.indexOf('.')>-1); }
+  function norm(v){
+    var s=String(v).replace(/\s/g,'');
+    if(s.indexOf(',')>-1) s=s.replace(/\./g,'').replace(',','.');
+    s=s.replace(/[^0-9.\-]/g,'').replace(/(?!^)-/g,'');
+    var i=s.indexOf('.'); if(i>-1) s=s.slice(0,i+1)+s.slice(i+1).replace(/\./g,'');
+    return s;
+  }
+  function conv(el){
+    if(!isDec(el)) return;
+    try{ el.type='text'; el.setAttribute('inputmode','decimal'); el.setAttribute('autocomplete','off'); el.setAttribute('data-fc-dec','1'); }catch(e){}
+  }
+  function scan(root){ try{ var l=(root.querySelectorAll?root:document).querySelectorAll('input[type="number"]'); for(var i=0;i<l.length;i++) conv(l[i]); }catch(e){} }
+  function fix(el){ if(el&&el.getAttribute&&el.getAttribute('data-fc-dec')){ var n=norm(el.value); if(n!==el.value) el.value=n; } }
+  document.addEventListener('input',function(e){ fix(e.target); },true);
+  document.addEventListener('change',function(e){ fix(e.target); },true);
+  document.addEventListener('submit',function(e){ var l=e.target.querySelectorAll?e.target.querySelectorAll('[data-fc-dec]'):[]; for(var i=0;i<l.length;i++) fix(l[i]); },true);
+  document.addEventListener('click',function(e){ var f=e.target&&e.target.closest?e.target.closest('form,.fixed'):null; if(f){ var l=f.querySelectorAll('[data-fc-dec]'); for(var i=0;i<l.length;i++) fix(l[i]); } },true);
+  scan(document);
+  document.addEventListener('DOMContentLoaded',function(){ scan(document); });
+  window.addEventListener('load',function(){ scan(document); });
+  if(window.MutationObserver) new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var a=ms[i].addedNodes; for(var j=0;j<a.length;j++){ var n=a[j]; if(n.nodeType===1){ if(n.tagName==='INPUT') conv(n); else scan(n); } } } }).observe(document.documentElement,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
