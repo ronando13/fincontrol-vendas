@@ -99,7 +99,7 @@ module.exports = k.handler(['POST'], async (req) => {
   // ---- avisos de licença por e-mail ----
   if (act === 'notifyGet') {
     const { data } = await k.loadUsers(true);
-    return { settings: N.cleanSettings(data.settings && data.settings.notify), mailReady: !!process.env.RESEND_API_KEY, cronReady: !!process.env.CRON_SECRET };
+    return { settings: N.cleanSettings(data.settings && data.settings.notify), mailReady: !!process.env.FC_RESEND_KEY, cronReady: !!process.env.CRON_SECRET };
   }
   if (act === 'notifySave') {
     const list = (Array.isArray(b.days) ? b.days : String(b.days || '').split(/[^0-9]+/)).map(n => parseInt(n, 10)).filter(n => n >= 1 && n <= 365);
@@ -113,7 +113,7 @@ module.exports = k.handler(['POST'], async (req) => {
   if (act === 'notifyTest') {
     const { data } = await k.loadUsers(true);
     const s = N.cleanSettings(data.settings && data.settings.notify);
-    const to = s.adminEmail || String(process.env.ADMIN_EMAIL || '').trim();
+    const to = s.adminEmail || String(process.env.FC_ADMIN_EMAIL || '').trim();
     if (!to) throw new k.HttpError(400, 'Salve primeiro o e-mail do administrador');
     try { await N.test(to); } catch (e) { throw new k.HttpError(502, 'Falha ao enviar: ' + e.message); }
     return { ok: true, to };
