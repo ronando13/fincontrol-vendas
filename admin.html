@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>FinControl Admin v2.38 Pro</title>
+<title>FinControl Admin v2.39 Pro</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config={darkMode:'class'}</script>
 <style>body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}</style>
@@ -16,7 +16,7 @@
   <form id="loginForm" class="bg-white w-full max-w-sm rounded-3xl shadow-xl p-8 space-y-4">
     <div class="text-center">
       <h1 class="text-xl font-extrabold">FinControl <span class="text-indigo-600">Admin</span></h1>
-      <p class="text-xs text-slate-400 mt-1">v2.38 Pro · acesso restrito ao administrador</p>
+      <p class="text-xs text-slate-400 mt-1">v2.39 Pro · acesso restrito ao administrador</p>
     </div>
     <div><label class="block text-xs font-semibold text-slate-500 mb-1" for="lEmail">E-mail</label><input id="lEmail" type="email" required autocomplete="username" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50"></div>
     <div><label class="block text-xs font-semibold text-slate-500 mb-1" for="lPass">Senha</label><input id="lPass" type="password" required autocomplete="current-password" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50"></div>
@@ -28,9 +28,10 @@
 <!-- PAINEL -->
 <div id="panel" class="hidden max-w-6xl mx-auto p-4 sm:p-6 space-y-5">
   <header class="flex flex-wrap items-center justify-between gap-3">
-    <div><h1 class="text-xl font-extrabold">FinControl <span class="text-indigo-600">Admin</span> <span class="text-xs font-semibold text-slate-400">v2.38 Pro</span></h1><p class="text-xs text-slate-500">Usuários, acessos e licenças</p></div>
+    <div><h1 class="text-xl font-extrabold">FinControl <span class="text-indigo-600">Admin</span> <span class="text-xs font-semibold text-slate-400">v2.39 Pro</span></h1><p class="text-xs text-slate-500">Usuários, acessos e licenças</p></div>
     <div class="flex gap-2">
       <button id="btnNew" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-xs font-bold">+ Novo usuário</button>
+      <button id="btnNotify" class="bg-white border border-slate-200 px-4 py-2 rounded-xl text-xs font-bold">Avisos</button>
       <button id="btnReload" class="bg-white border border-slate-200 px-4 py-2 rounded-xl text-xs font-bold">Atualizar</button>
       <button id="btnHelp" class="bg-white border border-slate-200 px-4 py-2 rounded-xl text-xs font-bold">Ajuda</button>
       <button id="btnOut" class="bg-white border border-slate-200 px-4 py-2 rounded-xl text-xs font-bold">Sair</button>
@@ -57,6 +58,7 @@
       <div><label class="block text-xs font-semibold text-slate-500 mb-1" for="uRole">Perfil</label><select id="uRole" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50"><option value="user">Usuário</option><option value="admin">Administrador</option></select></div>
       <div id="uDaysWrap"><label class="block text-xs font-semibold text-slate-500 mb-1" for="uDays">Dias de teste</label><input id="uDays" type="number" min="1" max="3650" value="7" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50"></div>
     </div>
+    <label class="flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" id="uNotify" class="rounded"> Avisar este usuário por e-mail sobre a licença (vencimento e expiração)</label>
     <div class="flex justify-end gap-2 pt-2"><button type="button" data-close class="px-4 py-2 text-xs font-semibold text-slate-500">Cancelar</button><button class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-xs font-bold">Salvar</button></div>
   </form>
 </div>
@@ -99,10 +101,28 @@
   </div>
 </div>
 
+<!-- MODAL: avisos por e-mail -->
+<div id="mNotify" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 space-y-3 max-h-[90vh] overflow-y-auto">
+    <h3 class="font-bold">Avisos de licença por e-mail</h3>
+    <p id="nStatus" class="text-[11px] text-slate-500"></p>
+    <label class="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" id="nEnabled" class="rounded"> Ativar avisos automáticos</label>
+    <div><label class="block text-xs font-semibold text-slate-500 mb-1" for="nDays">Avisar quando faltarem (dias)</label><input id="nDays" placeholder="7, 3, 1" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50"></div>
+    <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="nExpired" class="rounded"> Avisar também quando a licença expirar</label>
+    <div><label class="block text-xs font-semibold text-slate-500 mb-1" for="nAdmin">Seu e-mail (resumo para o administrador)</label><input id="nAdmin" type="email" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50"></div>
+    <p class="text-[11px] text-slate-400">Cada usuário só recebe o aviso se a opção “Avisar este usuário por e-mail” estiver marcada no cadastro dele. O resumo para você vale para todos.</p>
+    <p id="nResult" class="text-xs font-semibold"></p>
+    <div class="flex flex-wrap justify-between gap-2 pt-1">
+      <div class="flex gap-2"><button id="nTest" class="border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold hover:bg-slate-50">Enviar teste</button><button id="nRun" class="border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold hover:bg-slate-50">Verificar agora</button></div>
+      <div class="flex gap-2"><button data-close class="px-3 py-2 text-xs font-semibold text-slate-500">Fechar</button><button id="nSave" class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-xs font-bold">Salvar</button></div>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL: ajuda -->
 <div id="mHelp" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
   <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[88vh] flex flex-col">
-    <div class="p-6 pb-3 border-b border-slate-100"><h3 class="font-bold text-lg">Manual do painel administrador</h3><p class="text-xs text-slate-500">FinControl Admin v2.38 Pro · gerenciamento de usuários, acessos e licenças</p></div>
+    <div class="p-6 pb-3 border-b border-slate-100"><h3 class="font-bold text-lg">Manual do painel administrador</h3><p class="text-xs text-slate-500">FinControl Admin v2.39 Pro · gerenciamento de usuários, acessos e licenças</p></div>
     <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700 leading-relaxed">
 
       <section><h4 class="font-bold text-slate-900 mb-1">1. Visão geral</h4>
@@ -111,6 +131,7 @@
       <section><h4 class="font-bold text-slate-900 mb-1">2. Botões do topo</h4>
       <ul class="list-disc pl-5 space-y-1">
         <li><b>+ Novo usuário</b>: cadastra uma conta (ver item 4).</li>
+        <li><b>Avisos</b>: configura os e-mails automáticos de licença (ver item 11).</li>
         <li><b>Atualizar</b>: recarrega a lista do servidor. Use após mudanças feitas por outro administrador ou para ver o tamanho atual do banco.</li>
         <li><b>Ajuda</b>: abre este manual.</li>
         <li><b>Sair</b>: encerra a sessão do painel.</li>
@@ -169,6 +190,17 @@
         <li>Use o tamanho do BD para identificar contas com muito volume de dados.</li>
         <li>Clique em <b>Atualizar</b> antes de decisões importantes, para trabalhar com dados recentes.</li>
       </ul></section>
+      <section><h4 class="font-bold text-slate-900 mb-1">11. Avisos de licença por e-mail</h4>
+      <p class="mb-1">O botão <b>Avisos</b> configura o envio automático. O sistema verifica as licenças uma vez por dia.</p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><b>Ativar avisos automáticos</b>: liga ou desliga tudo. Desligado, nenhum e-mail é enviado.</li>
+        <li><b>Dias de aviso</b>: com quantos dias de antecedência avisar, por exemplo “7, 3, 1”. Cada faixa é avisada uma única vez por licença.</li>
+        <li><b>Avisar quando expirar</b>: envia também o aviso de licença expirada (somente nos primeiros dias após o vencimento).</li>
+        <li><b>Seu e-mail</b>: recebe um resumo diário com as licenças que entraram em alguma faixa, independentemente de o usuário ser avisado ou não.</li>
+        <li><b>Por usuário</b>: a caixa “Avisar este usuário por e-mail” (em Novo usuário e Editar) decide se ele mesmo recebe o aviso. O ícone ✉ na tabela marca quem recebe. Contas já existentes começam desmarcadas.</li>
+        <li><b>Enviar teste</b> manda um e-mail de teste para o seu endereço. <b>Verificar agora</b> salva as opções e executa a verificação na hora.</li>
+        <li>Não recebem aviso: licenças vitalícias, revogadas, usuários bloqueados e usuários que ainda não fizeram o primeiro acesso. Ao somar dias, os avisos daquela licença recomeçam.</li>
+      </ul></section>
     </div>
     <div class="p-4 border-t border-slate-100 flex justify-end"><button data-close class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-xs font-bold">Fechar</button></div>
   </div>
@@ -220,7 +252,7 @@
       var self=u.id===me;
       return '<tr><td class="p-4"><div class="font-semibold">'+esc(u.name)+(self?' <span class="text-[10px] text-slate-400">(você)</span>':'')+'</div><div class="text-xs text-slate-500">'+esc(u.email)+'</div></td>'
       +'<td class="p-4 text-xs">'+(u.role==='admin'?'<span class="px-2 py-1 rounded-lg bg-indigo-100 text-indigo-700 font-bold">Administrador</span>':'Usuário')+'</td>'
-      +'<td class="p-4">'+licBadge(u.license)+'<div class="text-[11px] text-slate-400 mt-1">BD: '+esc(fmtBytes(u.dbSize))+'</div></td>'
+      +'<td class="p-4">'+licBadge(u.license)+'<div class="text-[11px] text-slate-400 mt-1">BD: '+esc(fmtBytes(u.dbSize))+'</div>'+(u.notifyUser?'<div class="text-[11px] text-indigo-500" title="Recebe aviso de licença por e-mail">✉ avisa por e-mail</div>':'')+'</td>'
       +'<td class="p-4 text-xs">'+(u.active?'<span class="text-emerald-600 font-bold">Ativo</span>':'<span class="text-rose-600 font-bold">Bloqueado</span>')+(u.mustChange?'<div class="text-amber-600">trocar senha</div>':'')+'</td>'
       +'<td class="p-4 text-right whitespace-nowrap space-x-1">'
       +'<button data-a="lic" data-id="'+esc(u.id)+'" class="border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold hover:bg-slate-50">Licença</button>'
@@ -248,14 +280,14 @@
   function openUser(u){
     $('mTitle').textContent=u?'Editar usuário':'Novo usuário';
     $('uId').value=u?u.id:'';$('uName').value=u?u.name:'';$('uEmail').value=u?u.email:'';$('uRole').value=u?u.role:'user';
-    $('uRole').disabled=!!(u&&u.id===me);$('uDaysWrap').style.display=u?'none':'';$('uDays').value=7;show('mUser');
+    $('uRole').disabled=!!(u&&u.id===me);$('uDaysWrap').style.display=u?'none':'';$('uDays').value=7;$('uNotify').checked=!!(u&&u.notifyUser);show('mUser');
   }
   $('btnNew').onclick=function(){openUser(null)};
   $('fUser').addEventListener('submit',async function(e){
     e.preventDefault();var id=$('uId').value;
     try{
-      if(id){await api('update',{id:id,name:$('uName').value,email:$('uEmail').value,role:$('uRole').value});flash('Usuário atualizado.')}
-      else{var j=await api('create',{name:$('uName').value,email:$('uEmail').value,role:$('uRole').value,days:$('uDays').value});hide('mUser');showPw(j.user,j.tempPassword);flash('Usuário criado com '+$('uDays').value+' dia(s) de teste (a contagem começa no primeiro acesso).')}
+      if(id){await api('update',{id:id,name:$('uName').value,email:$('uEmail').value,role:$('uRole').value,notifyUser:$('uNotify').checked});flash('Usuário atualizado.')}
+      else{var j=await api('create',{name:$('uName').value,email:$('uEmail').value,role:$('uRole').value,days:$('uDays').value,notifyUser:$('uNotify').checked});hide('mUser');showPw(j.user,j.tempPassword);flash('Usuário criado com '+$('uDays').value+' dia(s) de teste (a contagem começa no primeiro acesso).')}
       hide('mUser');load();
     }catch(x){if(x.message!=='401')flash(x.message,true)}
   });
@@ -269,6 +301,37 @@
   };
   $('btnHelp').onclick=function(){show('mHelp')};
 
+  // avisos por e-mail
+  function nMsg(t,bad){var r=$('nResult');r.textContent=t;r.className='text-xs font-semibold '+(bad?'text-rose-600':'text-emerald-700')}
+  function nBody(){return {enabled:$('nEnabled').checked,days:$('nDays').value,notifyExpired:$('nExpired').checked,adminEmail:$('nAdmin').value}}
+  $('btnNotify').onclick=async function(){
+    try{
+      var j=await api('notifyGet'),s=j.settings;
+      $('nEnabled').checked=!!s.enabled;$('nDays').value=s.days.join(', ');$('nExpired').checked=s.notifyExpired!==false;$('nAdmin').value=s.adminEmail||'';
+      $('nStatus').textContent='Envio de e-mail: '+(j.mailReady?'configurado':'NÃO configurado (RESEND_API_KEY)')+' · Agendamento diário: '+(j.cronReady?'configurado':'NÃO configurado (CRON_SECRET)');
+      $('nResult').textContent='';show('mNotify');
+    }catch(x){if(x.message!=='401')flash(x.message,true)}
+  };
+  $('nSave').onclick=async function(){
+    try{var j=await api('notifySave',nBody());$('nDays').value=j.settings.days.join(', ');nMsg('Configuração salva.')}
+    catch(x){if(x.message!=='401')nMsg(x.message,true)}
+  };
+  $('nTest').onclick=async function(){
+    var b=$('nTest');b.disabled=true;nMsg('Enviando…');
+    try{await api('notifySave',nBody());var j=await api('notifyTest');nMsg('Teste enviado para '+j.to+'.')}
+    catch(x){if(x.message!=='401')nMsg(x.message,true)}
+    b.disabled=false;
+  };
+  $('nRun').onclick=async function(){
+    var b=$('nRun');b.disabled=true;nMsg('Verificando…');
+    try{
+      await api('notifySave',nBody());var j=await api('notifyRun');
+      if(j.skipped){nMsg(j.skipped+'. Marque “Ativar avisos automáticos” e tente de novo.',true)}
+      else{nMsg(j.due+' licença(s) em alerta · e-mails a usuários: '+j.userMails+' · resumo ao administrador: '+(j.adminMail?'enviado':'não enviado')+(j.errors.length?' · Erros: '+j.errors.join('; '):''),j.errors.length>0);load()}
+    }catch(x){if(x.message!=='401')nMsg(x.message,true)}
+    b.disabled=false;
+  };
+
   // licença
   function openLic(u){licUser=u;$('licWho').textContent=u.name+' · '+u.email;$('licNow').textContent='Situação atual: '+licText(u.license);$('lcDays').value='';show('mLic')}
   async function lic(body){
@@ -281,7 +344,7 @@
   $('lcRevoke').onclick=function(){if(confirm('Revogar a licença agora? O usuário perde o acesso aos dados imediatamente.'))lic({kind:'revoke'})};
 
   $('pwCopy').onclick=function(){var v=$('pwVal');v.select();try{navigator.clipboard.writeText(v.value)}catch(e){document.execCommand('copy')}$('pwCopy').textContent='Copiado'};
-  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){['mUser','mLic','mPw','mDel','mHelp'].forEach(hide);$('pwVal').value='';$('pwCopy').textContent='Copiar'})});
+  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){['mUser','mLic','mPw','mDel','mHelp','mNotify'].forEach(hide);$('pwVal').value='';$('pwCopy').textContent='Copiar'})});
 
   if(token){hide('loginBox');show('panel');load()}
 })();
