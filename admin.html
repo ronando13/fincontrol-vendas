@@ -42,7 +42,7 @@
       <tbody id="rows" class="divide-y divide-slate-100"></tbody>
     </table>
   </div>
-  <p class="text-[11px] text-slate-400">Cada acréscimo de dias soma ao saldo restante da licença. As senhas não ficam visíveis: use “Redefinir senha” para gerar uma senha temporária (mostrada uma única vez); o usuário é obrigado a trocá-la no próximo acesso.</p>
+  <p class="text-[11px] text-slate-400">Cada acréscimo de dias soma ao saldo restante da licença; em licença revogada ou expirada, conta a partir de hoje. Para quem ainda não acessou, os dias só começam a contar no primeiro login. As senhas não ficam visíveis: use “Redefinir senha” para gerar uma senha temporária (mostrada uma única vez); o usuário é obrigado a trocá-la no próximo acesso.</p>
 </div>
 
 <!-- MODAL: novo / editar -->
@@ -98,8 +98,9 @@
   function hide(id){$(id).classList.add('hidden')}
   function flash(t,bad){var m=$('msg');m.textContent=t;m.className='text-xs font-semibold rounded-xl px-4 py-2 '+(bad?'bg-rose-50 text-rose-700':'bg-emerald-50 text-emerald-700');setTimeout(function(){m.classList.add('hidden')},6000)}
   function fmtDate(iso){return iso?new Date(iso).toLocaleDateString('pt-BR'):''}
-  function licText(l){return l.lifetime?'Vitalícia':(l.expired?'Expirada'+(l.expiresAt?' em '+fmtDate(l.expiresAt):''):l.daysLeft+' dia(s) restante(s) · até '+fmtDate(l.expiresAt))}
-  function licBadge(l){var c=l.lifetime?'bg-emerald-100 text-emerald-700':(l.expired?'bg-rose-100 text-rose-700':(l.daysLeft<=7?'bg-amber-100 text-amber-700':'bg-sky-100 text-sky-700'));return '<span class="px-2 py-1 rounded-lg text-xs font-bold '+c+'">'+esc(licText(l))+'</span>'}
+  function fmtBytes(n){if(n==null)return 'indisponível';if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1).replace('.',',')+' KB';return (n/1048576).toFixed(2).replace('.',',')+' MB'}
+  function licText(l){return l.lifetime?'Vitalícia':(l.pending?l.pendingDays+' dia(s) · inicia no 1º acesso':l.expired?'Expirada'+(l.expiresAt?' em '+fmtDate(l.expiresAt):''):l.daysLeft+' dia(s) restante(s) · até '+fmtDate(l.expiresAt))}
+  function licBadge(l){var c=l.lifetime?'bg-emerald-100 text-emerald-700':(l.pending?'bg-violet-100 text-violet-700':l.expired?'bg-rose-100 text-rose-700':(l.daysLeft<=7?'bg-amber-100 text-amber-700':'bg-sky-100 text-sky-700'));return '<span class="px-2 py-1 rounded-lg text-xs font-bold '+c+'">'+esc(licText(l))+'</span>'}
 
   async function api(action,body){
     var r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify(Object.assign({action:action},body||{}))});
@@ -133,7 +134,7 @@
       var self=u.id===me;
       return '<tr><td class="p-4"><div class="font-semibold">'+esc(u.name)+(self?' <span class="text-[10px] text-slate-400">(você)</span>':'')+'</div><div class="text-xs text-slate-500">'+esc(u.email)+'</div></td>'
       +'<td class="p-4 text-xs">'+(u.role==='admin'?'<span class="px-2 py-1 rounded-lg bg-indigo-100 text-indigo-700 font-bold">Administrador</span>':'Usuário')+'</td>'
-      +'<td class="p-4">'+licBadge(u.license)+'</td>'
+      +'<td class="p-4">'+licBadge(u.license)+'<div class="text-[11px] text-slate-400 mt-1">BD: '+esc(fmtBytes(u.dbSize))+'</div></td>'
       +'<td class="p-4 text-xs">'+(u.active?'<span class="text-emerald-600 font-bold">Ativo</span>':'<span class="text-rose-600 font-bold">Bloqueado</span>')+(u.mustChange?'<div class="text-amber-600">trocar senha</div>':'')+'</td>'
       +'<td class="p-4 text-right whitespace-nowrap space-x-1">'
       +'<button data-a="lic" data-id="'+esc(u.id)+'" class="border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold hover:bg-slate-50">Licença</button>'
@@ -168,7 +169,7 @@
     e.preventDefault();var id=$('uId').value;
     try{
       if(id){await api('update',{id:id,name:$('uName').value,email:$('uEmail').value,role:$('uRole').value});flash('Usuário atualizado.')}
-      else{var j=await api('create',{name:$('uName').value,email:$('uEmail').value,role:$('uRole').value,days:$('uDays').value});hide('mUser');showPw(j.user,j.tempPassword);flash('Usuário criado com '+$('uDays').value+' dia(s) de teste.')}
+      else{var j=await api('create',{name:$('uName').value,email:$('uEmail').value,role:$('uRole').value,days:$('uDays').value});hide('mUser');showPw(j.user,j.tempPassword);flash('Usuário criado com '+$('uDays').value+' dia(s) de teste (a contagem começa no primeiro acesso).')}
       hide('mUser');load();
     }catch(x){if(x.message!=='401')flash(x.message,true)}
   });
