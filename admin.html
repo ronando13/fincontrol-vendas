@@ -308,7 +308,7 @@
     try{
       var j=await api('notifyGet'),s=j.settings;
       $('nEnabled').checked=!!s.enabled;$('nDays').value=s.days.join(', ');$('nExpired').checked=s.notifyExpired!==false;$('nAdmin').value=s.adminEmail||'';
-      $('nStatus').textContent='Envio de e-mail: '+(j.mailReady?'configurado':'NÃO configurado (RESEND_API_KEY)')+' · Agendamento diário: '+(j.cronReady?'configurado':'NÃO configurado (CRON_SECRET)');
+      $('nStatus').textContent='Envio de e-mail: '+(j.mailReady?'configurado':'NÃO configurado (FC_RESEND_KEY)')+' · Agendamento diário: '+(j.cronReady?'configurado':'NÃO configurado (CRON_SECRET)');
       $('nResult').textContent='';show('mNotify');
     }catch(x){if(x.message!=='401')flash(x.message,true)}
   };
