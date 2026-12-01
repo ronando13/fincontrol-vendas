@@ -5929,12 +5929,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <style id="fc-v240-sticky">
 /* v2.40: menu superior fixo com efeito vidro (telas largas; no celular a interface é a mobile) */
 @media (min-width:768px){
-  #appContainer{overflow:hidden;overflow:clip}
-  #msMoneyWindowShell{position:sticky;top:0;z-index:40;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);box-shadow:0 8px 24px rgba(8,28,62,.22)}
-  #msMoneyWindowShell .ms-titlebar{background:linear-gradient(180deg,rgba(108,161,222,.80) 0%,rgba(70,121,185,.78) 45%,rgba(43,97,163,.78) 50%,rgba(32,83,150,.80) 100%)}
-  #msMoneyWindowShell .ms-toolbar{background:linear-gradient(180deg,rgba(228,239,251,.72) 0%,rgba(204,224,246,.70) 48%,rgba(179,207,241,.68) 52%,rgba(199,219,244,.72) 100%)}
-  #msMoneyWindowShell .ms-ribbon{background:linear-gradient(180deg,rgba(72,128,197,.80) 0%,rgba(41,94,160,.80) 48%,rgba(25,75,138,.82) 52%,rgba(20,62,116,.85) 100%)}
-  html.night #msMoneyWindowShell .ms-toolbar,html.night #msMoneyWindowShell .ms-ribbon{background:rgba(5,7,12,.72)!important}
+  body.ms-money-mode #appContainer{overflow:visible;overflow:clip}
+  #msMoneyWindowShell{position:sticky;top:0;z-index:40;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:0 8px 24px rgba(8,28,62,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+  #msMoneyWindowShell .ms-titlebar{background:linear-gradient(180deg,rgba(108,161,222,.62) 0%,rgba(70,121,185,.58) 45%,rgba(43,97,163,.58) 50%,rgba(32,83,150,.62) 100%)}
+  #msMoneyWindowShell .ms-toolbar{background:linear-gradient(180deg,rgba(228,239,251,.55) 0%,rgba(204,224,246,.52) 48%,rgba(179,207,241,.50) 52%,rgba(199,219,244,.55) 100%)}
+  #msMoneyWindowShell .ms-ribbon{background:linear-gradient(180deg,rgba(72,128,197,.66) 0%,rgba(41,94,160,.64) 48%,rgba(25,75,138,.66) 52%,rgba(20,62,116,.70) 100%)}
+  html.night #msMoneyWindowShell .ms-toolbar,html.night #msMoneyWindowShell .ms-ribbon{background:rgba(5,7,12,.60)!important}
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   #msMoneyWindowShell .ms-titlebar,#msMoneyWindowShell .ms-toolbar,#msMoneyWindowShell .ms-ribbon{background-blend-mode:normal}
