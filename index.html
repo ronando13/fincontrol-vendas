@@ -167,7 +167,7 @@
         <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 mb-3 text-2xl shadow-sm">
           <i class="fa-solid fa-vault"></i>
         </div>
-        <h1 class="text-xl font-extrabold tracking-tight text-slate-800 dark:text-white ml-1">FinControl <span class="text-indigo-600 dark:text-indigo-400">v2.41 Pro</span></h1>
+        <h1 class="text-xl font-extrabold tracking-tight text-slate-800 dark:text-white ml-1">FinControl <span class="text-indigo-600 dark:text-indigo-400">v2.42 Pro</span></h1>
         <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Sincronizado em nuvem · build 6</p>
       </div>
 
@@ -199,7 +199,7 @@
           <div class="w-4 h-4 rounded-full bg-white/25 border border-white/40 flex items-center justify-center text-[10px] shadow-xs">
             <i class="fa-solid fa-coins text-amber-200"></i>
           </div>
-          <span class="text-xs font-semibold tracking-wide drop-shadow-xs">FinControl v2.41 Pro</span>
+          <span class="text-xs font-semibold tracking-wide drop-shadow-xs">FinControl v2.42 Pro</span>
           <span class="text-[10px] text-blue-100 bg-blue-900/60 px-2 py-0.5 rounded border border-blue-400/40 hidden sm:inline-block">
             <i class="fa-solid fa-database text-amber-300 mr-1"></i>BD: Banco pessoal (GitHub Conectado)
           </span>
@@ -263,7 +263,7 @@
             <div class="hidden group-hover:block group-focus-within:block absolute right-0 top-full bg-white border border-[#8faecf] shadow-lg rounded-xs py-1 w-60 z-50 text-slate-800 text-xs">
               <a href="javascript:void(0)" onclick="openModal('backupModal')" class="block px-3 py-1 hover:bg-[#3399ff] hover:text-white"><span>Backup e Importação JSON</span></a>
               <a href="javascript:void(0)" onclick="exportReportToCSV()" class="block px-3 py-1 hover:bg-[#3399ff] hover:text-white"><span>Exportar CSV</span></a>
-              <a href="javascript:void(0)" onclick="openModal('aboutModal')" class="block px-3 py-1 hover:bg-[#3399ff] hover:text-white"><span>Sobre o FinControl v2.41 Pro</span></a>
+              <a href="javascript:void(0)" onclick="openModal('aboutModal')" class="block px-3 py-1 hover:bg-[#3399ff] hover:text-white"><span>Sobre o FinControl v2.42 Pro</span></a>
               <div class="border-t border-slate-200 my-1"></div>
               <a href="javascript:void(0)" onclick="logout()" class="block px-3 py-1 hover:bg-rose-600 hover:text-white"><span>Sair</span></a>
             </div>
@@ -315,7 +315,7 @@
             
             <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-[#c8ddf2] gap-3">
               <div>
-                <h1 class="text-2xl font-bold text-[#143e74] tracking-tight">Meu Dinheiro <span class="text-xs font-normal text-[#486b99]">(FinControl v2.41 Pro)</span></h1>
+                <h1 class="text-2xl font-bold text-[#143e74] tracking-tight">Meu Dinheiro <span class="text-xs font-normal text-[#486b99]">(FinControl v2.42 Pro)</span></h1>
                 <div class="flex items-center gap-2 mt-1.5 text-xs">
                   <span class="font-bold text-[#143e74]">Escolha uma tarefa:</span>
                   <select id="msMoneyTaskSelect" class="border border-[#7fa8d5] bg-white px-2 py-1 text-xs text-[#143e74] rounded-xs shadow-inner focus:outline-none">
@@ -980,7 +980,7 @@
   <div id="aboutModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-xl w-full p-6 shadow-2xl text-slate-700 dark:text-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
-        <h3 class="text-base font-extrabold">FinControl <span class="text-indigo-500">v2.41 Pro</span></h3>
+        <h3 class="text-base font-extrabold">FinControl <span class="text-indigo-500">v2.42 Pro</span></h3>
         <button onclick="closeModal('aboutModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <p class="text-xs opacity-80 leading-relaxed">
@@ -2535,7 +2535,7 @@
           if (doc.me) col(TPM + 24, 'TOTAL DAS COMPRAS', doc.total, '#0f172a', true); else { col(TPM + 24, 'TOTAL DAS COMPRAS', doc.total, '#0f172a'); col(TPM + 360, 'JÁ REEMBOLSADO', doc.paid, '#059669'); col(TPM + 680, 'VALOR A PAGAR', doc.pend, doc.pend > 0.005 ? '#dc2626' : '#059669', true); }
         }
       });
-      g.font = `18px ${F}`; g.fillStyle = '#94a3b8'; g.textAlign = 'left'; g.fillText('Gerado pelo FinControl v2.41 Pro', TPM, H - 28);
+      g.font = `18px ${F}`; g.fillStyle = '#94a3b8'; g.textAlign = 'left'; g.fillText('Gerado pelo FinControl v2.42 Pro', TPM, H - 28);
       if (total > 1) { g.textAlign = 'right'; g.fillText(`Página ${idx + 1} de ${total}`, TPW - TPM, H - 28); }
       return c;
     }
@@ -2855,6 +2855,7 @@
       $('txPaymentSource').addEventListener('change', e => $('txInstWrap').classList.toggle('hidden', !e.target.value.startsWith('card_')));
       $('aboutModal').firstElementChild.classList.add('max-h-[85vh]', 'overflow-y-auto');
       $('aboutModal').firstElementChild.insertAdjacentHTML('beforeend', `<div class="border-t border-slate-200 dark:border-slate-700 pt-3 space-y-3"><h4 class="text-xs font-extrabold uppercase tracking-wide"><i class="fa-solid fa-clock-rotate-left text-indigo-500"></i> Registro de alterações</h4>
+        <div class="text-xs space-y-1"><div class="font-bold">v2.42 Pro</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Mobile otimizado para celulares, com navegação e formulários adaptados ao toque.</li><li>Central mobile “Todos os comandos do desktop” com operações avançadas, relatórios, importação/exportação, manutenção e administração.</li><li>Identificação da versão atualizada também no desktop; layout e funcionalidades desktop preservados.</li><li>Manual e histórico de revisões atualizados.</li></ul></div>
         <div class="text-xs space-y-1"><div class="font-bold">v2.41 Pro</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Mobile: editar, excluir (com pergunta nas parcelas), conferido, campo Fatura, filtros do Extrato, faturas por mês nos Cartões, filtros em Contas, Terceiros e Agendamentos</li></ul></div>
         <div class="text-xs space-y-1"><div class="font-bold">v2.40 Pro</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Menu superior fixo ao rolar, com efeito de vidro</li><li>Aviso de falha ao abrir o banco do usuário, com retorno ao login</li><li>Início: blocos e ordem configuráveis em Configurações</li><li>Cartões: campo Fatura em “Compra neste cartão”</li><li>Terceiros: o demonstrativo é salvo como Compras_Pessoa_AAAA-MM-DD_VALOR (data da fatura do filtro e total das compras), e não mais com a data do dia da geração</li></ul></div>
         <div class="text-xs space-y-1"><div class="font-bold">v2.39 Pro</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Cartões: caixinha “Conferido” à esquerda do lápis em cada lançamento da fatura, igual à do Extrato</li><li>Terceiros: filtro “Eu (minhas compras)” com demonstrativo das próprias faturas</li><li>Agendamentos: “Total a pagar” passa a incluir as faturas de cartão fechadas e não pagas</li></ul></div>
@@ -3521,7 +3522,7 @@ const FC_CARDS_SRC="";
   };
   const todayLabel = () => new Date().toLocaleDateString('pt-BR');
 
-  document.title = 'FinControl v2.41 Pro';
+  document.title = 'FinControl v2.42 Pro';
 
   // Totais diários: somente contas cuja moeda é BRL; contas USD/EUR e demais moedas ficam fora.
   function updateAccountsTotals() {
@@ -4134,7 +4135,7 @@ function openPdf(chart){
    th,td{padding:7px 8px;border-bottom:1px solid #e2e8f0;text-align:left}th{font-size:11px;text-transform:uppercase;color:#64748b}.r{text-align:right}.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
    tfoot td{font-weight:700}.foot{margin-top:22px;font-size:10px;color:#94a3b8}@media print{.bar{display:none}body{padding:0}}</style></head><body>
    <div class="bar"><span>Pré-visualização. Use “Salvar como PDF” e escolha “Salvar como PDF” como destino de impressão.</span><button onclick="window.print()">Salvar como PDF / Imprimir</button><button class="g" onclick="window.close()">Fechar</button></div>
-   <h1>${esc(title)}</h1><div class="sub">${period?esc(period)+' · ':''}Gerado em ${esc(when)}${user?' · '+esc(user):''} · FinControl v2.41 Pro</div>
+   <h1>${esc(title)}</h1><div class="sub">${period?esc(period)+' · ':''}Gerado em ${esc(when)}${user?' · '+esc(user):''} · FinControl v2.42 Pro</div>
    ${img?`<img src="${img}" alt="Gráfico">`:''}<h2>Análise</h2><ul>${a.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
    <h2>Detalhamento</h2><table><thead><tr><th>Item</th><th class="r">Valor</th><th class="r">%</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Total</td><td class="r">${R(a.total)}</td><td class="r">100,0%</td></tr></tfoot></table>
    <div class="foot">Relatório gerado pelo FinControl. Valores em reais (BRL).</div>
@@ -4768,7 +4769,7 @@ const p2=n=>String(n).padStart(2,'0');
 const ymNow=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1);};
 const addM=(ym,k)=>{let y=+ym.slice(0,4),m=+ym.slice(5,7)+k;while(m>12){m-=12;y++;}while(m<1){m+=12;y--;}return y+'-'+p2(m);};
 const mlab=ym=>{const s=new Date(+ym.slice(0,4),+ym.slice(5,7)-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});return s.charAt(0).toUpperCase()+s.slice(1);};
-const VERSION='v2.41 Pro';
+const VERSION='v2.42 Pro';
 
 // ---------- 1. Início: caixa de seleção do mês ----------
 window.fcHomeSelect=function(u,ym){
@@ -4829,6 +4830,7 @@ const oAn=window.renderAnalyticsFC;if(typeof oAn==='function'&&!oAn.__pdf){const
 
 // ---------- 3. Manual descritivo e histórico de atualizações ----------
 const CHANGELOG=[
+  {v:'v2.42 Pro',d:'04/12/2026',t:['Mobile: interface reorganizada e otimizada para celulares, com melhor aproveitamento da tela, navegação adaptada ao toque e formulários mais confortáveis.','Mobile: Central “Todos os comandos do desktop” reúne operações avançadas, incluindo transferências, investimentos, importação de extratos, relatórios, exportações, manutenção, restauração e administração.','Mobile: integração dos comandos existentes com o banco de dados e a sincronização em nuvem, preservando a estrutura de dados e as permissões do aplicativo.','Desktop: identificação da versão atualizada para v2.42 Pro na tela de login, no cabeçalho, nos menus, na janela Sobre e nos documentos gerados; funcionalidades e layout desktop preservados.','Manual e histórico de revisões atualizados para v2.42 Pro.']},
   {v:'v2.41 Pro',d:'03/12/2026',t:['Versão Mobile (celular) reformulada nas funções de lançamentos: editar com todos os campos (valor, descrição, data, origem, fatura, comprador, observação e conferido), excluir com pergunta em compras parceladas (somente esta parcela ou esta e as seguintes) e conferido com um toque.','Mobile › Novo lançamento: campo Fatura (automática ou mês escolhido), observação, parcelas e comprador com sugestão de nomes. Botões “Compra neste cartão” e “Novo lançamento nesta conta”.','Mobile › Extrato: filtros por tipo (todos/saídas/entradas), origem, conferência e busca (inclui observação e comprador), com totais do período.','Mobile › Cartões: fatura estilo desktop (vencimento e fechamento), seletor de faturas por mês com totais, filtro por comprador e busca. Contas: navegação por mês, busca e totais. Terceiros: filtros por pessoa (inclui Eu) e cartão, por fatura. Agendamentos: filtro Mês/Geral, totais e edição.','A versão desktop não foi alterada nesta versão.','Versão v2.41 Pro exibida em todo o aplicativo. Manual e histórico de versões atualizados.']},
   {v:'v2.40 Pro',d:'30/11/2026',t:['Terceiros: o arquivo do demonstrativo (JPG/PDF) agora é salvo como Compras_Pessoa_AAAA-MM-DD_VALOR, por exemplo Compras_Ronando_2026-12-05_1.114.44.pdf: a data é a da fatura selecionada no filtro (a data limite de reembolso mostrada no documento), e não mais o dia da geração, e o valor é o total das compras do demonstrativo, com ponto como separador de milhar e de centavos. Se o filtro reunir faturas de datas diferentes, o nome traz o intervalo (AAAA-MM-DD_a_AAAA-MM-DD).','Menu superior (título, barra de ferramentas e abas) fixo no topo ao rolar a página, com efeito de vidro (translúcido com desfoque).','Aviso quando o banco de dados do usuário não abre: janela explicando o motivo, com “Tentar novamente” e “Fechar e voltar ao login”; enquanto o banco não é aberto, nada é gravado (evita sobrescrever dados). Também avisa quando só a cópia local foi aberta (modo somente leitura).','Início: nova seção em Configurações para escolher quais blocos aparecem e a ordem (esquerda/direita), com “Restaurar padrão”; a escolha fica salva no banco do usuário.','Cartões › Compra neste cartão: novo campo Fatura (automática pela data ou o mês escolhido), valendo também para parcelas.','Manual atualizado (versão Mobile, edição completa de lançamentos, Conferido em Cartões, Eu em Terceiros, Total a pagar e edição em Relatórios).','Versão v2.40 Pro exibida em todo o aplicativo. Manual e histórico de versões atualizados.']},
   {v:'v2.39 Pro',d:'29/11/2026',t:['Cartões: nova caixinha “Conferido” à esquerda do lápis de editar em cada lançamento da fatura (mesmo marcador do Extrato; o valor é compartilhado entre as abas).','Terceiros: o filtro “Pessoa” ganhou a opção “Eu (minhas compras)”, que lista as suas compras de cartão (sem reembolso) e permite visualizar, salvar e imprimir o demonstrativo das suas próprias faturas.','Correção: o “Total a pagar” de Agendamentos agora soma também as faturas de cartão fechadas e não pagas (respeitando o filtro Mês/Geral).','Versão v2.39 Pro exibida em todo o aplicativo. Manual e histórico de versões atualizados.']},
@@ -4859,7 +4861,7 @@ const CHANGELOG=[
  {v:'v2.14 Pro',d:'data não registrada',t:['Simplificação financeira e segurança: resumo de saldos em BRL, zeragem financeira com confirmação, backup JSON e ponto de restauração.']},
  {v:'v2.13 e anteriores',d:'data não registrada',t:['Agenda (recorrência, parcelamento, edição de séries), transferência de investimentos, cotação de contas globais, relatório com gráficos de 12 meses, salvamento ao sair, modo mobile, logos de bancos e bandeiras, extrato por período, relatórios com exportação CSV, central de usuários. Detalhes em Sobre › Registro de alterações.']}];
 const MANUAL=[
- ['Visão geral',['Esta edição é a versão v2.41 Pro; a identificação da versão é exibida de forma consistente na tela de login, no topo do aplicativo, na janela Sobre, na Ajuda e nos relatórios. O FinControl Pro é um controle financeiro pessoal que reúne contas correntes, contas internacionais, cartões de crédito, investimentos em CDB, agendamentos de contas a pagar e a receber, extrato, compras para terceiros, análises e relatórios, com vários usuários no mesmo aplicativo.','Gravação em fila: ao criar, editar ou excluir um lançamento ou informação, a alteração é guardada na cópia local do navegador e entra em uma fila. Um aviso laranja ao lado do seu nome, no topo, mostra quantas atualizações estão pendentes de gravar; clique em “Gravar” para enviar tudo de uma vez ao banco em nuvem (só então aparece a janela “atualizando”). O botão de sincronização da barra também grava. O botão Logoff (ao lado do nome) força a gravação final no servidor e só encerra a sessão após confirmação; se a gravação falhar, você permanece conectado. “Recarregar BD” avisa que pendências seriam descartadas. O indicador de gravação mostra o estado e o horário do último salvamento no servidor.','O menu superior (faixa) tem as abas Início, Contas, Agendamentos, Investimentos, Extrato, Análises, Terceiros, Relatórios, Configurações, Cartões, Globais e Ajuda. Em Configurações, personalize a ordem pelo painel “Personalizar ordem das abas”; a escolha fica salva neste navegador. O botão de tema alterna entre claro e escuro. O aviso de pendências pisca em laranja até a gravação ser confirmada.']],
+ ['Visão geral',['Esta edição é a versão v2.42 Pro; a identificação da versão é exibida de forma consistente na tela de login, no topo do aplicativo, na janela Sobre, na Ajuda e nos relatórios. O FinControl Pro é um controle financeiro pessoal que reúne contas correntes, contas internacionais, cartões de crédito, investimentos em CDB, agendamentos de contas a pagar e a receber, extrato, compras para terceiros, análises e relatórios, com vários usuários no mesmo aplicativo.','Gravação em fila: ao criar, editar ou excluir um lançamento ou informação, a alteração é guardada na cópia local do navegador e entra em uma fila. Um aviso laranja ao lado do seu nome, no topo, mostra quantas atualizações estão pendentes de gravar; clique em “Gravar” para enviar tudo de uma vez ao banco em nuvem (só então aparece a janela “atualizando”). O botão de sincronização da barra também grava. O botão Logoff (ao lado do nome) força a gravação final no servidor e só encerra a sessão após confirmação; se a gravação falhar, você permanece conectado. “Recarregar BD” avisa que pendências seriam descartadas. O indicador de gravação mostra o estado e o horário do último salvamento no servidor.','O menu superior (faixa) tem as abas Início, Contas, Agendamentos, Investimentos, Extrato, Análises, Terceiros, Relatórios, Configurações, Cartões, Globais e Ajuda. Em Configurações, personalize a ordem pelo painel “Personalizar ordem das abas”; a escolha fica salva neste navegador. O botão de tema alterna entre claro e escuro. O aviso de pendências pisca em laranja até a gravação ser confirmada.']],
  ['Acesso e usuários',['Ao entrar, o aplicativo sempre abre na aba Início, no mês atual. A sessão é encerrada por inatividade (as atualizações pendentes são gravadas antes). A tela de login informa “Sincronizado em nuvem” e não mostra a janela de atualização do banco.','Cada usuário entra com e-mail e senha e tem o próprio banco de dados, criado no primeiro acesso. Ao entrar, o aplicativo informa se a licença é vitalícia ou quantos dias restam; a mesma informação fica na barra superior e em Configurações › Minha conta, onde você altera sua senha. Se a licença expirar, o acesso é bloqueado até a renovação. Usuários, licenças e senhas temporárias são gerenciados pelo administrador na página /admin.']],
  ['Início',['Mostra o resumo do mês escolhido: saldo das contas favoritas, contas a pagar e depósitos a receber, receitas × despesas, distribuição dos gastos (cartão, débito e terceiros) e rastreador de cartões com a fatura do mês e o limite.','Seletor de mês: use a caixa de seleção (ou as setas ‹ ›) para escolher o mês; “Mês atual” volta ao mês corrente. Todo o painel acompanha o mês escolhido.','Clique em uma conta, cartão ou valor para abrir o detalhe correspondente; o seletor “Ir” abre telas de lançamento e agendamento.']],
  ['Contas',['As contas aparecem em tabela, no mesmo modelo dos cartões, com o logotipo do banco: ordem (use as setas ou clique no número para escolher a posição), conta, saldo, entradas e saídas do mês, moeda, banco e ações, mais uma linha com o total em reais. “Nova Conta” cadastra; os ícones à direita atualizam o saldo, editam (nome, banco, tipo e moeda) ou excluem a conta.','“Ajustar saldo” corrige o valor da conta sem criar lançamento no extrato.','Clique na conta para ver os lançamentos do mês dela, navegar entre meses, editar ou excluir lançamentos. “Transferir entre Contas” move dinheiro entre suas contas (não conta como receita nem despesa).']],
