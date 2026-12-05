@@ -14,7 +14,7 @@
   var ua=navigator.userAgent||'',phone=/iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|Opera Mini/i.test(ua)||(!/iPad|Macintosh/.test(ua)&&(navigator.maxTouchPoints||0)>1&&Math.min(screen.width,screen.height)<=500);
   window.FC_MOBILE=v?v==='mobile':phone;if(window.FC_MOBILE)document.documentElement.classList.add('fc-m');})();
   </script>
-  <title>FinControl v2.42 Pro</title>
+  <title>FinControl v2.41 Pro (build 7)</title>
   <meta name="description" content="Sistema completo de gestão financeira no estilo clássico Microsoft Money Plus com navegação superior e persistência em fincontrol_bd_203.json.">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -167,7 +167,7 @@
         <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 mb-3 text-2xl shadow-sm">
           <i class="fa-solid fa-vault"></i>
         </div>
-        <h1 class="text-xl font-extrabold tracking-tight text-slate-800 dark:text-white ml-1">FinControl <span class="text-indigo-600 dark:text-indigo-400">v2.42 Pro</span></h1>
+        <h1 class="text-xl font-extrabold tracking-tight text-slate-800 dark:text-white ml-1">FinControl <span class="text-indigo-600 dark:text-indigo-400">v2.41 Pro (build 7)</span></h1>
         <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Sincronizado em nuvem · build 6</p>
       </div>
 
@@ -199,7 +199,7 @@
           <div class="w-4 h-4 rounded-full bg-white/25 border border-white/40 flex items-center justify-center text-[10px] shadow-xs">
             <i class="fa-solid fa-coins text-amber-200"></i>
           </div>
-          <span class="text-xs font-semibold tracking-wide drop-shadow-xs">FinControl v2.42 Pro</span>
+          <span class="text-xs font-semibold tracking-wide drop-shadow-xs">FinControl v2.41 Pro (build 7)</span>
           <span class="text-[10px] text-blue-100 bg-blue-900/60 px-2 py-0.5 rounded border border-blue-400/40 hidden sm:inline-block">
             <i class="fa-solid fa-database text-amber-300 mr-1"></i>BD: Banco pessoal (GitHub Conectado)
           </span>
@@ -263,7 +263,7 @@
             <div class="hidden group-hover:block group-focus-within:block absolute right-0 top-full bg-white border border-[#8faecf] shadow-lg rounded-xs py-1 w-60 z-50 text-slate-800 text-xs">
               <a href="javascript:void(0)" onclick="openModal('backupModal')" class="block px-3 py-1 hover:bg-[#3399ff] hover:text-white"><span>Backup e Importação JSON</span></a>
               <a href="javascript:void(0)" onclick="exportReportToCSV()" class="block px-3 py-1 hover:bg-[#3399ff] hover:text-white"><span>Exportar CSV</span></a>
-              <a href="javascript:void(0)" onclick="openModal('aboutModal')" class="block px-3 py-1 hover:bg-[#3399ff] hover:text-white"><span>Sobre o FinControl v2.42 Pro</span></a>
+              <a href="javascript:void(0)" onclick="openModal('aboutModal')" class="block px-3 py-1 hover:bg-[#3399ff] hover:text-white"><span>Sobre o FinControl v2.41 Pro (build 7)</span></a>
               <div class="border-t border-slate-200 my-1"></div>
               <a href="javascript:void(0)" onclick="logout()" class="block px-3 py-1 hover:bg-rose-600 hover:text-white"><span>Sair</span></a>
             </div>
@@ -315,7 +315,7 @@
             
             <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-[#c8ddf2] gap-3">
               <div>
-                <h1 class="text-2xl font-bold text-[#143e74] tracking-tight">Meu Dinheiro <span class="text-xs font-normal text-[#486b99]">(FinControl v2.42 Pro)</span></h1>
+                <h1 class="text-2xl font-bold text-[#143e74] tracking-tight">Meu Dinheiro <span class="text-xs font-normal text-[#486b99]">(FinControl v2.41 Pro (build 7))</span></h1>
                 <div class="flex items-center gap-2 mt-1.5 text-xs">
                   <span class="font-bold text-[#143e74]">Escolha uma tarefa:</span>
                   <select id="msMoneyTaskSelect" class="border border-[#7fa8d5] bg-white px-2 py-1 text-xs text-[#143e74] rounded-xs shadow-inner focus:outline-none">
@@ -980,7 +980,7 @@
   <div id="aboutModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-xl w-full p-6 shadow-2xl text-slate-700 dark:text-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
-        <h3 class="text-base font-extrabold">FinControl <span class="text-indigo-500">v2.42 Pro</span></h3>
+        <h3 class="text-base font-extrabold">FinControl <span class="text-indigo-500">v2.41 Pro (build 7)</span></h3>
         <button onclick="closeModal('aboutModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <p class="text-xs opacity-80 leading-relaxed">
@@ -2535,7 +2535,7 @@
           if (doc.me) col(TPM + 24, 'TOTAL DAS COMPRAS', doc.total, '#0f172a', true); else { col(TPM + 24, 'TOTAL DAS COMPRAS', doc.total, '#0f172a'); col(TPM + 360, 'JÁ REEMBOLSADO', doc.paid, '#059669'); col(TPM + 680, 'VALOR A PAGAR', doc.pend, doc.pend > 0.005 ? '#dc2626' : '#059669', true); }
         }
       });
-      g.font = `18px ${F}`; g.fillStyle = '#94a3b8'; g.textAlign = 'left'; g.fillText('Gerado pelo FinControl v2.42 Pro', TPM, H - 28);
+      g.font = `18px ${F}`; g.fillStyle = '#94a3b8'; g.textAlign = 'left'; g.fillText('Gerado pelo FinControl v2.41 Pro', TPM, H - 28);
       if (total > 1) { g.textAlign = 'right'; g.fillText(`Página ${idx + 1} de ${total}`, TPW - TPM, H - 28); }
       return c;
     }
@@ -2855,8 +2855,7 @@
       $('txPaymentSource').addEventListener('change', e => $('txInstWrap').classList.toggle('hidden', !e.target.value.startsWith('card_')));
       $('aboutModal').firstElementChild.classList.add('max-h-[85vh]', 'overflow-y-auto');
       $('aboutModal').firstElementChild.insertAdjacentHTML('beforeend', `<div class="border-t border-slate-200 dark:border-slate-700 pt-3 space-y-3"><h4 class="text-xs font-extrabold uppercase tracking-wide"><i class="fa-solid fa-clock-rotate-left text-indigo-500"></i> Registro de alterações</h4>
-        <div class="text-xs space-y-1"><div class="font-bold">v2.42 Pro</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Mobile otimizado para celulares, com navegação e formulários adaptados ao toque.</li><li>Central mobile “Todos os comandos do desktop” com operações avançadas, relatórios, importação/exportação, manutenção e administração.</li><li>Identificação da versão atualizada também no desktop; layout e funcionalidades desktop preservados.</li><li>Manual e histórico de revisões atualizados.</li></ul></div>
-        <div class="text-xs space-y-1"><div class="font-bold">v2.41 Pro</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Mobile: editar, excluir (com pergunta nas parcelas), conferido, campo Fatura, filtros do Extrato, faturas por mês nos Cartões, filtros em Contas, Terceiros e Agendamentos</li></ul></div>
+        <div class="text-xs space-y-1"><div class="font-bold">v2.41 Pro (build 7)</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Mobile (build 7): faturas dos cartões como no desktop (pagar/reabrir), Terceiros com demonstrativo e QR Pix, filtros do Extrato, investimentos (aporte, resgate, transferência), baixa/estorno/exclusão de agendamentos e novos gráficos no Início</li></ul></div>
         <div class="text-xs space-y-1"><div class="font-bold">v2.40 Pro</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Menu superior fixo ao rolar, com efeito de vidro</li><li>Aviso de falha ao abrir o banco do usuário, com retorno ao login</li><li>Início: blocos e ordem configuráveis em Configurações</li><li>Cartões: campo Fatura em “Compra neste cartão”</li><li>Terceiros: o demonstrativo é salvo como Compras_Pessoa_AAAA-MM-DD_VALOR (data da fatura do filtro e total das compras), e não mais com a data do dia da geração</li></ul></div>
         <div class="text-xs space-y-1"><div class="font-bold">v2.39 Pro</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Cartões: caixinha “Conferido” à esquerda do lápis em cada lançamento da fatura, igual à do Extrato</li><li>Terceiros: filtro “Eu (minhas compras)” com demonstrativo das próprias faturas</li><li>Agendamentos: “Total a pagar” passa a incluir as faturas de cartão fechadas e não pagas</li></ul></div>
         <div class="text-xs space-y-1"><div class="font-bold">v2.38 Pro</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Nova versão Mobile para iPhone (telas pequenas), com o mesmo login e o mesmo banco; o sistema identifica automaticamente se está em desktop ou celular</li><li>Editar lançamento (Cartões, Extrato e Relatórios) agora abre todos os campos: observação, comprador, conferido, além de descrição, valor, datas, fatura, origem e parcelas; a descrição base da fatura é mantida em sincronia</li><li>Relatórios: botão de editar em cada lançamento filtrado; em parcelados pergunta se altera só o lançamento atual ou este e todas as parcelas seguintes</li></ul></div>
@@ -3522,7 +3521,7 @@ const FC_CARDS_SRC="";
   };
   const todayLabel = () => new Date().toLocaleDateString('pt-BR');
 
-  document.title = 'FinControl v2.42 Pro';
+  document.title = 'FinControl v2.41 Pro (build 7)';
 
   // Totais diários: somente contas cuja moeda é BRL; contas USD/EUR e demais moedas ficam fora.
   function updateAccountsTotals() {
@@ -4135,7 +4134,7 @@ function openPdf(chart){
    th,td{padding:7px 8px;border-bottom:1px solid #e2e8f0;text-align:left}th{font-size:11px;text-transform:uppercase;color:#64748b}.r{text-align:right}.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
    tfoot td{font-weight:700}.foot{margin-top:22px;font-size:10px;color:#94a3b8}@media print{.bar{display:none}body{padding:0}}</style></head><body>
    <div class="bar"><span>Pré-visualização. Use “Salvar como PDF” e escolha “Salvar como PDF” como destino de impressão.</span><button onclick="window.print()">Salvar como PDF / Imprimir</button><button class="g" onclick="window.close()">Fechar</button></div>
-   <h1>${esc(title)}</h1><div class="sub">${period?esc(period)+' · ':''}Gerado em ${esc(when)}${user?' · '+esc(user):''} · FinControl v2.42 Pro</div>
+   <h1>${esc(title)}</h1><div class="sub">${period?esc(period)+' · ':''}Gerado em ${esc(when)}${user?' · '+esc(user):''} · FinControl v2.41 Pro</div>
    ${img?`<img src="${img}" alt="Gráfico">`:''}<h2>Análise</h2><ul>${a.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
    <h2>Detalhamento</h2><table><thead><tr><th>Item</th><th class="r">Valor</th><th class="r">%</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Total</td><td class="r">${R(a.total)}</td><td class="r">100,0%</td></tr></tfoot></table>
    <div class="foot">Relatório gerado pelo FinControl. Valores em reais (BRL).</div>
@@ -4769,7 +4768,7 @@ const p2=n=>String(n).padStart(2,'0');
 const ymNow=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1);};
 const addM=(ym,k)=>{let y=+ym.slice(0,4),m=+ym.slice(5,7)+k;while(m>12){m-=12;y++;}while(m<1){m+=12;y--;}return y+'-'+p2(m);};
 const mlab=ym=>{const s=new Date(+ym.slice(0,4),+ym.slice(5,7)-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});return s.charAt(0).toUpperCase()+s.slice(1);};
-const VERSION='v2.42 Pro';
+const VERSION='v2.41 Pro (build 7)';
 
 // ---------- 1. Início: caixa de seleção do mês ----------
 window.fcHomeSelect=function(u,ym){
@@ -4830,8 +4829,7 @@ const oAn=window.renderAnalyticsFC;if(typeof oAn==='function'&&!oAn.__pdf){const
 
 // ---------- 3. Manual descritivo e histórico de atualizações ----------
 const CHANGELOG=[
-  {v:'v2.42 Pro',d:'04/12/2026',t:['Mobile: interface reorganizada e otimizada para celulares, com melhor aproveitamento da tela, navegação adaptada ao toque e formulários mais confortáveis.','Mobile: Central “Todos os comandos do desktop” reúne operações avançadas, incluindo transferências, investimentos, importação de extratos, relatórios, exportações, manutenção, restauração e administração.','Mobile: integração dos comandos existentes com o banco de dados e a sincronização em nuvem, preservando a estrutura de dados e as permissões do aplicativo.','Desktop: identificação da versão atualizada para v2.42 Pro na tela de login, no cabeçalho, nos menus, na janela Sobre e nos documentos gerados; funcionalidades e layout desktop preservados.','Manual e histórico de revisões atualizados para v2.42 Pro.']},
-  {v:'v2.41 Pro',d:'03/12/2026',t:['Versão Mobile (celular) reformulada nas funções de lançamentos: editar com todos os campos (valor, descrição, data, origem, fatura, comprador, observação e conferido), excluir com pergunta em compras parceladas (somente esta parcela ou esta e as seguintes) e conferido com um toque.','Mobile › Novo lançamento: campo Fatura (automática ou mês escolhido), observação, parcelas e comprador com sugestão de nomes. Botões “Compra neste cartão” e “Novo lançamento nesta conta”.','Mobile › Extrato: filtros por tipo (todos/saídas/entradas), origem, conferência e busca (inclui observação e comprador), com totais do período.','Mobile › Cartões: fatura estilo desktop (vencimento e fechamento), seletor de faturas por mês com totais, filtro por comprador e busca. Contas: navegação por mês, busca e totais. Terceiros: filtros por pessoa (inclui Eu) e cartão, por fatura. Agendamentos: filtro Mês/Geral, totais e edição.','A versão desktop não foi alterada nesta versão.','Versão v2.41 Pro exibida em todo o aplicativo. Manual e histórico de versões atualizados.']},
+  {v:'v2.41 Pro (build 7)',d:'04/12/2026',t:['Versão Mobile (celular) reformulada: editar lançamentos com todos os campos (valor, descrição, data, origem, fatura, comprador, observação e conferido), excluir com pergunta em compras parceladas (somente esta parcela ou esta e as seguintes) e conferido com um toque; novo lançamento com campo Fatura, parcelas e observação.','Mobile › Cartões: consulta de faturas igual ao desktop (resumo do mês, limite usado, próximo vencimento, status Paga/Vencida/Em aberto, seletor de meses com totais, total da fatura, meus gastos, terceiros e por pessoa), com Compra neste cartão, Marcar como paga (debita a conta) e Reabrir fatura (estorna).','Mobile › Terceiros: mesmos filtros e cálculos do desktop (pessoa, cartão, fatura, vencimento por dia 5/20 ou data limite, status, período e busca), totais por fatura, geração do demonstrativo com QR Code Pix (salvar JPG/PDF e compartilhar) e cadastro/teste do Pix.','Mobile › Extrato: filtros do desktop (Mês, Todo o período e De/Até) mais tipo, origem, conferência e busca, com totais. Contas: busca, totais e transferência. Investimentos: aporte, resgate para conta corrente e transferência entre investimentos, com histórico.','Mobile › Agendamentos: filtro Mês/Geral, edição, exclusão (somente este ou toda a série), baixa (pagar/receber) e estorno ou exclusão de baixas já realizadas.','Mobile › Início: novos gráficos (gastos por origem, por comprador, maiores gastos, patrimônio e faturas por cartão), além de Saldo, Diário, Mensal e Anual.','Correção: compras parceladas criadas no celular passam a gravar também os campos de parcela usados pelo desktop (antes apareciam como “À vista” na aba Cartões).','A versão desktop não foi alterada nesta versão (build 7).','Versão v2.41 Pro (build 7) exibida em todo o aplicativo. Manual e histórico de versões atualizados.']},
   {v:'v2.40 Pro',d:'30/11/2026',t:['Terceiros: o arquivo do demonstrativo (JPG/PDF) agora é salvo como Compras_Pessoa_AAAA-MM-DD_VALOR, por exemplo Compras_Ronando_2026-12-05_1.114.44.pdf: a data é a da fatura selecionada no filtro (a data limite de reembolso mostrada no documento), e não mais o dia da geração, e o valor é o total das compras do demonstrativo, com ponto como separador de milhar e de centavos. Se o filtro reunir faturas de datas diferentes, o nome traz o intervalo (AAAA-MM-DD_a_AAAA-MM-DD).','Menu superior (título, barra de ferramentas e abas) fixo no topo ao rolar a página, com efeito de vidro (translúcido com desfoque).','Aviso quando o banco de dados do usuário não abre: janela explicando o motivo, com “Tentar novamente” e “Fechar e voltar ao login”; enquanto o banco não é aberto, nada é gravado (evita sobrescrever dados). Também avisa quando só a cópia local foi aberta (modo somente leitura).','Início: nova seção em Configurações para escolher quais blocos aparecem e a ordem (esquerda/direita), com “Restaurar padrão”; a escolha fica salva no banco do usuário.','Cartões › Compra neste cartão: novo campo Fatura (automática pela data ou o mês escolhido), valendo também para parcelas.','Manual atualizado (versão Mobile, edição completa de lançamentos, Conferido em Cartões, Eu em Terceiros, Total a pagar e edição em Relatórios).','Versão v2.40 Pro exibida em todo o aplicativo. Manual e histórico de versões atualizados.']},
   {v:'v2.39 Pro',d:'29/11/2026',t:['Cartões: nova caixinha “Conferido” à esquerda do lápis de editar em cada lançamento da fatura (mesmo marcador do Extrato; o valor é compartilhado entre as abas).','Terceiros: o filtro “Pessoa” ganhou a opção “Eu (minhas compras)”, que lista as suas compras de cartão (sem reembolso) e permite visualizar, salvar e imprimir o demonstrativo das suas próprias faturas.','Correção: o “Total a pagar” de Agendamentos agora soma também as faturas de cartão fechadas e não pagas (respeitando o filtro Mês/Geral).','Versão v2.39 Pro exibida em todo o aplicativo. Manual e histórico de versões atualizados.']},
   {v:'v2.38 Pro',d:'29/11/2026',t:['Nova versão Mobile para iPhone (telas pequenas), com o mesmo login e o mesmo banco de dados; o aplicativo identifica automaticamente se está em desktop ou celular.','Editar lançamento (Cartões, Extrato e Relatórios) abre todos os campos: observação, comprador, conferido, descrição, valor, datas, fatura, origem e parcelas; a descrição base da fatura é mantida em sincronia.','Relatórios: botão de editar em cada lançamento filtrado; em compras parceladas pergunta se altera só o lançamento atual ou este e todas as parcelas seguintes.']},
@@ -4861,7 +4859,7 @@ const CHANGELOG=[
  {v:'v2.14 Pro',d:'data não registrada',t:['Simplificação financeira e segurança: resumo de saldos em BRL, zeragem financeira com confirmação, backup JSON e ponto de restauração.']},
  {v:'v2.13 e anteriores',d:'data não registrada',t:['Agenda (recorrência, parcelamento, edição de séries), transferência de investimentos, cotação de contas globais, relatório com gráficos de 12 meses, salvamento ao sair, modo mobile, logos de bancos e bandeiras, extrato por período, relatórios com exportação CSV, central de usuários. Detalhes em Sobre › Registro de alterações.']}];
 const MANUAL=[
- ['Visão geral',['Esta edição é a versão v2.42 Pro; a identificação da versão é exibida de forma consistente na tela de login, no topo do aplicativo, na janela Sobre, na Ajuda e nos relatórios. O FinControl Pro é um controle financeiro pessoal que reúne contas correntes, contas internacionais, cartões de crédito, investimentos em CDB, agendamentos de contas a pagar e a receber, extrato, compras para terceiros, análises e relatórios, com vários usuários no mesmo aplicativo.','Gravação em fila: ao criar, editar ou excluir um lançamento ou informação, a alteração é guardada na cópia local do navegador e entra em uma fila. Um aviso laranja ao lado do seu nome, no topo, mostra quantas atualizações estão pendentes de gravar; clique em “Gravar” para enviar tudo de uma vez ao banco em nuvem (só então aparece a janela “atualizando”). O botão de sincronização da barra também grava. O botão Logoff (ao lado do nome) força a gravação final no servidor e só encerra a sessão após confirmação; se a gravação falhar, você permanece conectado. “Recarregar BD” avisa que pendências seriam descartadas. O indicador de gravação mostra o estado e o horário do último salvamento no servidor.','O menu superior (faixa) tem as abas Início, Contas, Agendamentos, Investimentos, Extrato, Análises, Terceiros, Relatórios, Configurações, Cartões, Globais e Ajuda. Em Configurações, personalize a ordem pelo painel “Personalizar ordem das abas”; a escolha fica salva neste navegador. O botão de tema alterna entre claro e escuro. O aviso de pendências pisca em laranja até a gravação ser confirmada.']],
+ ['Visão geral',['Esta edição é a versão v2.41 Pro; a identificação da versão é exibida de forma consistente na tela de login, no topo do aplicativo, na janela Sobre, na Ajuda e nos relatórios. O FinControl Pro é um controle financeiro pessoal que reúne contas correntes, contas internacionais, cartões de crédito, investimentos em CDB, agendamentos de contas a pagar e a receber, extrato, compras para terceiros, análises e relatórios, com vários usuários no mesmo aplicativo.','Gravação em fila: ao criar, editar ou excluir um lançamento ou informação, a alteração é guardada na cópia local do navegador e entra em uma fila. Um aviso laranja ao lado do seu nome, no topo, mostra quantas atualizações estão pendentes de gravar; clique em “Gravar” para enviar tudo de uma vez ao banco em nuvem (só então aparece a janela “atualizando”). O botão de sincronização da barra também grava. O botão Logoff (ao lado do nome) força a gravação final no servidor e só encerra a sessão após confirmação; se a gravação falhar, você permanece conectado. “Recarregar BD” avisa que pendências seriam descartadas. O indicador de gravação mostra o estado e o horário do último salvamento no servidor.','O menu superior (faixa) tem as abas Início, Contas, Agendamentos, Investimentos, Extrato, Análises, Terceiros, Relatórios, Configurações, Cartões, Globais e Ajuda. Em Configurações, personalize a ordem pelo painel “Personalizar ordem das abas”; a escolha fica salva neste navegador. O botão de tema alterna entre claro e escuro. O aviso de pendências pisca em laranja até a gravação ser confirmada.']],
  ['Acesso e usuários',['Ao entrar, o aplicativo sempre abre na aba Início, no mês atual. A sessão é encerrada por inatividade (as atualizações pendentes são gravadas antes). A tela de login informa “Sincronizado em nuvem” e não mostra a janela de atualização do banco.','Cada usuário entra com e-mail e senha e tem o próprio banco de dados, criado no primeiro acesso. Ao entrar, o aplicativo informa se a licença é vitalícia ou quantos dias restam; a mesma informação fica na barra superior e em Configurações › Minha conta, onde você altera sua senha. Se a licença expirar, o acesso é bloqueado até a renovação. Usuários, licenças e senhas temporárias são gerenciados pelo administrador na página /admin.']],
  ['Início',['Mostra o resumo do mês escolhido: saldo das contas favoritas, contas a pagar e depósitos a receber, receitas × despesas, distribuição dos gastos (cartão, débito e terceiros) e rastreador de cartões com a fatura do mês e o limite.','Seletor de mês: use a caixa de seleção (ou as setas ‹ ›) para escolher o mês; “Mês atual” volta ao mês corrente. Todo o painel acompanha o mês escolhido.','Clique em uma conta, cartão ou valor para abrir o detalhe correspondente; o seletor “Ir” abre telas de lançamento e agendamento.']],
  ['Contas',['As contas aparecem em tabela, no mesmo modelo dos cartões, com o logotipo do banco: ordem (use as setas ou clique no número para escolher a posição), conta, saldo, entradas e saídas do mês, moeda, banco e ações, mais uma linha com o total em reais. “Nova Conta” cadastra; os ícones à direita atualizam o saldo, editam (nome, banco, tipo e moeda) ou excluem a conta.','“Ajustar saldo” corrige o valor da conta sem criar lançamento no extrato.','Clique na conta para ver os lançamentos do mês dela, navegar entre meses, editar ou excluir lançamentos. “Transferir entre Contas” move dinheiro entre suas contas (não conta como receita nem despesa).']],
@@ -4878,7 +4876,7 @@ const MANUAL=[
  ['Menu superior',['O menu de cima (barra de título, botões Novo, Recarregar BD, Importar / Exportar e Ferramentas, e as abas) fica fixo no topo enquanto você rola a página, com aparência de vidro translúcido. Em janelas estreitas (celular) o app usa a interface Mobile.']],
  ['Configurações',['Em Configurações › “Tela Início — blocos e ordem” você escolhe quais blocos do Início aparecem (Contas Favoritas, Contas, faturas e depósitos, Painel Empresarial, Lembretes, Distribuição dos Gastos e Rastreador de Cartões), a ordem (↑ ↓) e a coluna de cada um. “Restaurar padrão” volta ao original. A escolha fica salva no seu banco de dados e vale em qualquer computador.','Se o banco de dados do usuário não puder ser aberto, o app mostra um aviso com o motivo. Fechar o aviso leva de volta ao login. Enquanto o banco não estiver aberto, nada é gravado, para não sobrescrever seus dados; use “Tentar novamente” ou entre de novo.']],
  ['Relatórios',['Consulta com filtros personalizados em todos os campos e exportação CSV do resultado filtrado.','Cada lançamento do resultado tem um lápis para editar, com todos os campos; em compras parceladas o app pergunta se a alteração vale só para o lançamento atual ou para este e as parcelas seguintes. Depois de salvar, os filtros continuam aplicados.']],
- ['Versão Mobile (iPhone)',['O aplicativo identifica sozinho se está em computador ou celular e abre a interface adequada. No celular usa o mesmo login e o mesmo banco de dados. Para forçar uma versão, acrescente ?view=mobile, ?view=desktop ou ?view=auto ao endereço (vale na sessão); em ⋯ há “Usar versão desktop”.','Navegação: botão ☰ (menu com Contas, Agendamentos, Investimentos, Terceiros e Configurações), seletor da tela no título, mês com ‹ › e barra inferior (Início, Despesas, Receitas, Extrato e Cartões). O botão “+” cria despesa, receita, transferência, agendamento ou conta.','Lançamentos: toque em um lançamento para ver os detalhes, editar (todos os campos) ou excluir. Em compras parceladas o app pergunta se vale só para a parcela atual ou para esta e as seguintes. A caixinha à esquerda marca como Conferido. Transferências só podem ser excluídas (as duas pontas).','Novo lançamento: valor, descrição, data, origem (conta ou cartão), Fatura (automática ou outro mês), parcelas, comprador (terceiro) e observação.','Extrato: filtros por tipo, origem, conferência e busca, com totais de entradas, saídas e resultado do mês. Contas: toque na conta para ver o mês com busca e totais. Cartões: toque no cartão para ver a fatura (vencimento e fechamento), escolher a fatura pelo seletor de meses, filtrar por comprador e usar “Compra neste cartão”.','Terceiros: filtros por pessoa (inclui “Eu”) e cartão, por fatura. Agendamentos: filtro Mês/Geral, totais, baixa (pagar/receber), edição e exclusão.','Análises, relatórios, importação/exportação de faturas, reembolso de terceiros (pagamentos parciais), pagar ou reabrir fatura e o Início configurável continuam disponíveis só na versão desktop.']],,
+ ['Versão Mobile (iPhone)',['O aplicativo identifica sozinho se está em computador ou celular e abre a interface adequada. No celular usa o mesmo login e o mesmo banco de dados. Para forçar uma versão, acrescente ?view=mobile, ?view=desktop ou ?view=auto ao endereço (vale na sessão); em ⋯ há “Usar versão desktop”.','Navegação: botão ☰ (menu com Contas, Agendamentos, Investimentos, Terceiros e Configurações), seletor da tela no título, mês com ‹ › e barra inferior (Início, Despesas, Receitas, Extrato e Cartões). O botão “+” cria despesa, receita, transferência, movimentação Contas ↔ Investimentos, agendamento ou conta.','Início: saldo inicial, atual e previsto; gráficos Saldo, Diário, Mensal, Anual, Origem, Comprador, Maiores gastos, Patrimônio e Faturas; pendências a pagar/receber.','Lançamentos: toque em um lançamento para ver detalhes, editar (todos os campos) ou excluir. Em compras parceladas o app pergunta se vale só para a parcela atual ou para esta e as seguintes. A caixinha à esquerda marca como Conferido.','Extrato: período Mês, Todo o período ou De/Até (como no desktop), mais filtros por tipo, origem, conferência e busca, com totais.','Cartões: escolha o cartão, veja o resumo do mês (faturas, limite usado, próximo vencimento), o status da fatura (Paga, Vencida ou Em aberto), o seletor de faturas por mês, os lançamentos, o total da fatura, meus gastos, terceiros e por pessoa. Há Compra neste cartão, Marcar como paga (escolhe a conta e debita) e Reabrir fatura (estorna o pagamento).','Terceiros: filtros iguais ao desktop (pessoa, cartão, fatura, vencimento por dia de cobrança 5/20 ou data limite, status, período e busca), com totais por fatura. “Demonstrativo” gera o documento com QR Code Pix (salve em JPG ou PDF ou compartilhe) e “Pix” cadastra e testa a chave. Registrar ou estornar reembolsos continua na versão desktop.','Investimentos: Aportar (conta → investimento), Resgatar (investimento → conta corrente) e Transferir entre investimentos, com histórico das últimas movimentações.','Agendamentos: filtro Mês/Geral, edição, exclusão (somente este ou toda a série) e baixa. Nas listas de Despesas e Receitas, tocar em um item já baixado permite estornar a baixa (volta a pendente) ou excluí-la.','Análises, relatórios, importação/exportação de faturas, reembolso de terceiros e o Início configurável continuam disponíveis só na versão desktop.']],,,
  ['Configurações e backup',['Minha conta (dados de acesso, licença e troca de senha), painel Contas e Cartões e Central de Backup: backup JSON, pontos de restauração salvos no navegador e zeragem financeira com confirmação explícita. O botão “Criar ponto de restauração” guarda uma cópia datada do banco no navegador (os 3 mais recentes) e baixa um JSON, sem alterar nenhum dado.','Faça um backup antes de importar arquivos grandes ou zerar dados.']],
  ['Regras importantes',['Cartões e transferências entre contas não entram nos débitos e créditos de Contas em Análises; as compras de cartão aparecem na seção Cartões pelo mês da fatura.','O mês de uma fatura é calculado pelo dia de fechamento e pelo dia de vencimento do cartão.','Um lançamento negativo é uma entrada; use a escolha Entrada para evitar erro de sinal.']]];
 function manualInner(){return MANUAL.map(([t,ps],i)=>`<section><h2>${i+1}. ${esc(t)}</h2>${ps.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`).join('')+
@@ -6014,6 +6012,12 @@ html.fc-m.dark{--bg:#0b1220;--card:#131d2f;--tx:#e6edf7;--mut:#8da0ba;--bd:#2535
 .m-chip{flex:none;min-width:84px;padding:8px 10px;border-radius:12px;background:var(--card);border:1px solid var(--bd);text-align:center;font-size:11px;font-weight:700;color:var(--mut)}.m-chip b{display:block;font-size:12px;color:var(--tx)}.m-chip.on{background:var(--pri);border-color:var(--pri);color:#fff}.m-chip.on b{color:#fff}
 .m-flt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .m-sum3{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 12px 0;background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden}.m-sum3>div{padding:10px 8px;text-align:center;border-right:1px solid var(--bd)}.m-sum3>div:last-child{border:0}.m-sum3 small{display:block;color:var(--mut);font-size:10.5px}.m-sum3 b{font-size:13px}
+.m-bd{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:8px;margin-top:3px}
+.m-bd.ok{background:#dcfce7;color:#166534}.m-bd.late{background:#fee2e2;color:#b91c1c}.m-bd.open{background:#fef3c7;color:#b45309}.m-bd.none{background:#e2e8f0;color:#475569}
+html.fc-m.dark .m-bd.ok{background:#14532d;color:#86efac}html.fc-m.dark .m-bd.late{background:#7f1d1d;color:#fca5a5}html.fc-m.dark .m-bd.open{background:#78350f;color:#fcd34d}html.fc-m.dark .m-bd.none{background:#334155;color:#cbd5e1}
+.m-lg{display:flex;align-items:center;gap:8px;padding:5px 2px;font-size:13px}.m-lg i{width:12px;height:12px;border-radius:3px;flex:none}.m-lg span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.m-lg small{color:var(--mut);width:34px;text-align:right}
+.m-tabs{overflow-x:auto;scrollbar-width:none}.m-tabs::-webkit-scrollbar{display:none}.m-tabs button{flex:none;padding:8px 14px}
+.m-dg{font-size:12px}
 </style>
 <div id="mApp"></div>
 <script id="fc-mobile">
@@ -6076,11 +6080,11 @@ const mrows=()=>MENU.map(m=>`<button class="m-row" onclick="mGo('${m[0]}')"><spa
 window.mJump=()=>sheet('Ir para',mrows());
 window.mDrawer=()=>{close();const o=document.createElement('div');o.className='m-ov';o.id='mOv';o.style.alignItems='stretch';o.innerHTML=`<div class="m-dr"><div style="padding:6px 16px 14px;border-bottom:1px solid var(--bd)"><b style="font-size:17px">${esc(SESS.user.name||'')}</b><br><small style="color:var(--mut)">${esc(SESS.user.email||'')}</small></div><div style="padding:6px 10px">${mrows()}<button class="m-row" onclick="mOut()"><span style="width:28px;text-align:center;color:var(--no)">${ic('right-from-bracket')}</span><div class="t"><b>Sair</b></div></button></div></div>`;o.addEventListener('click',e=>{if(e.target===o)close()});A.appendChild(o)};
 window.mOpt=()=>sheet('Opções',`<button class="m-row" onclick="mClose();mSync()"><div class="t"><b>${ic('rotate')} Sincronizar agora</b></div></button><button class="m-row" onclick="mDark()"><div class="t"><b>${ic('moon')} Tema claro/escuro</b></div></button><button class="m-row" onclick="fPw(false)"><div class="t"><b>${ic('key')} Trocar senha</b></div></button><button class="m-row" onclick="mDesk()"><div class="t"><b>${ic('desktop')} Usar versão desktop</b></div></button>`);
-window.fNew=()=>sheet('Novo lançamento',[['Despesa','circle-arrow-down','fTx();kSet(1)','var(--no)'],['Receita','circle-arrow-up','fTx();kSet(-1)','var(--ok)'],['Transferência entre contas','right-left','fTr()','var(--pri)'],['Agendar conta a pagar','calendar-plus',"fSch()",'var(--no)'],['Agendar conta a receber','calendar-plus',"fSch();document.getElementById('sR').click()",'var(--ok)'],['Nova conta bancária','building-columns','fAcc()','var(--pri)']].map(x=>`<button class="m-row" onclick="${x[2]}"><span style="width:30px;text-align:center;color:${x[3]};font-size:20px">${ic(x[1])}</span><div class="t"><b>${x[0]}</b></div></button>`).join(''));
+window.fNew=()=>sheet('Novo lançamento',[['Despesa','circle-arrow-down','fTx();kSet(1)','var(--no)'],['Receita','circle-arrow-up','fTx();kSet(-1)','var(--ok)'],['Transferência entre contas','right-left','fTr()','var(--pri)'],['Contas ↔ Investimentos (aporte/resgate)','arrow-right-arrow-left','fXfer()','var(--pri)'],['Agendar conta a pagar','calendar-plus',"fSch()",'var(--no)'],['Agendar conta a receber','calendar-plus',"fSch();document.getElementById('sR').click()",'var(--ok)'],['Nova conta bancária','building-columns','fAcc()','var(--pri)']].map(x=>`<button class="m-row" onclick="${x[2]}"><span style="width:30px;text-align:center;color:${x[3]};font-size:20px">${ic(x[1])}</span><div class="t"><b>${x[0]}</b></div></button>`).join(''));
 function render(){
  if(!KEY()||!SESS)return renderLogin();
  const u=U(),t=S.tab,sub=S.sub,hc=HD[t]||HD.home,V={home:vHome,desp:u=>vList(u,'P'),rec:u=>vList(u,'R'),ext:vExt,card:vCard,acc:wAcc,sch:wSch,inv:wInv,tp:wTp,cfg:wCfg};
- const body=V[t](u),mn=['home','desp','rec','ext','card','tp'].includes(t)||(t==='acc'&&!!(sub&&sub.acc))||(t==='sch'&&S.sg!=='g'),bk=sub&&sub.back;
+ const body=V[t](u),mn=['home','desp','rec','card'].includes(t)||(t==='ext'&&(S.xm||'month')==='month')||(t==='acc'&&!!(sub&&sub.acc))||(t==='sch'&&S.sg!=='g'),bk=sub&&sub.back;
  const b0=A.querySelector('.m-body'),sc=b0?b0.scrollTop:0,ov=document.getElementById('mOv');
  A.innerHTML=`<div class="m-hd" style="background:${hc}"><div class="m-top"><button class="m-ib" onclick="${bk?'mSub(null)':'mDrawer()'}">${ic(bk?'chevron-left':'bars')}</button><button class="m-tt" onclick="mJump()">${sub&&sub.t?esc(sub.t):TT[t]} ${ic('chevron-down')}</button><span id="mPill" class="m-pill"></span><button class="m-ib" onclick="mOpt()">${ic('ellipsis')}</button></div>${mn?`<div class="m-mn"><button onclick="mM(-1)">${ic('chevron-left')}</button><b>${mnl()}</b><button onclick="mM(1)">${ic('chevron-right')}</button></div>`:''}</div><div class="m-body">${body}</div><button class="m-fab" style="background:${hc}" onclick="fNew()">${ic('plus')}</button><nav class="m-nav">${[['home','house','Início'],['desp','circle-arrow-down','Despesas'],['rec','circle-arrow-up','Receitas'],['ext','scroll','Extrato'],['card','credit-card','Cartões']].map(a=>`<button class="${t===a[0]?'on':''}" style="${t===a[0]?'color:'+HD[a[0]]:''}" onclick="mGo('${a[0]}')">${ic(a[1])}<span>${a[2]}</span></button>`).join('')}</nav>`;
  if(ov)A.appendChild(ov);const b=A.querySelector('.m-body');if(b)b.scrollTop=sc;const ch=A.querySelector('.m-chip.on');if(ch&&ch.parentElement)ch.parentElement.scrollLeft=ch.offsetLeft-ch.parentElement.clientWidth/2+ch.offsetWidth/2;hdr()}
@@ -6107,13 +6111,13 @@ window.mCt=k=>{S.ct=k;render()};window.mHt=k=>{S.ht=k;render()};
 function vHome(u){
  const c=ctx(u),cur=td().slice(0,7),ini=endBal(c,addM(S.ym,-1)),prev=endBal(c,S.ym),mid=S.ym===cur?c.atual:S.ym<cur?prev:ini,lb=S.ym===cur?'Saldo atual':S.ym<cur?'Saldo final':'Saldo inicial',ht=S.ht||'P',pay=ht==='P';
  const L=c.pend.filter(s=>(s.type==='PAYABLE')===pay&&String(s.dueDate).slice(0,7)===S.ym),tot=L.reduce((s,x)=>s+x.amount,0),ven=L.filter(s=>s.dueDate<c.t).length,hj=L.filter(s=>s.dueDate===c.t).length,nm=pay?'despesas':'receitas';
- const ct=[['s','Saldo'],['d','Diário'],['m','Mensal'],['a','Anual']];
+ const ct=[['s','Saldo'],['d','Diário'],['m','Mensal'],['a','Anual'],['o','Origem'],['b','Comprador'],['t','Maiores'],['p','Patrimônio'],['f','Faturas']];
  return `<div class="m-card"><div class="m-st"><div><i class="d on"></i><b>${R(ini)}</b><small>Inicial</small></div><div><i class="d on big"></i><b style="font-size:18px">${R(mid)}</b><small>${lb}</small></div><div><i class="d"></i><b>${R(prev)}</b><small>Previsto</small></div></div></div>
- <div class="m-card" style="padding:10px 10px 8px"><div class="m-tabs">${ct.map(a=>`<button class="${(S.ct||'s')===a[0]?'on':''}" onclick="mCt('${a[0]}')">${a[1]}</button>`).join('')}</div>${chart(c)}<div style="text-align:center;font-size:11px;color:var(--mut);margin-top:4px">${(S.ct||'s')==='s'?'Linha cheia: realizado · tracejada: previsto':'<span class="pos">■</span> Entradas &nbsp;<span class="neg">■</span> Saídas'}</div></div>
+ <div class="m-card" style="padding:10px 10px 8px"><div class="m-tabs">${ct.map(a=>`<button class="${(S.ct||'s')===a[0]?'on':''}" onclick="mCt('${a[0]}')">${a[1]}</button>`).join('')}</div>${chart2(u,c)}<div style="text-align:center;font-size:11px;color:var(--mut);margin-top:4px">${legendTxt()}</div></div>
  <div class="m-card" style="padding:0;overflow:hidden"><div class="m-tabs2"><button class="${pay?'on':''}" style="${pay?'color:var(--no);border-color:var(--no)':''}" onclick="mHt('P')">Despesas</button><button class="${pay?'':'on'}" style="${pay?'':'color:var(--ok);border-color:var(--ok)'}" onclick="mHt('R')">Receitas</button></div><div style="padding:16px;text-align:center">${L.length?`<div style="font-size:15px">Você tem <b>${L.length}</b> ${nm} pendentes no total de</div><div style="font-size:24px;font-weight:800;margin:4px 0 8px" class="${pay?'neg':'pos'}">${R(tot)}</div>${ven?`<div class="neg" style="font-weight:700">${ven} vencida${ven>1?'s':''}</div>`:''}${hj?`<div style="color:#b45309;font-weight:700">${hj} vence${hj>1?'m':''} hoje</div>`:''}<button class="m-btn s" style="margin-top:12px" onclick="mGo('${pay?'desp':'rec'}')">Verificar</button>`:`<div class="m-empty">Nenhuma ${pay?'despesa':'receita'} pendente em ${mnl()}.</div>`}</div></div>`}
 function items(u,K){const t=td(),ym=S.ym,pay=K==='P',L=[],sI=new Set((u.settledSchedules||[]).map(s=>s.settlementTransactionId));
  u.schedules.filter(s=>s.status==='PENDING'&&(s.type==='PAYABLE')===pay&&String(s.dueDate).slice(0,7)===ym).forEach(s=>L.push({k:'sch',id:s.id,date:s.dueDate,d:s.description,sub:'AGENDAMENTO',a:+s.amount,st:s.dueDate<t?'over':s.dueDate===t?'today':'open'}));
- (u.settledSchedules||[]).filter(s=>(s.type==='PAYABLE')===pay&&String(s.dueDate||s.settledAt).slice(0,7)===ym).forEach(s=>{const a=acc(u,s.settledAccountId);L.push({k:'tx',id:s.settlementTransactionId,date:s.settledAt||s.dueDate,d:s.description,sub:((a&&a.name)||'').toUpperCase(),a:+s.amount,st:'done'})});
+ (u.settledSchedules||[]).filter(s=>(s.type==='PAYABLE')===pay&&String(s.dueDate||s.settledAt).slice(0,7)===ym).forEach(s=>{const a=acc(u,s.settledAccountId);L.push({k:'set',id:s.id,date:s.settledAt||s.dueDate,d:s.description,sub:((a&&a.name)||'').toUpperCase(),a:+s.amount,st:'done'})});
  u.transactions.filter(x=>!x.cardId&&x.accountId&&!x.isTransfer&&!sI.has(x.id)&&String(x.date).slice(0,7)===ym&&(pay?x.amount>0:x.amount<0)).forEach(x=>{const a=acc(u,x.accountId);L.push({k:'tx',id:x.id,date:x.date,d:x.description,sub:((a&&a.name)||'').toUpperCase(),a:Math.abs(x.amount),st:'done'})});return L}
 window.S_q=v=>{S.q=v;render();const n=document.getElementById('mQ');if(n){n.focus();n.setSelectionRange(v.length,v.length)}};
 window.mF=f=>{S.f=f;render()};
@@ -6123,7 +6127,7 @@ function vList(u,K){
  const B={done:[pay?'Pago':'Recebido','#dcfce7','#166534'],over:['Vencida','#fee2e2','#b91c1c'],today:['Vence hoje','#fef3c7','#b45309'],open:['Em aberto','#e0e7ff','#3730a3']},col=pay?'neg':'pos';
  let h='',d='';const G={};L.forEach(x=>G[x.date]=(G[x.date]||0)+x.a);
  L.forEach(x=>{if(x.date!==d){d=x.date;h+=`<div class="m-dg"><span>${d.slice(8)}/${d.slice(5,7)}/${d.slice(0,4)}</span><span>${R(G[d])}</span></div>`}const b=B[x.st],ico=x.st==='done'?['calendar-check','#16a34a']:x.st==='over'?['calendar-xmark','#dc2626']:['calendar-days','#d97706'];
-  h+=`<button class="m-it" onclick="${x.k==='sch'?`vSch('${x.id}')`:`vTx('${x.id}')`}"><span class="m-ci" style="color:${ico[1]};background:${ico[1]}22">${ic(ico[0])}</span><div class="t"><small>${esc(x.sub)}</small><b>${esc(x.d)}</b></div><div class="r"><b class="${col}">${R(x.a)}</b><em style="background:${b[1]};color:${b[2]}">${b[0]}</em></div></button>`});
+  h+=`<button class="m-it" onclick="${x.k==='sch'?`vSch('${x.id}')`:x.k==='set'?`vSet('${x.id}')`:`vTx('${x.id}')`}"><span class="m-ci" style="color:${ico[1]};background:${ico[1]}22">${ic(ico[0])}</span><div class="t"><small>${esc(x.sub)}</small><b>${esc(x.d)}</b></div><div class="r"><b class="${col}">${R(x.a)}</b><em style="background:${b[1]};color:${b[2]}">${b[0]}</em></div></button>`});
  return `<div class="m-sm"><div><small>Total pendente</small><b class="${col}">${R(pe)}</b></div><div><small>Total ${pay?'pago':'recebido'}</small><b class="${col}">${R(dn)}</b></div></div><div style="padding:10px 12px 0"><input id="mQ" type="search" placeholder="Buscar descrição ou conta" value="${esc(S.q)}" oninput="S_q(this.value)" style="border-radius:24px;padding:12px 16px"><div class="m-seg" style="margin:10px 0;border-radius:24px">${[['pend',pay?'A pagar':'A receber'],['done',pay?'Pagos':'Recebidos'],['all','Todos']].map(a=>`<button class="${f===a[0]?'on':''}" style="${f===a[0]?'background:'+HD[pay?'desp':'rec']:''};border-radius:20px" onclick="mF('${a[0]}')">${a[1]}</button>`).join('')}</div></div>${h||'<div class="m-empty">Nada encontrado em '+mnl()+'.</div>'}<div style="height:70px"></div>`}
 const txRowOld=(u,t)=>{const o=t.cardId?(card(u,t.cardId)||{}).name:(acc(u,t.accountId)||{}).name;return `<button class="m-row" onclick="vTx('${t.id}')"><div class="t"><b>${esc(t.description)}</b><small>${dmy(t.date)} · ${esc(o||'—')}${t.installments>1?` · ${t.installmentNumber}/${t.installments}`:''}${t.isThirdParty?' · '+esc(t.thirdPartyName||'terceiro'):''}</small></div><div class="v">${val(+t.amount)}</div></button>`};
 function vExtOld(u){const q=S.q.toLowerCase(),l=u.transactions.filter(t=>String(t.date).slice(0,7)===S.ym&&(!q||String(t.description).toLowerCase().includes(q))).sort((a,b)=>String(b.date).localeCompare(a.date));let h='',d='';l.forEach(t=>{if(t.date!==d){d=t.date;h+=`<div class="m-h">${dmy(d)}</div>`}h+=`<div class="m-card" style="padding:2px 12px;margin-bottom:6px">${txRow(u,t)}</div>`});
@@ -6136,9 +6140,9 @@ const pad=x=>`<div style="padding:12px 12px 80px">${x}</div>`;
 function wAccOld(u){if(S.sub&&S.sub.acc){const a=acc(u,S.sub.acc),l=u.transactions.filter(t=>t.accountId===a.id).sort((x,y)=>String(y.date).localeCompare(x.date));return pad(`<div class="m-card m-hero"><small>${esc(a.bank||'')}</small><b>${esc(a.currency||'BRL')} ${(+a.balance).toLocaleString('pt-BR',{minimumFractionDigits:2})}</b></div><div class="m-card">${l.length?l.slice(0,150).map(t=>txRow(u,t)).join(''):'<div class="m-empty">Sem lançamentos.</div>'}</div>`)}
  return pad(`<div class="m-card">${u.accounts.length?u.accounts.map(a=>`<button class="m-row" onclick="mSub({acc:'${a.id}',t:'${esc(a.name).replace(/'/g,'')}',back:1})"><div class="t"><b>${esc(a.name)}</b><small>${esc(a.bank||'')} · ${esc(a.currency||'BRL')}</small></div><div class="v ${a.balance<0?'neg':''}">${esc(a.currency||'BRL')} ${(+a.balance).toLocaleString('pt-BR',{minimumFractionDigits:2})}</div></button>`).join(''):'<div class="m-empty">Nenhuma conta.</div>'}</div><button class="m-btn" onclick="fAcc()">${ic('plus')} Nova conta</button>`)}
 function wSchOld(u){const l=u.schedules.filter(x=>x.status==='PENDING').sort((a,b)=>String(a.dueDate).localeCompare(b.dueDate));return pad(`<div class="m-card">${l.length?l.map(x=>`<button class="m-row" onclick="vSch('${x.id}')"><div class="t"><b>${esc(x.description)}</b><small>${dmy(x.dueDate)}/${String(x.dueDate).slice(0,4)} · ${x.type==='PAYABLE'?'a pagar':'a receber'}</small></div><div class="v ${x.type==='PAYABLE'?'neg':'pos'}">${R(x.amount)}</div></button>`).join(''):'<div class="m-empty">Nada pendente.</div>'}</div>`)}
-function wInv(u){return pad(`<div class="m-card">${u.cdbInvestments.length?u.cdbInvestments.map(x=>`<div class="m-row"><div class="t"><b>${esc(x.name||x.description||'Investimento')}</b><small>${esc(x.bank||x.institution||'')}</small></div><div class="v">${R(x.amount)}</div></div>`).join(''):'<div class="m-empty">Nenhum investimento.</div>'}</div>`)}
+function wInvOld(u){return pad(`<div class="m-card">${u.cdbInvestments.length?u.cdbInvestments.map(x=>`<div class="m-row"><div class="t"><b>${esc(x.name||x.description||'Investimento')}</b><small>${esc(x.bank||x.institution||'')}</small></div><div class="v">${R(x.amount)}</div></div>`).join(''):'<div class="m-empty">Nenhum investimento.</div>'}</div>`)}
 function wTpOld(u){const g={};u.transactions.filter(t=>t.isThirdParty&&!t.isReimbursed&&t.amount>0).forEach(t=>{const n=t.thirdPartyName||'Sem nome';g[n]=(g[n]||0)+t.amount});const k=Object.keys(g).sort((a,b)=>g[b]-g[a]);return pad(`<div class="m-card">${k.length?k.map(n=>`<div class="m-row"><div class="t"><b>${esc(n)}</b><small>pendente de reembolso</small></div><div class="v neg">${R(g[n])}</div></div>`).join(''):'<div class="m-empty">Nada pendente com terceiros.</div>'}</div>`)}
-function wCfg(u){return pad(`<div class="m-card"><div class="m-row"><div class="t"><b>${esc(SESS.user.name||'')}</b><small>${esc(SESS.user.email||'')}</small></div></div><button class="m-row" onclick="mDark()"><div class="t"><b>${ic('moon')} Tema claro/escuro</b></div></button><button class="m-row" onclick="mSync()"><div class="t"><b>${ic('rotate')} Sincronizar agora</b></div></button><button class="m-row" onclick="fPw(false)"><div class="t"><b>${ic('key')} Trocar senha</b></div></button><button class="m-row" onclick="mDesk()"><div class="t"><b>${ic('desktop')} Usar versão desktop</b></div></button></div><button class="m-btn r" onclick="mOut()">Sair</button><p class="m-empty">FinControl v2.42 Mobile</p>`)}
+function wCfg(u){return pad(`<div class="m-card"><div class="m-row"><div class="t"><b>${esc(SESS.user.name||'')}</b><small>${esc(SESS.user.email||'')}</small></div></div><button class="m-row" onclick="mDark()"><div class="t"><b>${ic('moon')} Tema claro/escuro</b></div></button><button class="m-row" onclick="mSync()"><div class="t"><b>${ic('rotate')} Sincronizar agora</b></div></button><button class="m-row" onclick="fPw(false)"><div class="t"><b>${ic('key')} Trocar senha</b></div></button><button class="m-row" onclick="mDesk()"><div class="t"><b>${ic('desktop')} Usar versão desktop</b></div></button></div><button class="m-btn r" onclick="mOut()">Sair</button><p class="m-empty">FinControl v2.41 Mobile (build 7)</p>`)}
 /* ---------- ações ---------- */
 window.mDark=()=>{document.documentElement.classList.toggle('dark');localStorage.setItem('fc_dark_mode',document.documentElement.classList.contains('dark')?'1':'0')};
 window.mSync=async()=>{if(S.dirty)await flush();else{await load(true)}render()};
@@ -6175,7 +6179,7 @@ window.sSet=id=>{const u=U(),i=u.schedules.findIndex(x=>x.id===id),s=u.schedules
 window.dSch=id=>{if(!confirm('Excluir agendamento?'))return;const u=U();u.schedules=u.schedules.filter(x=>x.id!==id);close();commit()};
 /* ---------- login ---------- */
 function renderLogin(){
- const m=S.msg;A.innerHTML=`<div class="m-login"><div class="m-card"><div style="text-align:center;margin-bottom:18px"><div style="font-size:34px;color:var(--pri)">${ic('vault')}</div><h1 style="margin:6px 0 2px;font-size:22px">FinControl</h1><small style="color:var(--mut)">v2.42 Mobile</small></div>
+ const m=S.msg;A.innerHTML=`<div class="m-login"><div class="m-card"><div style="text-align:center;margin-bottom:18px"><div style="font-size:34px;color:var(--pri)">${ic('vault')}</div><h1 style="margin:6px 0 2px;font-size:22px">FinControl</h1><small style="color:var(--mut)">v2.41 Mobile (build 7)</small></div>
  <label style="font-size:12px;font-weight:700;color:var(--mut)">E-mail</label><input id="lE" type="email" autocomplete="username" autocapitalize="none" autocorrect="off" inputmode="email" style="margin:4px 0 10px"><label style="font-size:12px;font-weight:700;color:var(--mut)">Senha</label><input id="lP" type="password" autocomplete="current-password" style="margin:4px 0 16px"><button class="m-btn" id="lB" onclick="mLogin()">Entrar</button><div class="m-err" id="lX">${esc(m)}</div></div></div>`;
  ['lE','lP'].forEach(i=>document.getElementById(i).addEventListener('keydown',e=>{if(e.key==='Enter')mLogin()}))}
 window.mLogin=async()=>{
@@ -6194,75 +6198,160 @@ window.mLogin=async()=>{
 window.fPw=f=>sheet('Trocar senha',`${f?'<p style="font-size:13px;color:var(--mut)">Por segurança, defina uma nova senha para continuar.</p>':''}<label>Senha atual</label><input id="wA" type="password"><label>Nova senha (mín. 8)</label><input id="wN" type="password"><label>Confirmar</label><input id="wC" type="password"><div class="m-err" id="wX"></div><div style="height:10px"></div><button class="m-btn" onclick="sPw()">Salvar senha</button>`);
 window.sPw=async()=>{const a=wA.value,n=wN.value,c=wC.value,x=document.getElementById('wX');if(n.length<8)return x.textContent='A nova senha deve ter ao menos 8 caracteres.';if(n!==c)return x.textContent='A confirmação não confere.';if(n===a)return x.textContent='A nova senha deve ser diferente.';
  try{const r=await fetch('/api/senha',{method:'POST',headers:{...H(),'Content-Type':'application/json'},body:JSON.stringify({atual:a,nova:n})});let j={};try{j=await r.json()}catch(_){}if(!r.ok)return x.textContent=j.error||'Não foi possível trocar a senha.';sessionStorage.setItem('fc_key',j.token);SESS.mustChange=false;sessionStorage.setItem('fc_sess',JSON.stringify(SESS));close()}catch(_){x.textContent='Falha de comunicação.'}};
-/* ---------- v2.41: edição, filtros, faturas ---------- */
+/* ---------- v2.41 (build 7): lançamentos, faturas, terceiros, investimentos ---------- */
 const g=id=>document.getElementById(id),SUF=/\s*\(\s*\d+\s*\/\s*\d+\s*\)\s*$/,baseD=s=>String(s||'').replace(SUF,'').trim(),YM=/^\d{4}-\d{2}$/;
+const nIdx=t=>Number(t.installmentIndex||t.installmentNumber)||1,nTot=t=>Number(t.totalInstallments||t.installments)||1,gidOf=t=>t.installmentGroupId||t.groupId||null;
 const srcOf=(u,t)=>t.cardId?(card(u,t.cardId)||{}):(acc(u,t.accountId)||{});
 const names3=u=>[...new Set(u.transactions.filter(t=>t.isThirdParty&&t.thirdPartyName).map(t=>t.thirdPartyName))].sort();
-const grpOf=(u,t)=>t.installmentGroupId?u.transactions.filter(x=>x.installmentGroupId===t.installmentGroupId).sort((a,b)=>a.installmentNumber-b.installmentNumber):[t];
+const grpOf=(u,t)=>{const k=gidOf(t);return k?u.transactions.filter(x=>gidOf(x)===k).sort((a,b)=>nIdx(a)-nIdx(b)):[t]};
 const dueDate=(c,ym)=>ym+'-'+p2(Math.min(+c.dueDay||1,new Date(+ym.slice(0,4),+ym.slice(5),0).getDate()));
-const isoOf=m=>m.slice(5)+'/'+m.slice(2,4);
-function txRow(u,t){const o=srcOf(u,t).name;return `<div class="m-row" style="gap:6px"><label class="m-ck"><input type="checkbox" ${t.reconcileFlag==='checked'?'checked':''} onchange="mConf('${t.id}',this.checked)"></label><button class="t" style="text-align:left;flex:1;min-width:0;padding:8px 0" onclick="vTx('${t.id}')"><b>${esc(t.description)}</b><small>${dmy(t.date)} · ${esc(o||'—')}${t.installments>1?` · ${t.installmentNumber}/${t.installments}`:''}${t.isThirdParty?' · '+esc(t.thirdPartyName||'terceiro'):''}${t.cardId?' · fat. '+isoOf(t.invoiceMonth||''):''}</small></button><button class="v" style="padding:8px 0" onclick="vTx('${t.id}')">${val(+t.amount)}</button></div>`}
+const isoOf=m=>m.slice(5)+'/'+m.slice(2,4),dtOf=t=>t.purchaseDate||t.date||'',ymOf=t=>t.invoiceMonth||String(dtOf(t)).slice(0,7);
+function D(fn){const pd=window.DB,pc=window.CURRENT_USER;U();window.DB=DBX;window.CURRENT_USER=DBX.users[0]||{id:SESS.user.id,name:SESS.user.name,email:SESS.user.email};try{return fn()}finally{window.DB=pd;window.CURRENT_USER=pc}}
+function txRow(u,t){const o=srcOf(u,t).name;return `<div class="m-row" style="gap:6px"><label class="m-ck"><input type="checkbox" ${t.reconcileFlag==='checked'?'checked':''} onchange="mConf('${t.id}',this.checked)"></label><button class="t" style="text-align:left;flex:1;min-width:0;padding:8px 0" onclick="vTx('${t.id}')"><b>${esc(t.baseDescription||t.description)}</b><small>${dmy(dtOf(t))} · ${esc(o||'—')}${nTot(t)>1?` · ${nIdx(t)}/${nTot(t)}`:''}${t.isThirdParty?' · '+esc(t.thirdPartyName||'terceiro'):''}${t.cardId?' · fat. '+isoOf(ymOf(t)):''}${t.notes?' · '+esc(t.notes):''}</small></button><button class="v" style="padding:8px 0" onclick="vTx('${t.id}')">${val(+t.amount)}</button></div>`}
 window.mConf=(id,v)=>{const t=U().transactions.find(x=>x.id===id);if(!t)return;t.reconcileFlag=v?'checked':'pending';t.modifiedAt=Date.now();commit()};
-window.mEf=(k,v)=>{(S.ef=S.ef||{t:'all',s:'',c:'all'})[k]=v;render()};
-window.mCb=v=>{S.cb=v;render()};window.mTf=(k,v)=>{(S.tfl=S.tfl||{p:'',c:''})[k]=v;render()};window.mSg=v=>{S.sg=v;render()};
+window.mEf=(k,v)=>{(S.ef=S.ef||{t:'all',s:'',c:'all'})[k]=v;render()};window.mRg=(k,v)=>{S[k]=v;render()};
+window.mXm=m=>{S.xm=m;if(m==='month')S.ym=td().slice(0,7);render()};
+window.mCb=v=>{S.cb=v;render()};window.mSg=v=>{S.sg=v;render()};window.mCs=id=>{S.csel=id;S.q='';S.cb='';render()};
+/* ===== Extrato: mesmos filtros do desktop (mês, todo o período, De/Até) + tipo, origem e conferência ===== */
 function vExt(u){
- const f=S.ef=S.ef||{t:'all',s:'',c:'all'},q=S.q.toLowerCase();
- let l=u.transactions.filter(t=>String(t.date).slice(0,7)===S.ym);
+ const f=S.ef=S.ef||{t:'all',s:'',c:'all'},q=S.q.toLowerCase(),xm=S.xm||'month';
+ let l=u.transactions.filter(t=>xm==='all'?true:xm==='range'?((!S.xf||dtOf(t)>=S.xf)&&(!S.xt||dtOf(t)<=S.xt)):String(dtOf(t)).slice(0,7)===S.ym);
  if(f.t==='out')l=l.filter(t=>t.amount>0);if(f.t==='in')l=l.filter(t=>t.amount<0);
  if(f.s)l=l.filter(t=>(t.cardId?'card_'+t.cardId:'acc_'+t.accountId)===f.s);
  if(f.c==='ok')l=l.filter(t=>t.reconcileFlag==='checked');if(f.c==='no')l=l.filter(t=>t.reconcileFlag!=='checked');
  if(q)l=l.filter(t=>(t.description+' '+(t.notes||'')+' '+(t.thirdPartyName||'')).toLowerCase().includes(q));
- l.sort((a,b)=>String(b.date).localeCompare(a.date));
- const nt=l.filter(t=>!t.isTransfer),inc=-nt.filter(t=>t.amount<0).reduce((s,t)=>s+t.amount,0),out=nt.filter(t=>t.amount>0).reduce((s,t)=>s+t.amount,0);
- let h='',d='';l.forEach(t=>{if(t.date!==d){d=t.date;h+=`<div class="m-dg"><span>${dmy(d)}</span></div>`}h+=`<div style="background:var(--card);padding:0 14px;border-bottom:1px solid var(--bd)">${txRow(u,t)}</div>`});
- const seg=(k,a)=>`<div class="m-seg" style="margin-top:8px">${a.map(x=>`<button class="${f[k]===x[0]?'on':''}" onclick="mEf('${k}','${x[0]}')">${x[1]}</button>`).join('')}</div>`;
- return `<div style="padding:12px 12px 0"><input id="mQ" type="search" placeholder="Buscar descrição, observação ou comprador" value="${esc(S.q)}" oninput="S_q(this.value)" style="border-radius:24px;padding:12px 16px">${seg('t',[['all','Todos'],['out','Saídas'],['in','Entradas']])}<div class="m-flt"><select onchange="mEf('s',this.value)"><option value="">Todas as origens</option>${srcOpts(u).replace(`value="${f.s}"`,`value="${f.s}" selected`)}</select><select onchange="mEf('c',this.value)"><option value="all" ${f.c==='all'?'selected':''}>Conferência: todos</option><option value="ok" ${f.c==='ok'?'selected':''}>Conferidos</option><option value="no" ${f.c==='no'?'selected':''}>Não conferidos</option></select></div></div>
- <div class="m-sum3"><div><small>Entradas</small><b class="pos">${R(inc)}</b></div><div><small>Saídas</small><b class="neg">${R(out)}</b></div><div><small>Resultado</small><b class="${inc-out<0?'neg':'pos'}">${R(inc-out)}</b></div></div>${h||'<div class="m-empty">Nenhum lançamento com estes filtros em '+mnl()+'.</div>'}<div style="height:80px"></div>`}
+ l.sort((a,b)=>String(dtOf(b)).localeCompare(dtOf(a)));
+ const inc=-l.filter(t=>t.amount<0).reduce((s,t)=>s+t.amount,0),out=l.filter(t=>t.amount>0).reduce((s,t)=>s+t.amount,0);
+ let h='',d='';l.forEach(t=>{const dd=dtOf(t);if(dd!==d){d=dd;h+=`<div class="m-dg"><span>${dmy(d)}/${d.slice(0,4)}</span></div>`}h+=`<div style="background:var(--card);padding:0 14px;border-bottom:1px solid var(--bd)">${txRow(u,t)}</div>`});
+ const seg=(k,a,cur)=>`<div class="m-seg" style="margin-top:8px">${a.map(x=>`<button class="${cur===x[0]?'on':''}" onclick="${k}">`.replace('${k}',k)).join('')}</div>`;
+ const per=[['month','Mês'],['all','Todo o período'],['range','De / Até']];
+ return `<div style="padding:12px 12px 0"><div class="m-seg">${per.map(x=>`<button class="${xm===x[0]?'on':''}" onclick="mXm('${x[0]}')">${x[1]}</button>`).join('')}</div>${xm==='range'?`<div class="m-flt" style="margin-top:8px"><div><label style="margin:0 0 3px">De</label><input type="date" value="${S.xf||''}" onchange="mRg('xf',this.value)"></div><div><label style="margin:0 0 3px">Até</label><input type="date" value="${S.xt||''}" onchange="mRg('xt',this.value)"></div></div>`:''}
+ <input id="mQ" type="search" placeholder="Buscar descrição, observação ou comprador" value="${esc(S.q)}" oninput="S_q(this.value)" style="border-radius:24px;padding:12px 16px;margin-top:8px"><div class="m-seg" style="margin-top:8px">${[['all','Todos'],['out','Saídas'],['in','Entradas']].map(x=>`<button class="${f.t===x[0]?'on':''}" onclick="mEf('t','${x[0]}')">${x[1]}</button>`).join('')}</div><div class="m-flt" style="margin-top:8px"><select onchange="mEf('s',this.value)"><option value="">Todas as origens</option>${srcOpts(u).replace(`value="${f.s}"`,`value="${f.s}" selected`)}</select><select onchange="mEf('c',this.value)"><option value="all" ${f.c==='all'?'selected':''}>Conferência: todos</option><option value="ok" ${f.c==='ok'?'selected':''}>Conferidos</option><option value="no" ${f.c==='no'?'selected':''}>Não conferidos</option></select></div></div>
+ <div class="m-sum3"><div><small>${l.length} lançamento(s)<br>Entradas</small><b class="pos">${R(inc)}</b></div><div><small>${xm==='month'?mnl():xm==='all'?'Todo o período':'Período'}<br>Saídas</small><b class="neg">${R(out)}</b></div><div><small>&nbsp;<br>Saldo</small><b class="${inc-out<0?'neg':'pos'}">${R(inc-out)}</b></div></div>${h||'<div class="m-empty">Nenhum lançamento no período.</div>'}<div style="height:80px"></div>`}
+/* ===== Cartões: consulta de faturas igual ao desktop ===== */
+const invOf=(u,c,ym)=>{const items=u.transactions.filter(t=>t.cardId!=null&&String(t.cardId)===String(c.id)&&ymOf(t)===ym).sort((a,b)=>String(dtOf(a)).localeCompare(dtOf(b)));return{items,total:r2(items.reduce((s,t)=>s+(+t.amount||0),0)),paid:items.length>0&&items.every(t=>t.isPaidInvoice)}};
+const usedOf=(u,c)=>r2(u.transactions.filter(t=>t.cardId!=null&&String(t.cardId)===String(c.id)&&!t.isPaidInvoice).reduce((s,t)=>s+(+t.amount||0),0));
+const chipOf=(u,c,ym)=>{const i=invOf(u,c,ym);return !i.items.length?['Sem lançamentos','none']:i.paid?['Paga','ok']:dueDate(c,ym)<td()?['Vencida','late']:['Em aberto','open']};
 function vCard(u){
- const pd=x=>`<div style="padding:12px 12px 80px">${x}</div>`;
- if(S.sub&&S.sub.card){
-  const c=card(u,S.sub.card);if(!c)return pd('<div class="m-empty">Cartão não encontrado.</div>');
-  const all=u.transactions.filter(t=>t.cardId===c.id),cur=td().slice(0,7),chips=[];
-  for(let i=-3;i<=8;i++)chips.push(addM(cur,i));if(!chips.includes(S.ym))chips.push(S.ym);chips.sort();
-  const sm=m=>all.filter(t=>t.invoiceMonth===m).reduce((s,t)=>s+(+t.amount||0),0),q=S.q.toLowerCase(),cb=S.cb||'';
-  let l=all.filter(t=>t.invoiceMonth===S.ym);
-  if(cb==='__me')l=l.filter(t=>!t.isThirdParty);else if(cb)l=l.filter(t=>t.isThirdParty&&(t.thirdPartyName||'N/A')===cb);
-  if(q)l=l.filter(t=>(t.description+' '+(t.notes||'')).toLowerCase().includes(q));
-  l.sort((a,b)=>String(b.date).localeCompare(a.date));const tot=l.reduce((s,t)=>s+(+t.amount||0),0),dd=dueDate(c,S.ym);
-  const bs=[...new Set(all.filter(t=>t.invoiceMonth===S.ym&&t.isThirdParty).map(t=>t.thirdPartyName||'N/A'))].sort();
-  return `<div class="m-card"><b>Fatura de ${mlab(S.ym)} · ${esc(c.name)}</b><br><small style="color:var(--mut)">Vencimento ${dmy(dd)}/${dd.slice(0,4)} · fecha dia ${c.closingDay}</small></div>
-  <div class="m-chips">${chips.map(m=>`<button class="m-chip ${m===S.ym?'on':''}" onclick="mYm('${m}')"><span>${isoOf(m)}</span><b>${R(sm(m))}</b></button>`).join('')}</div>
-  <button class="m-btn" style="margin-bottom:10px" onclick="fTx(1,'card_${c.id}')">${ic('plus')} Compra neste cartão</button>
-  <div class="m-flt" style="margin:0 0 10px"><input id="mQ" type="search" placeholder="Buscar na fatura" value="${esc(S.q)}" oninput="S_q(this.value)"><select onchange="mCb(this.value)"><option value="">Todos os compradores</option><option value="__me" ${cb==='__me'?'selected':''}>Eu</option>${bs.map(n=>`<option value="${esc(n)}" ${cb===n?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
-  <div class="m-card m-hero"><small>${l.length} lançamento(s) · total ${cb||q?'filtrado':'da fatura'}</small><b>${R(tot)}</b></div>
-  <div class="m-card" style="padding:2px 12px">${l.length?l.map(t=>txRow(u,t)).join(''):'<div class="m-empty">Sem compras nesta fatura.</div>'}</div>`}
- return pd(u.cards.length?u.cards.map(c=>{const v=u.transactions.filter(t=>t.cardId===c.id&&t.invoiceMonth===S.ym).reduce((s,t)=>s+(+t.amount||0),0),used=u.transactions.filter(t=>t.cardId===c.id&&String(t.invoiceMonth)>=td().slice(0,7)).reduce((s,t)=>s+(+t.amount||0),0),pc=c.limit?Math.min(100,Math.max(0,used/c.limit*100)):0;
-  return `<button class="m-card" style="width:100%;text-align:left" onclick="mOpen('card','${c.id}')"><div style="display:flex;justify-content:space-between"><b>${esc(c.name)}</b><b>${R(v)}</b></div><small style="color:var(--mut)">${esc(c.holder||'')} · fecha dia ${c.closingDay} · vence dia ${c.dueDay}</small>${c.limit?`<div class="m-bar"><i style="width:${pc}%"></i></div><small style="color:var(--mut)">Limite usado ${R(used)} de ${R(c.limit)}</small>`:''}</button>`}).join(''):'<div class="m-empty">Nenhum cartão.</div>')}
+ const pd=x=>`<div style="padding:12px 12px 80px">${x}</div>`,cs=u.cards;
+ if(!cs.length)return pd('<div class="m-empty">Nenhum cartão cadastrado. Cadastre na versão desktop ou importe faturas.</div>');
+ if(!S.csel||!cs.some(c=>String(c.id)===String(S.csel)))S.csel=String(cs[0].id);
+ const tot=cs.reduce((s,c)=>s+invOf(u,c,S.ym).total,0),open=cs.reduce((s,c)=>{const i=invOf(u,c,S.ym);return s+(i.paid?0:i.total)},0),lim=cs.reduce((s,c)=>s+(+c.limit||0),0),usd=cs.reduce((s,c)=>s+usedOf(u,c),0),pct=lim>0?Math.min(100,Math.max(0,usd/lim*100)):0;
+ let nxt=null;cs.forEach(c=>{[...new Set(u.transactions.filter(t=>String(t.cardId)===String(c.id)&&!t.isPaidInvoice).map(ymOf))].sort().forEach(m=>{const d=dueDate(c,m),i=invOf(u,c,m);if(i.total>0&&(!nxt||d<nxt.d))nxt={d,c,v:i.total}})});
+ const c=cs.find(x=>String(x.id)===String(S.csel)),i=invOf(u,c,S.ym),ch=chipOf(u,c,S.ym),mine=i.items.filter(t=>!t.isThirdParty).reduce((s,t)=>s+(+t.amount||0),0),third=r2(i.total-mine),people={};
+ i.items.forEach(t=>{const k=t.isThirdParty&&t.thirdPartyName?t.thirdPartyName:(c.holder||'Titular');people[k]=(people[k]||0)+(+t.amount||0)});
+ const q=S.q.toLowerCase(),cb=S.cb||'';let l=i.items.slice();
+ if(cb==='__me')l=l.filter(t=>!t.isThirdParty);else if(cb)l=l.filter(t=>t.isThirdParty&&(t.thirdPartyName||'N/A')===cb);
+ if(q)l=l.filter(t=>(t.description+' '+(t.notes||'')).toLowerCase().includes(q));
+ const dd=dueDate(c,S.ym),bs=Object.keys(people).filter(k=>i.items.some(t=>t.isThirdParty&&t.thirdPartyName===k));
+ return `<div class="m-sum3" style="margin:0 0 10px;grid-template-columns:1fr 1fr 1fr"><div><small>Faturas ${mnl()}</small><b>${R(tot)}</b><small>Aberto ${R(open)}</small></div><div><small>Limite usado</small><b>${R(usd)}</b><small>${lim>0?pct.toFixed(0)+'% de '+R(lim):'sem limite'}</small></div><div><small>Próx. venc.</small><b>${nxt?dmy(nxt.d)+'/'+nxt.d.slice(2,4):'—'}</b><small>${nxt?esc(nxt.c.name):'nenhuma'}</small></div></div>
+ <div class="m-chips">${cs.map(x=>{const xi=invOf(u,x,S.ym),xc=chipOf(u,x,S.ym);return `<button class="m-chip ${String(x.id)===String(S.csel)?'on':''}" style="min-width:128px;text-align:left" onclick="mCs('${x.id}')"><span>${esc(x.name)}</span><b>${R(xi.total)}</b><span class="m-bd ${xc[1]}">${xc[0]}</span></button>`}).join('')}</div>
+ <div class="m-card"><b>Fatura de ${mlab(S.ym)} · ${esc(c.name)}</b><br><small style="color:var(--mut)">Vencimento ${dmy(dd)}/${dd.slice(0,4)} · fecha dia ${c.closingDay} · ${esc(c.holder||'')}</small> <span class="m-bd ${ch[1]}">${ch[0]}</span>
+ <div class="m-flt" style="margin-top:10px"><button class="m-btn" onclick="fTx(1,'card_${c.id}')">${ic('plus')} Compra</button>${i.items.length?`<button class="m-btn s" onclick="${i.paid?`fReopen('${c.id}')`:`fPay('${c.id}')`}">${ic(i.paid?'rotate-left':'check')} ${i.paid?'Reabrir fatura':'Marcar como paga'}</button>`:'<span></span>'}</div></div>
+ <div class="m-chips">${[-2,-1,0,1,2,3,4,5].map(k=>{const m=addM(S.ym,k);return `<button class="m-chip ${m===S.ym?'on':''}" onclick="mYm('${m}')"><span>${isoOf(m)}</span><b>${R(invOf(u,c,m).total)}</b></button>`}).join('')}</div>
+ <div class="m-flt" style="margin:0 0 10px"><input id="mQ" type="search" placeholder="Buscar na fatura" value="${esc(S.q)}" oninput="S_q(this.value)"><select onchange="mCb(this.value)"><option value="">Todos os compradores</option><option value="__me" ${cb==='__me'?'selected':''}>Eu</option>${bs.map(n=>`<option value="${esc(n)}" ${cb===n?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
+ <div class="m-card" style="padding:2px 12px">${l.length?l.map(t=>txRow(u,t)).join(''):'<div class="m-empty">Nenhum lançamento nesta fatura.</div>'}</div>
+ ${i.items.length?`<div class="m-sum3" style="margin:0 0 10px"><div><small>Total da fatura</small><b>${R(i.total)}</b></div><div><small>Meus gastos</small><b>${R(mine)}</b></div><div><small>De terceiros</small><b>${R(third)}</b></div></div><div class="m-card"><small style="color:var(--mut);font-weight:700">Por pessoa nesta fatura</small>${Object.entries(people).map(([k,v])=>`<div class="m-row" style="min-height:40px"><div class="t"><b style="font-size:14px">${esc(k)}</b></div><div class="v" style="font-size:14px">${R(v)}</div></div>`).join('')}</div>`:''}`}
+window.fPay=cid=>{const u=U(),c=card(u,cid);if(!c)return;const its=u.transactions.filter(t=>String(t.cardId)===String(cid)&&ymOf(t)===S.ym&&!t.isPaidInvoice);if(!its.length)return;const tot=r2(its.reduce((s,t)=>s+(+t.amount||0),0));
+ sheet('Pagar fatura',`<div class="m-card"><b>${esc(c.name)} · ${mlab(S.ym)}</b><div style="font-size:22px;font-weight:800;margin-top:4px">${R(tot)}</div></div><label>Conta de onde sai o pagamento</label><select id="pA"><option value="">Selecione a conta…</option>${u.accounts.filter(isBRL).map(a=>`<option value="${a.id}">${esc(a.name)} · saldo ${R(a.balance)}</option>`).join('')}</select><label>Data do pagamento</label><input id="pD" type="date" value="${td()}"><p style="font-size:12px;color:var(--mut)">O valor sairá da conta, entrará no extrato dela e a fatura será marcada como paga.</p><button class="m-btn" onclick="sPay('${cid}')">Confirmar pagamento</button>`)};
+window.sPay=cid=>{const u=U(),c=card(u,cid),ym=S.ym,its=u.transactions.filter(t=>String(t.cardId)===String(cid)&&ymOf(t)===ym&&!t.isPaidInvoice);if(!c||!its.length)return;const tot=r2(its.reduce((s,t)=>s+(+t.amount||0),0)),date=g('pD').value||td();let a=null,txId=null;
+ if(tot>0.004){a=acc(u,g('pA').value);if(!a)return alert('Selecione a conta de onde sairá o pagamento.');if(+a.balance<tot-0.004&&!confirm('O saldo da conta "'+a.name+'" ('+R(a.balance)+') não cobre '+R(tot)+'. Pagar mesmo assim?'))return}
+ if(a){txId='tx_inv_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);a.balance=r2(+a.balance-tot);u.transactions.push({id:txId,accountId:a.id,cardId:null,description:'Pagamento da fatura '+c.name+' · '+mlab(ym),amount:tot,date,purchaseDate:date,invoiceMonth:date.slice(0,7),isTransfer:true,isInvoicePayment:true,invoiceCardId:c.id,invoiceYM:ym,isThirdParty:false,isReimbursed:false,reconcileFlag:'pending',futureTransaction:false})}
+ its.forEach(t=>{t.isPaidInvoice=true;t.paidAt=date;if(txId)t.paymentTxId=txId;t.modifiedAt=Date.now()});close();commit()};
+window.fReopen=cid=>{const u=U(),ym=S.ym,pays=u.transactions.filter(t=>t.isInvoicePayment&&String(t.invoiceCardId)===String(cid)&&t.invoiceYM===ym);
+ if(!confirm(pays.length?'Reabrir a fatura? O pagamento de '+R(pays.reduce((s,p)=>s+(+p.amount||0),0))+' será estornado: sai do extrato e volta ao saldo.':'Reabrir esta fatura?'))return;
+ pays.forEach(p=>{const a=acc(u,p.accountId);if(a)a.balance=r2(+a.balance+(+p.amount))});const ids=new Set(pays.map(p=>p.id));if(ids.size)u.transactions=u.transactions.filter(t=>!ids.has(t.id));
+ u.transactions.forEach(t=>{if(t.cardId!=null&&String(t.cardId)===String(cid)&&ymOf(t)===ym&&t.isPaidInvoice){t.isPaidInvoice=false;delete t.paymentTxId;delete t.paidAt;t.modifiedAt=Date.now()}});commit()};
+/* ===== Contas ===== */
 function wAcc(u){
  if(S.sub&&S.sub.acc){const a=acc(u,S.sub.acc),q=S.q.toLowerCase();
-  let l=u.transactions.filter(t=>t.accountId===a.id&&String(t.date).slice(0,7)===S.ym&&(!q||String(t.description).toLowerCase().includes(q))).sort((x,y)=>String(y.date).localeCompare(x.date));
-  const nt=l.filter(t=>!t.isTransfer),inc=-nt.filter(t=>t.amount<0).reduce((s,t)=>s+t.amount,0),out=nt.filter(t=>t.amount>0).reduce((s,t)=>s+t.amount,0);
-  return pad(`<div class="m-card m-hero"><small>${esc(a.bank||'')} · saldo atual</small><b>${esc(a.currency||'BRL')} ${(+a.balance).toLocaleString('pt-BR',{minimumFractionDigits:2})}</b></div><button class="m-btn" style="margin-bottom:10px" onclick="fTx(1,'acc_${a.id}')">${ic('plus')} Novo lançamento nesta conta</button><input id="mQ" type="search" placeholder="Buscar nesta conta" value="${esc(S.q)}" oninput="S_q(this.value)" style="margin-bottom:10px"><div class="m-sum3" style="margin:0 0 10px;border-radius:14px"><div><small>Entradas</small><b class="pos">${R(inc)}</b></div><div><small>Saídas</small><b class="neg">${R(out)}</b></div><div><small>Resultado</small><b class="${inc-out<0?'neg':'pos'}">${R(inc-out)}</b></div></div><div class="m-card" style="padding:2px 12px">${l.length?l.map(t=>txRow(u,t)).join(''):'<div class="m-empty">Sem lançamentos em '+mnl()+'.</div>'}</div>`)}
- return pad(`<div class="m-card">${u.accounts.length?u.accounts.map(a=>`<button class="m-row" onclick="mOpen('acc','${a.id}')"><div class="t"><b>${esc(a.name)}</b><small>${esc(a.bank||'')} · ${esc(a.currency||'BRL')}</small></div><div class="v ${a.balance<0?'neg':''}">${esc(a.currency||'BRL')} ${(+a.balance).toLocaleString('pt-BR',{minimumFractionDigits:2})}</div></button>`).join(''):'<div class="m-empty">Nenhuma conta.</div>'}</div><button class="m-btn" onclick="fAcc()">${ic('plus')} Nova conta</button>`)}
-function wTp(u){
- const f=S.tfl=S.tfl||{p:'',c:''},ppl=names3(u);
- let l=u.transactions.filter(t=>t.cardId&&t.invoiceMonth===S.ym);
- l=f.p==='__me'?l.filter(t=>!t.isThirdParty):f.p?l.filter(t=>t.isThirdParty&&(t.thirdPartyName||'N/A')===f.p):l.filter(t=>t.isThirdParty);
- if(f.c)l=l.filter(t=>t.cardId===f.c);
- const nm=t=>t.isThirdParty?(t.thirdPartyName||'N/A'):'Eu',tot=l.reduce((s,t)=>s+(+t.amount||0),0),G={};
- l.sort((a,b)=>nm(a).localeCompare(nm(b))||String(a.date).localeCompare(b.date)).forEach(t=>(G[nm(t)]=G[nm(t)]||[]).push(t));
- const body=Object.keys(G).map(n=>`<div class="m-dg"><span>${esc(n)}</span><span>${R(G[n].reduce((s,t)=>s+(+t.amount||0),0))}</span></div><div style="background:var(--card);padding:0 14px">${G[n].map(t=>`<div class="m-row" style="gap:6px"><button class="t" style="text-align:left;flex:1;min-width:0;padding:8px 0" onclick="vTx('${t.id}')"><b>${esc(t.description)}</b><small>${dmy(t.date)} · ${esc(srcOf(u,t).name||'')}${t.installments>1?` · ${t.installmentNumber}/${t.installments}`:''}${t.isReimbursed?' · reembolsado':''}</small></button><button class="v" onclick="vTx('${t.id}')">${val(+t.amount)}</button></div>`).join('')}</div>`).join('');
- return `<div style="padding:12px 12px 0"><div class="m-flt"><select onchange="mTf('p',this.value)"><option value="">Todas as pessoas</option><option value="__me" ${f.p==='__me'?'selected':''}>Eu (minhas compras)</option>${ppl.map(n=>`<option value="${esc(n)}" ${f.p===n?'selected':''}>${esc(n)}</option>`).join('')}</select><select onchange="mTf('c',this.value)"><option value="">Todos os cartões</option>${u.cards.map(c=>`<option value="${c.id}" ${f.c===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div></div><div class="m-sum3" style="grid-template-columns:1fr 1fr"><div><small>Fatura ${mnl()} · ${l.length} item(ns)</small><b>${R(tot)}</b></div><div><small>Reembolsos parciais</small><b style="font-size:12px;color:var(--mut)">use a versão desktop</b></div></div>${body||'<div class="m-empty">Nada nesta fatura com os filtros atuais.</div>'}<div style="height:80px"></div>`}
+  let l=u.transactions.filter(t=>t.accountId===a.id&&String(dtOf(t)).slice(0,7)===S.ym&&(!q||String(t.description).toLowerCase().includes(q))).sort((x,y)=>String(dtOf(y)).localeCompare(dtOf(x)));
+  const inc=-l.filter(t=>t.amount<0).reduce((s,t)=>s+t.amount,0),out=l.filter(t=>t.amount>0).reduce((s,t)=>s+t.amount,0);
+  return pad(`<div class="m-card m-hero"><small>${esc(a.bank||'')} · saldo atual</small><b>${esc(a.currency||'BRL')} ${(+a.balance).toLocaleString('pt-BR',{minimumFractionDigits:2})}</b></div><div class="m-flt" style="margin-bottom:10px"><button class="m-btn" onclick="fTx(1,'acc_${a.id}')">${ic('plus')} Lançamento</button><button class="m-btn s" onclick="fXfer('acc:${a.id}','')">${ic('right-left')} Transferir</button></div><input id="mQ" type="search" placeholder="Buscar nesta conta" value="${esc(S.q)}" oninput="S_q(this.value)" style="margin-bottom:10px"><div class="m-sum3" style="margin:0 0 10px"><div><small>Entradas</small><b class="pos">${R(inc)}</b></div><div><small>Saídas</small><b class="neg">${R(out)}</b></div><div><small>Resultado</small><b class="${inc-out<0?'neg':'pos'}">${R(inc-out)}</b></div></div><div class="m-card" style="padding:2px 12px">${l.length?l.map(t=>txRow(u,t)).join(''):'<div class="m-empty">Sem lançamentos em '+mnl()+'.</div>'}</div>`)}
+ return pad(`<div class="m-card">${u.accounts.length?u.accounts.map(a=>`<button class="m-row" onclick="mOpen('acc','${a.id}')"><div class="t"><b>${esc(a.name)}</b><small>${esc(a.bank||'')} · ${esc(a.currency||'BRL')}</small></div><div class="v ${a.balance<0?'neg':''}">${esc(a.currency||'BRL')} ${(+a.balance).toLocaleString('pt-BR',{minimumFractionDigits:2})}</div></button>`).join(''):'<div class="m-empty">Nenhuma conta.</div>'}</div><div class="m-flt"><button class="m-btn" onclick="fAcc()">${ic('plus')} Nova conta</button><button class="m-btn s" onclick="fXfer()">${ic('right-left')} Contas ↔ Invest.</button></div>`)}
+/* ===== Investimentos: aporte, resgate (baixa para conta) e transferência entre investimentos ===== */
+function wInv(u){
+ const tot=u.cdbInvestments.reduce((s,x)=>s+(+x.amount||0),0),hist=(u.transferHistory||[]).filter(h=>h.fromType==='inv'||h.toType==='inv').slice(-8).reverse(),nm=(t,id)=>{const o=t==='acc'?acc(u,id):(u.cdbInvestments||[]).find(x=>String(x.id)===String(id));return o?(o.name||o.bank||'—'):'—'};
+ const b1=acc=>acc?String(acc.id):'';const a0=u.accounts.find(isBRL);
+ return pad(`<div class="m-card m-hero"><small>Total investido · ${u.cdbInvestments.length} aplicação(ões)</small><b>${R(tot)}</b></div><button class="m-btn" style="margin-bottom:10px" onclick="fXfer()">${ic('right-left')} Contas ↔ Investimentos</button>
+ ${u.cdbInvestments.map(x=>`<div class="m-card"><div style="display:flex;justify-content:space-between;gap:8px"><div><b>${esc(x.name||x.bank||'Investimento')}</b><br><small style="color:var(--mut)">${esc(x.bank||'')}${x.rate?' · '+x.rate+'% CDI':''}${x.date?' · '+dmy(x.date)+'/'+x.date.slice(0,4):''}</small></div><b>${R(x.amount)}</b></div><div class="m-flt" style="grid-template-columns:repeat(3,1fr);margin-top:10px"><button class="m-btn s" style="padding:10px 4px;font-size:13px" onclick="fXfer('acc:${b1(a0)}','inv:${x.id}')">Aportar</button><button class="m-btn" style="padding:10px 4px;font-size:13px" onclick="fXfer('inv:${x.id}','acc:${b1(a0)}')">Resgatar</button><button class="m-btn s" style="padding:10px 4px;font-size:13px" onclick="fXfer('inv:${x.id}','')">Transferir</button></div></div>`).join('')||'<div class="m-empty">Nenhum investimento cadastrado (cadastre na versão desktop).</div>'}
+ ${hist.length?`<div class="m-h">Últimas movimentações</div><div class="m-card">${hist.map(h=>`<div class="m-row" style="min-height:44px"><div class="t"><b style="font-size:14px">${h.fromType==='inv'&&h.toType==='acc'?'Resgate':h.fromType==='acc'?'Aporte':'Transferência'}</b><small>${dmy(h.date)} · ${esc(nm(h.fromType,h.fromId))} → ${esc(nm(h.toType,h.toId))}</small></div><div class="v">${R(h.amount)}</div></div>`).join('')}</div>`:''}`)}
+window.fXfer=(from,to)=>{const u=U();if(!u.accounts.length&&!u.cdbInvestments.length)return alert('Cadastre uma conta ou investimento antes de transferir.');
+ const o=`<optgroup label="Contas correntes">${u.accounts.map(a=>`<option value="acc:${a.id}">Conta · ${esc(a.name)} (${esc(a.currency||'BRL')})</option>`).join('')}</optgroup><optgroup label="Investimentos">${u.cdbInvestments.map(i=>`<option value="inv:${i.id}">Investimento · ${esc(i.name||i.bank||'CDB')} · ${R(i.amount)}</option>`).join('')}</optgroup>`;
+ sheet('Contas ↔ Investimentos',`<p style="font-size:12px;color:var(--mut);margin:0">Movimenta valores sem classificar como receita ou despesa.</p><label>Origem</label><select id="xF">${o}</select><label>Destino</label><select id="xT">${o}</select><label>Valor (R$)</label><input id="xV" inputmode="decimal" placeholder="0,00"><label>Data</label><input id="xD" type="date" value="${td()}"><div style="height:14px"></div><button class="m-btn" onclick="sXfer()">Confirmar transferência</button>`);
+ const keys=[...u.accounts.map(a=>'acc:'+a.id),...u.cdbInvestments.map(i=>'inv:'+i.id)],f=keys.includes(from)?from:keys[0],t=keys.includes(to)&&to!==f?to:keys.find(k=>k!==f)||f;g('xF').value=f;g('xT').value=t};
+window.sXfer=()=>{const u=U(),from=g('xF').value,to=g('xT').value,amount=r2(num(g('xV').value)),date=g('xD').value;if(!from||!to||from===to||!(amount>0)||!date)return alert('Confira origem, destino, valor e data.');
+ const [ft,fi]=from.split(':'),[tt,ti]=to.split(':'),find=(t,i)=>t==='acc'?u.accounts.find(x=>String(x.id)===i):u.cdbInvestments.find(x=>String(x.id)===i),src=find(ft,fi),dst=find(tt,ti);if(!src||!dst)return alert('Origem ou destino não encontrado.');
+ if((ft==='acc'&&!isBRL(src))||(tt==='acc'&&!isBRL(dst)))return alert('Aceita somente contas em BRL. Para outras moedas use o módulo de câmbio na versão desktop.');
+ const bal=+(ft==='acc'?src.balance:src.amount)||0;if(amount>bal)return alert('O valor informado supera o saldo disponível na origem.');
+ if(ft==='acc')src.balance=r2(bal-amount);else src.amount=r2(bal-amount);const db=+(tt==='acc'?dst.balance:dst.amount)||0;if(tt==='acc')dst.balance=r2(db+amount);else dst.amount=r2(db+amount);
+ const id='xfer_'+Date.now();u.transferHistory=u.transferHistory||[];u.transferHistory.push({id,fromType:ft,fromId:src.id,toType:tt,toId:dst.id,amount,date});
+ const mk=(a,amt,desc,x)=>({id:'tx_'+id+x,accountId:a.id,cardId:null,description:desc,amount:amt,date,purchaseDate:date,invoiceMonth:date.slice(0,7),isTransfer:true,transferId:id,isThirdParty:false,isReimbursed:false});
+ if(ft==='acc')u.transactions.push(mk(src,amount,'Transferência enviada para '+(dst.name||dst.bank||'investimento'),'_out'));if(tt==='acc')u.transactions.push(mk(dst,-amount,'Transferência recebida de '+(src.name||src.bank||'investimento'),'_in'));close();commit()};
+/* ===== Terceiros: mesmo motor do desktop (faturas dia 5/20, demonstrativo, Pix) ===== */
+window.mTp=(k,v)=>{const T=window.TP;T[k]=v;if(k==='card')T.inv='';render()};
+window.mTq=v=>{window.TP.q=v;render();const n=g('mQ');if(n){n.focus();n.setSelectionRange(v.length,v.length)}};
+function wTp(u){return D(()=>{
+ const T=window.TP,f=tpFiltered(u),groups=tpGroups(f.list,f.inv),sg=k=>groups.reduce((s,x)=>s+x.g[k],0),ppl=[...new Set(u.transactions.filter(t=>t.isThirdParty).map(t=>t.thirdPartyName||'N/A'))].sort(),me=T.person===TP_ME;
+ const base=f.all.filter(t=>t.cardId&&(!T.card||String(t.cardId)===String(T.card))),ms=[...new Set(base.map(t=>invYM(t)).filter(Boolean))].sort().reverse(),dates=[...new Set(base.map(t=>tpDueOf(u,t)).filter(Boolean))].sort(),days=[...new Set(base.map(t=>{const c=tpCardOf(u,t);return c?tpBillDay(c):0}).filter(Boolean))].sort((a,b)=>a-b);
+ const sel=(id,cur,opts)=>`<select onchange="${id}">${opts}</select>`.replace('<select','<select data-v="'+esc(cur)+'"'),op=(v,l,c)=>`<option value="${esc(v)}" ${String(c)===String(v)?'selected':''}>${esc(l)}</option>`,today=new Date().toISOString().slice(0,10),BD={P:['Pendente','open'],PA:['Parcial','late'],R:['Reembolsado','ok'],M:['Minhas compras','none']};
+ let h='';groups.forEach(x=>{const gg=x.g,late=gg.remaining>0.005&&gg.due&&gg.due<today,b=BD[gg.status]||BD.P;
+  h+=`<div class="m-dg" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(tpLabel(gg.person))} · ${gg.card?esc(gg.card.name):'Sem cartão'}</span>${gg.mine?'':`<span class="m-bd ${b[1]}">${b[0]}</span>`}</div>${gg.due?`<div style="font-weight:600;${late?'color:var(--no)':''}">reembolso até ${dmy(gg.due)}/${gg.due.slice(0,4)}${late?' (vencido)':''}</div>`:''}<div style="display:flex;gap:12px;flex-wrap:wrap;color:var(--tx)">Total <b>${R(gg.total)}</b>${gg.mine?'':` · Recebido <b class="pos">${R(gg.paid)}</b> · Saldo <b class="${gg.remaining>0.005?'neg':'pos'}">${R(gg.remaining)}</b>`}</div></div><div style="background:var(--card);padding:0 14px">`;
+  x.items.sort((a,b)=>String(txDate(a)).localeCompare(String(txDate(b)))).forEach(t=>{h+=`<button class="m-row" onclick="vTx('${t.id}')"><div class="t"><b>${esc(t.baseDescription||t.description)}</b><small>${dmy(txDate(t))}${nTot(t)>1?' · '+nIdx(t)+'/'+nTot(t):''}${t.isThirdParty?'':' · Eu'}</small></div><div class="v">${R(t.amount)}</div></button>`});
+  gg.pays.forEach(y=>{const p=y.p,pt=tpPayTx(u,p);h+=`<div style="font-size:11px;color:var(--ok);padding:6px 0">Reembolso recebido em ${dmy(pt.date)} · <b>${R(y.amt)}</b>${p.note?' · '+esc(p.note):''}</div>`});
+  if(gg.legacy>0.005)h+=`<div style="font-size:11px;color:var(--mut);padding:6px 0">${R(gg.legacy)} já estavam marcados como reembolsados (registro anterior)</div>`;h+='</div>'});
+ return `<div style="padding:12px 12px 0"><div class="m-flt"><select onchange="mTp('person',this.value)">${op('','Todas as pessoas',T.person)}${op('__EU__','Eu (minhas compras)',T.person)}${ppl.map(n=>op(n,n,T.person)).join('')}</select><select onchange="mTp('card',this.value)">${op('','Todos os cartões',T.card||'')}${u.cards.map(c=>op(c.id,c.name,T.card||'')).join('')}</select><select onchange="mTp('inv',this.value)">${op('','Todas as faturas',T.inv||'')}${ms.map(m=>op(m,mlab(m),T.inv||'')).join('')}</select><select onchange="mTp('due',this.value)">${op('','Todos os vencimentos',T.due||'')}${days.length?`<optgroup label="Por dia de cobrança">${days.map(d=>op('D:'+d,'Todo dia '+d,T.due||'')).join('')}</optgroup>`:''}${dates.length?`<optgroup label="Por data limite">${dates.map(d=>op('M:'+d,'Até '+dmy(d)+'/'+d.slice(0,4),T.due||'')).join('')}</optgroup>`:''}</select><select onchange="mTp('status',this.value)">${op('','Todos os status',T.status||'')}${op('P','Pendente',T.status||'')}${op('PA','Parcial',T.status||'')}${op('R','Reembolsado',T.status||'')}</select><input id="mQ" type="search" placeholder="Buscar item" value="${esc(T.q||'')}" oninput="mTq(this.value)"></div><div class="m-flt" style="margin-top:8px"><div><label style="margin:0 0 3px">De</label><input type="date" value="${T.from||''}" onchange="mTp('from',this.value)"></div><div><label style="margin:0 0 3px">Até</label><input type="date" value="${T.to||''}" onchange="mTp('to',this.value)"></div></div><div class="m-flt" style="margin-top:10px"><button class="m-btn" onclick="mDemo()">${ic('file-lines')} Demonstrativo</button><button class="m-btn s" onclick="fPix()">${ic('qrcode')} Pix</button></div></div>
+ <div class="m-sum3" style="grid-template-columns:${me?'1fr 1fr':'repeat(3,1fr)'}"><div><small>${groups.length} fatura(s) · ${f.list.length} item(ns)<br>Total</small><b>${R(sg('total'))}</b></div>${me?'<div><small>&nbsp;<br>Minhas compras</small><b style="font-size:11px;color:var(--mut)">sem reembolso</b></div>':`<div><small>&nbsp;<br>Recebido</small><b class="pos">${R(sg('paid'))}</b></div><div><small>&nbsp;<br>A receber</small><b class="neg">${R(sg('remaining'))}</b></div>`}</div>${h||'<div class="m-empty">Nenhum item encontrado.</div>'}<div style="padding:12px;font-size:11px;color:var(--mut)">Registrar ou estornar reembolsos: versão desktop.</div><div style="height:70px"></div>`})}
+window.mDemo=()=>{let res;try{res=D(()=>{const doc=tpDocData();if(!doc)return null;const u=getUserData(),cfg=u.pix;let aviso='';
+  if(doc.pend>0.005){if(!cfg||!cfg.key)aviso='Pix não cadastrado — use o botão Pix.';else{try{doc.pixKey=String(cfg.key).trim();doc.pixName=cfg.name||'';doc.pixCode=tpPixCode(cfg,doc.pend);doc.qr=tpQrMatrix(doc.pixCode)}catch(e){doc.pixKey='';doc.pixCode='';doc.qr=null;aviso='Pix incompleto: '+e.message}}}
+  tpFinalize(doc);const lay=tpLayout(doc,TPPH),urls=lay.pages.map((pg,i)=>tpDraw(doc,pg,i,lay.pages.length,TPPH).toDataURL('image/jpeg',0.92)),slug=String(doc.person).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'pessoa';
+  window.TP_PREV={doc,urls,name:`Compras_${slug}_${doc.fileDate}_${(Number(doc.total)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(',','.')}`};return{urls,aviso,doc}})}catch(e){return alert('Não foi possível gerar o demonstrativo: '+(e&&e.message||e))}
+ if(!res)return;const d=res.doc;
+ sheet('Demonstrativo',`<p style="font-size:12px;color:var(--mut);margin:0 0 8px">${esc(d.person)} · ${res.urls.length} página(s)${d.qr?' · QR Pix de '+R(d.pend):''}${res.aviso?' · '+esc(res.aviso):''}</p>${res.urls.map((s,i)=>`<img src="${s}" alt="Página ${i+1}" style="width:100%;background:#fff;border-radius:8px;margin-bottom:8px;box-shadow:0 2px 10px rgba(0,0,0,.2)">`).join('')}<div class="m-flt" style="position:sticky;bottom:0;background:var(--bg);padding:8px 0"><button class="m-btn" onclick="mShare()">${ic('share-nodes')} Compartilhar</button><button class="m-btn s" onclick="tpSave('jpg')">Salvar JPG</button></div><button class="m-btn s" onclick="tpSave('pdf')">Salvar PDF</button>`)};
+window.mShare=async()=>{const P=window.TP_PREV;if(!P)return;try{const fs=await Promise.all(P.urls.map(async(s,i)=>new File([await (await fetch(s)).blob()],P.name+(P.urls.length>1?'_p'+(i+1):'')+'.jpg',{type:'image/jpeg'})));if(navigator.canShare&&navigator.canShare({files:fs}))await navigator.share({files:fs,title:P.name});else alert('Este navegador não permite compartilhar arquivos. Use Salvar JPG ou PDF.')}catch(e){if(e&&e.name!=='AbortError')alert('Não foi possível compartilhar: '+(e.message||e))}};
+window.fPix=()=>{const c=U().pix||{};sheet('Pix do demonstrativo',`<p style="font-size:12px;color:var(--mut);margin:0">Usado para gerar o QR Code (Pix copia e cola) nos demonstrativos com saldo a receber.</p><label>Tipo da chave</label><select id="xpT">${[['','Selecione…'],['cpf','CPF'],['cnpj','CNPJ'],['phone','Celular'],['email','E-mail'],['random','Chave aleatória']].map(o=>`<option value="${o[0]}" ${c.type===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><label>Chave Pix</label><input id="xpK" value="${esc(c.key||'')}" autocapitalize="none" autocorrect="off"><label>Nome do recebedor</label><input id="xpN" value="${esc(c.name||'')}"><label>Cidade</label><input id="xpC" value="${esc(c.city||'')}"><div class="m-err" id="xpM"></div><div style="height:10px"></div><button class="m-btn" onclick="sPix()">Salvar Pix</button><div style="height:8px"></div><button class="m-btn s" onclick="tPix()">Testar QR (R$ 1,00)</button>${c.key?'<div style="height:8px"></div><button class="m-btn r" onclick="xPix()">Remover Pix</button>':''}<div id="xpQ" style="text-align:center;margin-top:10px"></div>`)};
+const pixForm=()=>({type:g('xpT').value,key:g('xpK').value.trim(),name:g('xpN').value.trim(),city:g('xpC').value.trim()});
+window.sPix=()=>{const c=pixForm();try{D(()=>tpPixValidate(c))}catch(e){g('xpM').textContent=e.message;return}U().pix=c;close();commit()};
+window.xPix=()=>{if(!confirm('Remover o Pix? Os próximos demonstrativos sairão sem QR Code.'))return;U().pix=null;close();commit()};
+window.tPix=()=>{const c=pixForm();try{D(()=>{const code=tpPixCode(c,1),m=tpQrMatrix(code),sc=Math.max(3,Math.floor(240/(m.length+8))),cv=document.createElement('canvas');cv.width=cv.height=sc*(m.length+8);tpDrawQr(cv.getContext('2d'),m,0,0,sc);const b=g('xpQ');b.innerHTML='';cv.style.cssText='max-width:100%;border:1px solid var(--bd);border-radius:12px';b.appendChild(cv);const ta=document.createElement('textarea');ta.readOnly=true;ta.rows=4;ta.style.cssText='width:100%;font-size:11px;margin-top:8px;border-radius:12px;border:1px solid var(--bd);padding:8px;background:var(--card);color:var(--tx)';ta.value=code;b.appendChild(ta);g('xpM').textContent=''})}catch(e){g('xpM').textContent=e.message}};
+/* ===== Agendamentos ===== */
 function wSch(u){
  const mo=S.sg!=='g',l=u.schedules.filter(x=>x.status==='PENDING'&&(!mo||String(x.dueDate).slice(0,7)===S.ym)).sort((a,b)=>String(a.dueDate).localeCompare(b.dueDate)),sum=t=>l.filter(x=>(x.type==='PAYABLE')===t).reduce((s,x)=>s+(+x.amount||0),0);
  return `<div style="padding:12px 12px 0"><div class="m-seg"><button class="${mo?'on':''}" onclick="mSg('m')">Mês</button><button class="${mo?'':'on'}" onclick="mSg('g')">Geral</button></div></div><div class="m-sum3" style="grid-template-columns:1fr 1fr"><div><small>A pagar</small><b class="neg">${R(sum(true))}</b></div><div><small>A receber</small><b class="pos">${R(sum(false))}</b></div></div><div style="padding:0 12px 80px">${l.length?`<div class="m-card" style="padding:2px 12px">${l.map(x=>`<button class="m-row" onclick="vSch('${x.id}')"><div class="t"><b>${esc(x.description)}</b><small>${dmy(x.dueDate)}/${String(x.dueDate).slice(0,4)} · ${x.type==='PAYABLE'?'a pagar':'a receber'}</small></div><div class="v ${x.type==='PAYABLE'?'neg':'pos'}">${R(x.amount)}</div></button>`).join('')}</div>`:'<div class="m-empty">Nada pendente.</div>'}<button class="m-btn" onclick="fSch()">${ic('plus')} Novo agendamento</button></div>`}
-/* formulário único (novo e edição) */
+window.dSch=id=>{const u=U(),s=u.schedules.find(x=>x.id===id);if(!s)return;const k=s.groupId||s.id,n=u.schedules.filter(x=>(x.groupId||x.id)===k).length;
+ if(n>1)return sheet('Excluir agendamento',`<p style="font-size:14px">Este agendamento faz parte de uma série com ${n} itens pendentes. O que excluir?</p><button class="m-btn r" onclick="xSch('${id}','one')">Somente este</button><div style="height:8px"></div><button class="m-btn r" onclick="xSch('${id}','all')">Toda a série</button><div style="height:8px"></div><button class="m-btn s" onclick="mClose()">Cancelar</button>`);
+ if(!confirm('Excluir este agendamento?'))return;xSch(id,'one')};
+window.xSch=(id,sc)=>{const u=U(),s=u.schedules.find(x=>x.id===id);if(!s)return;const k=s.groupId||s.id;u.schedules=sc==='all'?u.schedules.filter(x=>(x.groupId||x.id)!==k):u.schedules.filter(x=>x.id!==id);close();commit()};
+window.vSet=id=>{const u=U(),s=(u.settledSchedules||[]).find(x=>x.id===id);if(!s)return;const a=acc(u,s.settledAccountId),pay=s.type==='PAYABLE';
+ sheet(esc(s.description),`<div class="m-card"><div style="font-size:22px;font-weight:800" class="${pay?'neg':'pos'}">${R(s.amount)}</div><small style="color:var(--mut)">${pay?'Pago':'Recebido'} em ${s.settledAt||'—'} · conta ${esc((a&&a.name)||'—')} · venc. ${s.dueDate||'—'}</small></div><button class="m-btn s" onclick="uSet('${id}')">${ic('rotate-left')} Estornar baixa (volta a pendente)</button><div style="height:8px"></div><button class="m-btn r" onclick="xSet('${id}')">${ic('trash')} Excluir definitivamente</button>`)};
+function backSet(u,s){const i=u.transactions.findIndex(t=>t.id===s.settlementTransactionId);if(i>=0){const t=u.transactions[i],a=acc(u,t.accountId);if(a)a.balance=r2(+a.balance+(+t.amount));u.transactions.splice(i,1)}u.settledSchedules=u.settledSchedules.filter(x=>x!==s)}
+window.uSet=id=>{const u=U(),s=(u.settledSchedules||[]).find(x=>x.id===id);if(!s)return;if(!confirm('Estornar a baixa? O lançamento sai do extrato, o valor volta ao saldo e o agendamento volta a pendente.'))return;
+ const r={...s,status:'PENDING'};delete r.settledAt;delete r.settlementTransactionId;delete r.settledAccountId;backSet(u,s);u.schedules.push(r);close();commit()};
+window.xSet=id=>{const u=U(),s=(u.settledSchedules||[]).find(x=>x.id===id);if(!s)return;if(!confirm('Excluir esta baixa e o lançamento dela? O valor volta ao saldo da conta.'))return;backSet(u,s);close();commit()};
+/* ===== Gráficos extras do Início ===== */
+const PAL=['#3b82f6','#ef4444','#10b981','#f59e0b','#8b5cf6','#06b6d4','#ec4899','#84cc16','#f97316','#64748b'];
+const topN=(m,n)=>{const a=Object.entries(m).map(([k,v])=>({n:k,v:r2(v)})).filter(x=>x.v>0).sort((x,y)=>y.v-x.v);if(a.length>n){const rest=a.slice(n-1).reduce((s,x)=>s+x.v,0);return a.slice(0,n-1).concat([{n:'Outros',v:r2(rest)}])}return a};
+function donut(it,lab){const tot=it.reduce((s,x)=>s+x.v,0);if(!(tot>0))return '<div class="m-empty">Sem dados em '+mnl()+'.</div>';let off=0;const r=42,C=2*Math.PI*r;
+ const arcs=it.map((x,i)=>{const len=x.v/tot*C,s=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="${PAL[i%PAL.length]}" stroke-width="18" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 60 60)"/>`;off+=len;return s}).join('');
+ return `<svg viewBox="0 0 120 120" style="width:160px;height:160px;display:block;margin:0 auto">${arcs}<text x="60" y="57" text-anchor="middle" font-size="7.5" fill="var(--mut)">${lab}</text><text x="60" y="69" text-anchor="middle" font-size="9" font-weight="800" fill="var(--tx)">${esc(R(tot))}</text></svg><div style="margin-top:6px">${it.map((x,i)=>`<div class="m-lg"><i style="background:${PAL[i%PAL.length]}"></i><span>${esc(x.n)}</span><b>${R(x.v)}</b><small>${(x.v/tot*100).toFixed(0)}%</small></div>`).join('')}</div>`}
+function hbars(it){const mx=Math.max(1,...it.map(x=>x.v));if(!it.length)return '<div class="m-empty">Sem dados em '+mnl()+'.</div>';return it.map((x,i)=>`<div style="margin:7px 0"><div style="display:flex;justify-content:space-between;font-size:12px;gap:8px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.n)}</span><b>${R(x.v)}</b></div><div class="m-bar" style="margin-top:3px"><i style="width:${(x.v/mx*100).toFixed(1)}%;background:${PAL[i%PAL.length]}"></i></div></div>`).join('')}
+function chart2(u,c){const k=S.ct||'s';if(!'obtpf'.includes(k)||k.length!==1)return chart(c);
+ const ex=u.transactions.filter(t=>!t.isTransfer&&t.amount>0&&(t.cardId?ymOf(t)===S.ym:String(dtOf(t)).slice(0,7)===S.ym));
+ if(k==='o'){const m={};ex.forEach(t=>{const n=srcOf(u,t).name||'—';m[n]=(m[n]||0)+t.amount});return donut(topN(m,8),'Gastos')}
+ if(k==='b'){const m={};ex.filter(t=>t.cardId).forEach(t=>{const n=t.isThirdParty?(t.thirdPartyName||'Terceiro'):'Eu';m[n]=(m[n]||0)+t.amount});return donut(topN(m,8),'Cartões')}
+ if(k==='t'){const m={};ex.forEach(t=>{const n=baseD(t.baseDescription||t.description);m[n]=(m[n]||0)+t.amount});return hbars(topN(m,8).filter(x=>x.n!=='Outros').slice(0,8))}
+ if(k==='p'){const m={};u.accounts.filter(isBRL).forEach(a=>{if(a.balance>0)m[a.name]=+a.balance});u.cdbInvestments.forEach(i=>{m[(i.name||i.bank||'Investimento')]=(m[(i.name||i.bank||'Investimento')]||0)+(+i.amount||0)});return donut(topN(m,8),'Patrimônio')}
+ const m={};u.cards.forEach(cc=>{const i=invOf(u,cc,S.ym);if(i.total>0)m[cc.name+(i.paid?' (paga)':'')]=i.total});return hbars(topN(m,10).filter(x=>x.n!=='Outros'))}
+function legendTxt(){const k=S.ct||'s';return k==='s'?'Linha cheia: realizado · tracejada: previsto':'dma'.includes(k)&&k.length===1?'<span class="pos">■</span> Entradas &nbsp;<span class="neg">■</span> Saídas':{o:'Despesas do mês por conta/cartão',b:'Faturas do mês por comprador',t:'Maiores despesas do mês',p:'Saldos das contas em BRL + investimentos',f:'Faturas do mês por cartão'}[k]||''}
+window.mYm=m=>{S.ym=m;render()};
+window.mOpen=(k,id)=>{const u=U(),o=k==='card'?card(u,id):acc(u,id);S.q='';S.cb='';S.sub={[k]:id,t:o?o.name:'',back:1};render()};
+/* ===== formulário único (novo e edição) ===== */
 function txForm(u,t,pre){
- const k=t?(t.amount<0?-1:1):(pre&&pre.k)||1,inst=t&&t.installments>1;window._k=k;
+ const k=t?(t.amount<0?-1:1):(pre&&pre.k)||1,inst=t&&nTot(t)>1;window._k=k;
  return `<div class="m-seg"><button id="kOut" class="${k===1?'on':''}" onclick="kSet(1)">Saída</button><button id="kIn" class="${k===-1?'on':''}" onclick="kSet(-1)">Entrada</button></div>
  <label>${inst?'Valor desta parcela (R$)':'Valor (R$)'}</label><input id="fV" inputmode="decimal" placeholder="0,00" value="${t?String(Math.abs(t.amount)).replace('.',','):''}">
  <label>Descrição</label><input id="fD" value="${esc(t?t.description:'')}">
- <label>Data</label><input id="fT" type="date" value="${t?t.date:td()}" onchange="mInv()">
+ <label>Data</label><input id="fT" type="date" value="${t?dtOf(t):td()}" onchange="mInv()">
  <label>Origem</label><select id="fS" onchange="mInv()">${srcOpts(u)}</select>
  <div id="fIW" style="display:none"><label>Fatura (mês do vencimento)</label><select id="fI" onchange="mInv()"></select></div>
  ${t?'':'<div id="fPW" style="display:none"><label>Parcelas</label><input id="fP" type="number" inputmode="numeric" min="1" max="60" value="1"></div>'}
@@ -6270,54 +6359,56 @@ function txForm(u,t,pre){
  <input id="fTN" list="fTL" placeholder="Nome do comprador" value="${esc(t&&t.thirdPartyName||'')}" style="display:${t&&t.isThirdParty?'block':'none'}"><datalist id="fTL">${names3(u).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
  <label>Observação</label><input id="fO" value="${esc(t&&t.notes||'')}">
  ${t?`<label class="m-ckl"><input id="fC" type="checkbox" ${t.reconcileFlag==='checked'?'checked':''}> Conferido</label>`:''}
- ${inst?`<label>Aplicar a</label><select id="fSc"><option value="one">Somente esta parcela (${t.installmentNumber}/${t.installments})</option><option value="from">Esta e todas as seguintes</option></select>`:''}
+ ${inst?`<label>Aplicar a</label><select id="fSc"><option value="one">Somente esta parcela (${nIdx(t)}/${nTot(t)})</option><option value="from">Esta e todas as seguintes</option></select>`:''}
  <div style="height:14px"></div><button class="m-btn" onclick="${t?`sEdit('${t.id}')`:'sTx()'}">Salvar</button>`}
+window.g=g;
 window.mInv=()=>{const u=U(),sv=g('fS').value,isC=sv.startsWith('card_'),pw=g('fPW');g('fIW').style.display=isC?'block':'none';if(pw)pw.style.display=isC?'block':'none';if(!isC)return;
  const c=card(u,sv.slice(5)),d=g('fT').value,s=g('fI');if(!c||!d)return;const auto=cardYM(d,c);let keep=s.dataset.want||s.value;
  if(s.dataset.want&&keep===addM(auto,+(s.dataset.off||0)))keep='';s.dataset.want='';
  const set=new Set();for(let i=-6;i<=18;i++)set.add(addM(auto,i));if(YM.test(keep))set.add(keep);const arr=[...set].sort();
  s.innerHTML=`<option value="">Automática — ${esc(mlab(auto))}</option>`+arr.map(m=>`<option value="${m}">${esc(mlab(m))}</option>`).join('');s.value=arr.includes(keep)?keep:''};
-function openForm(title,t,pre,k){const u=U();sheet(title,txForm(u,t,pre));const sv=t?(t.cardId?'card_'+t.cardId:'acc_'+t.accountId):(pre&&pre.src)||'';if(sv)g('fS').value=sv;
- const s=g('fI');s.dataset.want=t&&t.cardId?(t.invoiceMonth||''):'';s.dataset.off=t&&t.installments>1?t.installmentNumber-1:0;mInv()}
+function openForm(title,t,pre){const u=U();sheet(title,txForm(u,t,pre));const sv=t?(t.cardId?'card_'+t.cardId:'acc_'+t.accountId):(pre&&pre.src)||'';if(sv)g('fS').value=sv;
+ const s=g('fI');s.dataset.want=t&&t.cardId?(t.invoiceMonth||''):'';s.dataset.off=t&&nTot(t)>1?nIdx(t)-1:0;mInv()}
 window.fTx=(k,src)=>{if(!U().accounts.length&&!U().cards.length)return alert('Cadastre uma conta ou cartão primeiro.');openForm('Novo lançamento',null,{k:k||1,src:src||''})};
 window.fEdit=id=>{const t=U().transactions.find(x=>x.id===id);if(t)openForm('Editar lançamento',t)};
 window.sTx=()=>{const u=U(),v=num(g('fV').value),d=g('fD').value.trim(),date=g('fT').value,src=g('fS').value;
  if(!(v>0)||!d||!date||!src)return alert('Informe valor, descrição, data e origem.');
  const amt=r2(v*window._k),isC=src.startsWith('card_'),cid=isC?src.slice(5):null,aid=isC?null:src.slice(4),c=cid?card(u,cid):null,n=isC?Math.max(1,Math.min(60,parseInt(g('fP').value,10)||1)):1,
- tp=g('fTP').checked,tn=tp?g('fTN').value.trim():null,notes=g('fO').value.trim(),inv=isC?g('fI').value:'',ts=Date.now(),gid=n>1?'grp_'+ts:null,base=isC?(YM.test(inv)?inv:cardYM(date,c)):date.slice(0,7),per=r2(amt/n);
+ tp=g('fTP').checked,tn=tp?g('fTN').value.trim():null,notes=g('fO').value.trim(),inv=isC?g('fI').value:'',ts=Date.now(),gid='grp_'+ts,base=isC?(YM.test(inv)?inv:cardYM(date,c)):date.slice(0,7),per=r2(amt/n);
  if(aid){const a=acc(u,aid);if(a)a.balance=r2((+a.balance)-amt)}
- for(let i=0;i<n;i++){const t={id:n===1?'tx_'+ts:'tx_'+ts+'_'+i,cardId:cid,accountId:aid,description:d,...(isC?{baseDescription:d}:{}),amount:i===n-1?r2(amt-per*(n-1)):per,date,purchaseDate:date,invoiceMonth:addM(base,i),isThirdParty:tp,thirdPartyName:tn,isReimbursed:false,notes,reconcileFlag:'pending'};if(n>1){t.installmentGroupId=gid;t.installmentNumber=i+1;t.installments=n}u.transactions.push(t)}
+ for(let i=0;i<n;i++){const t={id:n===1?'tx_'+ts:'tx_'+ts+'_'+i,cardId:cid,accountId:aid,description:d,amount:i===n-1?r2(amt-per*(n-1)):per,date,purchaseDate:date,invoiceMonth:addM(base,i),isThirdParty:tp,thirdPartyName:tn,isReimbursed:false,notes,reconcileFlag:'pending',modifiedAt:ts};
+  if(isC)Object.assign(t,{baseDescription:d,isPaidInvoice:false,offInvoice:false,offInvoiceDay:null,installmentGroupId:gid,groupId:gid,installmentIndex:i+1,installmentNumber:i+1,totalInstallments:n,installments:n,dupIgnored:false});u.transactions.push(t)}
  close();commit()};
 window.sEdit=id=>{const u=U(),t=u.transactions.find(x=>x.id===id);if(!t)return;
  const v=num(g('fV').value),d=g('fD').value.trim(),date=g('fT').value,sv=g('fS').value;if(!(v>0)||!d||!date||!sv)return alert('Informe valor, descrição, data e origem.');
  const amt=r2(v*window._k),isC=sv.startsWith('card_'),cid=isC?sv.slice(5):null,aid=isC?null:sv.slice(4),c=cid?card(u,cid):null,inv=isC?g('fI').value:'',
  tp=g('fTP').checked,tn=tp?g('fTN').value.trim():null,notes=g('fO').value.trim(),conf=g('fC').checked?'checked':'pending',scope=g('fSc')&&g('fSc').value==='from'?'from':'one';
- const T=scope==='from'&&t.installmentGroupId?grpOf(u,t).filter(x=>x.installmentNumber>=t.installmentNumber):[t],bn=baseD(d);
+ const T=scope==='from'&&gidOf(t)?grpOf(u,t).filter(x=>nIdx(x)>=nIdx(t)):[t],bn=baseD(d);
  T.forEach(x=>{if(x.accountId){const a=acc(u,x.accountId);if(a)a.balance=r2((+a.balance)+(+x.amount))}});
  T.forEach((x,i)=>{const had=SUF.test(String(x.description));
-  x.description=scope==='from'&&x.installments>1&&(had||SUF.test(d))?bn+' ('+x.installmentNumber+'/'+x.installments+')':d;if(isC||x.baseDescription!==undefined)x.baseDescription=bn;
+  x.description=scope==='from'&&nTot(x)>1&&(had||SUF.test(d))?bn+' ('+nIdx(x)+'/'+nTot(x)+')':d;if(isC||x.baseDescription!==undefined)x.baseDescription=bn;
   x.amount=amt;x.date=date;x.purchaseDate=date;x.cardId=cid;x.accountId=aid;
-  const off=x.installments>1?x.installmentNumber-1:0;
+  const off=nTot(x)>1?nIdx(x)-1:0;
   x.invoiceMonth=isC?(YM.test(inv)?(scope==='from'?addM(inv,i):inv):addM(cardYM(date,c),off)):date.slice(0,7);
+  if(isC&&x.isPaidInvoice===undefined)x.isPaidInvoice=false;
   x.isThirdParty=tp;x.thirdPartyName=tn;x.notes=notes;x.modifiedAt=Date.now()});
  t.reconcileFlag=conf;
  T.forEach(x=>{if(x.accountId){const a=acc(u,x.accountId);if(a)a.balance=r2((+a.balance)-(+x.amount))}});
  close();commit()};
 window.vTx=id=>{const u=U(),t=u.transactions.find(x=>x.id===id);if(!t)return;const o=srcOf(u,t),kv=(a,b)=>b?`<div class="m-row" style="min-height:40px"><div class="t"><small>${a}</small></div><div class="v" style="font-size:14px;font-weight:600;max-width:60%;text-align:right;white-space:normal">${b}</div></div>`:'';
- sheet('Lançamento',`<div class="m-card"><b>${esc(t.description)}</b><div style="margin:6px 0;font-size:22px;font-weight:800">${val(+t.amount)}</div>${kv('Data',dmy(t.date)+'/'+t.date.slice(0,4))}${kv('Origem',esc(o.name||'—'))}${kv('Fatura',t.cardId?mlab(t.invoiceMonth):'')}${kv('Parcela',t.installments>1?t.installmentNumber+'/'+t.installments:'')}${kv('Comprador',t.cardId?esc(t.isThirdParty?t.thirdPartyName||'Terceiro':'Eu'):'')}${kv('Observação',esc(t.notes||''))}${kv('Conferido',t.reconcileFlag==='checked'?'Sim':'Não')}</div>${t.isTransfer?'<p class="m-empty">Transferências não podem ser editadas. Exclua e lance novamente.</p>':`<button class="m-btn" onclick="fEdit('${t.id}')">${ic('pen')} Editar</button><div style="height:8px"></div>`}<button class="m-btn r" onclick="dTx('${t.id}')">${ic('trash')} Excluir</button>`)};
+ sheet('Lançamento',`<div class="m-card"><b>${esc(t.description)}</b><div style="margin:6px 0;font-size:22px;font-weight:800">${val(+t.amount)}</div>${kv('Data',dmy(dtOf(t))+'/'+dtOf(t).slice(0,4))}${kv('Origem',esc(o.name||'—'))}${kv('Fatura',t.cardId?mlab(ymOf(t)):'')}${kv('Parcela',nTot(t)>1?nIdx(t)+'/'+nTot(t):'')}${kv('Comprador',t.cardId?esc(t.isThirdParty?t.thirdPartyName||'Terceiro':'Eu'):'')}${kv('Observação',esc(t.notes||''))}${kv('Conferido',t.reconcileFlag==='checked'?'Sim':'Não')}</div>${t.isTransfer?'<p class="m-empty">Transferências e pagamentos de fatura não podem ser editados. Exclua e lance novamente.</p>':`<button class="m-btn" onclick="fEdit('${t.id}')">${ic('pen')} Editar</button><div style="height:8px"></div>`}<button class="m-btn r" onclick="dTx('${t.id}')">${ic('trash')} Excluir</button>`)};
 function delOne(u,t){if(t.accountId){const a=acc(u,t.accountId);if(a)a.balance=r2((+a.balance)+(+t.amount))}const i=u.transactions.indexOf(t);if(i>=0)u.transactions.splice(i,1)}
 window.dTx=id=>{const u=U(),t=u.transactions.find(x=>x.id===id);if(!t)return;
- if(t.installmentGroupId&&t.installments>1)return sheet('Excluir parcela',`<p style="font-size:14px">Compra parcelada (${t.installmentNumber}/${t.installments}). O que excluir?</p><button class="m-btn r" onclick="xTx('${id}','one')">Somente esta parcela</button><div style="height:8px"></div><button class="m-btn r" onclick="xTx('${id}','from')">Esta e todas as seguintes</button><div style="height:8px"></div><button class="m-btn s" onclick="mClose()">Cancelar</button>`);
- if(!confirm(t.isTransfer?'Excluir esta transferência (as duas pontas)?':'Excluir este lançamento?'))return;xTx(id,'one')};
+ if(gidOf(t)&&nTot(t)>1)return sheet('Excluir parcela',`<p style="font-size:14px">Compra parcelada (${nIdx(t)}/${nTot(t)}). O que excluir?</p><button class="m-btn r" onclick="xTx('${id}','one')">Somente esta parcela</button><div style="height:8px"></div><button class="m-btn r" onclick="xTx('${id}','from')">Esta e todas as seguintes</button><div style="height:8px"></div><button class="m-btn s" onclick="mClose()">Cancelar</button>`);
+ if(!confirm(t.isTransfer?'Excluir este lançamento de transferência (as duas pontas)?':'Excluir este lançamento?'))return;xTx(id,'one')};
 window.xTx=(id,scope)=>{const u=U(),t=u.transactions.find(x=>x.id===id);if(!t)return;let T=[t];
- if(scope==='from'&&t.installmentGroupId)T=grpOf(u,t).filter(x=>x.installmentNumber>=t.installmentNumber);
+ if(scope==='from'&&gidOf(t))T=grpOf(u,t).filter(x=>nIdx(x)>=nIdx(t));
  if(t.isTransfer&&t.transferId)T=u.transactions.filter(x=>x.transferId===t.transferId);
+ if(t.isInvoicePayment){u.transactions.forEach(x=>{if(String(x.paymentTxId)===String(t.id)){x.isPaidInvoice=false;delete x.paymentTxId;delete x.paidAt}})}
  T.forEach(x=>delOne(u,x));close();commit()};
 window.fSchE=id=>{const s=U().schedules.find(x=>x.id===id);if(!s)return;sheet('Editar agendamento',`<label>Descrição</label><input id="eD" value="${esc(s.description)}"><label>Valor</label><input id="eV" inputmode="decimal" value="${String(s.amount).replace('.',',')}"><label>Vencimento</label><input id="eT" type="date" value="${s.dueDate}"><div style="height:14px"></div><button class="m-btn" onclick="sSchE('${s.id}')">Salvar</button>`)};
 window.sSchE=id=>{const s=U().schedules.find(x=>x.id===id),d=g('eD').value.trim(),v=num(g('eV').value),t=g('eT').value;if(!s)return;if(!d||!(v>0)||!t)return alert('Preencha todos os campos.');s.description=d;if(s.baseDescription!==undefined)s.baseDescription=baseD(d);s.amount=v;s.dueDate=t;close();commit()};
-window.vSch=id=>{const u=U(),s=u.schedules.find(x=>x.id===id);if(!s)return;sheet(esc(s.description),`<div class="m-card"><div style="font-size:22px;font-weight:800">${R(s.amount)}</div><small style="color:var(--mut)">Vence ${s.dueDate}</small></div><label>${s.type==='PAYABLE'?'Pagar com a conta':'Receber na conta'}</label><select id="zA">${u.accounts.map(a=>`<option value="${a.id}">${esc(a.name)} (${esc(a.currency||'BRL')})</option>`).join('')}</select><label>Data</label><input id="zT" type="date" value="${td()}"><div style="height:14px"></div><button class="m-btn" onclick="sSet('${s.id}')">${s.type==='PAYABLE'?'Marcar como pago':'Marcar como recebido'}</button><div style="height:8px"></div><button class="m-btn s" onclick="fSchE('${s.id}')">${ic('pen')} Editar</button><div style="height:8px"></div><button class="m-btn r" onclick="dSch('${s.id}')">Excluir</button>`)};
-window.mYm=m=>{S.ym=m;render()};
-window.mOpen=(k,id)=>{const u=U(),o=k==='card'?card(u,id):acc(u,id);S.q='';S.cb='';S.sub={[k]:id,t:o?o.name:'',back:1};render()};
+window.vSch=id=>{const u=U(),s=u.schedules.find(x=>x.id===id);if(!s)return;sheet(esc(s.description),`<div class="m-card"><div style="font-size:22px;font-weight:800">${R(s.amount)}</div><small style="color:var(--mut)">Vence ${s.dueDate}</small></div><label>${s.type==='PAYABLE'?'Pagar com a conta':'Receber na conta'}</label><select id="zA">${u.accounts.map(a=>`<option value="${a.id}">${esc(a.name)} (${esc(a.currency||'BRL')})</option>`).join('')}</select><label>Data</label><input id="zT" type="date" value="${td()}"><div style="height:14px"></div><button class="m-btn" onclick="sSet('${s.id}')">${s.type==='PAYABLE'?'Marcar como pago':'Marcar como recebido'}</button><div style="height:8px"></div><button class="m-btn s" onclick="fSchE('${s.id}')">${ic('pen')} Editar</button><div style="height:8px"></div><button class="m-btn r" onclick="dSch('${s.id}')">${ic('trash')} Excluir</button>`)};
 /* ---------- boot ---------- */
 if(localStorage.getItem('fc_dark_mode')==='1'||(localStorage.getItem('fc_dark_mode')===null&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark');
 document.addEventListener('visibilitychange',()=>{if(!KEY())return;if(document.visibilityState==='hidden'){if(S.dirty)flush()}else if(!S.dirty&&!S.saving)load(true).then(ok=>ok&&render())});
@@ -6331,217 +6422,6 @@ window.addEventListener('DOMContentLoaded',async()=>{
 })();
 </script>
 
-
-
-<style id="fc-v242-mobile-only">
-/* v2.42 Pro — ajustes exclusivos da interface mobile */
-html.fc-m #mApp{height:100dvh;min-height:100dvh}
-html.fc-m .m-body{overscroll-behavior:contain;padding-bottom:calc(env(safe-area-inset-bottom) + 22px)}
-html.fc-m .m-card{box-shadow:0 2px 8px rgba(20,35,59,.045)}
-html.fc-m .m-it,html.fc-m .m-row{min-height:58px}
-html.fc-m .m-btn,html.fc-m .m-nav button,html.fc-m .m-ib{touch-action:manipulation}
-html.fc-m .m-sh{max-height:94dvh;padding-bottom:calc(env(safe-area-inset-bottom) + 20px);overscroll-behavior:contain}
-html.fc-m .m-sh input,html.fc-m .m-sh select,html.fc-m .m-sh textarea{min-height:46px;font-size:16px}
-html.fc-m .m-sh button{min-height:44px}
-html.fc-m body>div[id$="Modal"]:not(.hidden),html.fc-m body>div[id$="Modal"].flex{
-  align-items:flex-end!important;justify-content:center!important;padding:0!important;
-  padding-top:env(safe-area-inset-top)!important;z-index:120!important;overflow-y:auto!important;
-}
-html.fc-m body>div[id$="Modal"]:not(.hidden)>div,
-html.fc-m body>div[id$="Modal"].flex>div{
-  width:100%!important;max-width:none!important;max-height:94dvh!important;overflow-y:auto!important;
-  border-radius:22px 22px 0 0!important;padding:18px 16px calc(env(safe-area-inset-bottom) + 20px)!important;
-  margin:auto 0 0!important;
-}
-html.fc-m body>div[id$="Modal"] input,html.fc-m body>div[id$="Modal"] select,
-html.fc-m body>div[id$="Modal"] textarea{font-size:16px!important;min-height:44px}
-html.fc-m body>div[id$="Modal"] button{touch-action:manipulation}
-html.fc-m #fcImportModal>div,html.fc-m #tpPreviewModal>div{max-height:96dvh!important}
-html.fc-m .m-command{display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px;border-bottom:1px solid var(--bd);text-align:left;min-height:54px}
-html.fc-m .m-command i{width:24px;text-align:center;color:var(--pri);font-size:17px}
-html.fc-m .m-command b{display:block;font-size:13px}
-html.fc-m .m-command small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
-html.fc-m .m-command:active{background:var(--bd)}
-html.fc-m .m-cgroup{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);padding:14px 8px 5px}
-html.fc-m .m-command-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0}
-html.fc-m .m-command-tile{border:1px solid var(--bd)!important;background:var(--card)!important;border-radius:13px;padding:12px!important;min-height:76px;text-align:left}
-html.fc-m .m-command-tile i{display:block;color:var(--pri);font-size:18px;margin-bottom:7px}
-html.fc-m .m-command-tile b{font-size:12px;line-height:1.25}
-@media(min-width:600px){html.fc-m .m-sh{max-width:560px;margin:0 auto 12px;border-radius:22px}}
-</style>
-<script id="fc-v242-mobile-only">
-(()=>{'use strict';
-if(!window.FC_MOBILE)return;
-const $=id=>document.getElementById(id);
-const money=n=>'R$ '+(Number(n)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const token=()=>sessionStorage.getItem('fc_key');
-function bridge(){
-  let db=null;try{db=JSON.parse(localStorage.getItem('fincontrol_db_v205')||localStorage.getItem('fincontrol_db')||'null')}catch(_){}
-  if(!db||!db.financialData)return false;
-  window.DB=db;
-  let sess=null;try{sess=JSON.parse(sessionStorage.getItem('fc_sess')||'null')}catch(_){}
-  window.FC_SESSION=sess;
-  const email=sess&&sess.user&&sess.user.email;
-  window.CURRENT_USER=(db.users||[]).find(x=>String(x.email||'').toLowerCase()===String(email||'').toLowerCase())||(db.users||[])[0]||null;
-  return !!window.CURRENT_USER;
-}
-const oldSave=window.saveDataToFile;
-window.saveDataToFile=async function(){
-  if(!bridge()&& !window.DB)return false;
-  const db=window.DB,body=JSON.stringify(db,null,2);
-  try{localStorage.setItem('fincontrol_db_v205',body);localStorage.setItem('fincontrol_db',body)}catch(_){}
-  try{
-    const headers={Authorization:'Bearer '+token(),'Content-Type':'application/json'};
-    const get=await fetch('/api/db?t='+Date.now(),{cache:'no-store',headers:{Authorization:'Bearer '+token()}});
-    if(get.status===401||get.status===402)throw new Error('Sessão expirada ou licença inválida.');
-    if(!get.ok)throw new Error('Não foi possível consultar a versão atual do banco.');
-    const current=await get.json(),content=btoa(unescape(encodeURIComponent(body)));
-    const put=await fetch('/api/db',{method:'PUT',headers,body:JSON.stringify({message:'FinControl v2.42 Pro: atualização mobile',content,sha:current.sha})});
-    if(!put.ok)throw new Error('Falha ao gravar no banco em nuvem (HTTP '+put.status+').');
-    try{await window.mSync?.()}catch(_){}
-    return true;
-  }catch(e){console.error(e);alert(e.message||'Falha ao sincronizar.');return false}
-};
-const originalDrawer=window.mDrawer;
-function commandSheet(){
- const groups=[
- ['Lançamentos e contas',[
-  ['Novo lançamento','plus-circle','Criar despesa ou receita',()=>window.openModal('newTxModal')],
-  ['Transferir entre contas','right-left','Movimentar entre contas correntes',()=>window.openModal('transferModal')],
-  ['Conta bancária','building-columns','Cadastrar uma nova conta',()=>window.openModal('newAccountModal')],
-  ['Ajustar saldo','scale-balanced','Escolher conta e registrar ajuste',()=>window.__fc242Pick('acc','adjust')],
-  ['Editar conta','pen-to-square','Editar nome, banco e moeda da conta',()=>window.__fc242Pick('acc','edit')],
-  ['Excluir conta','trash-can','Excluir conta conforme validações do sistema',()=>window.__fc242Pick('acc','delete')],
-  ['Transferir conta ↔ investimento','arrow-right-arrow-left','Transferência sem classificar como receita/despesa',()=>window.fcOpenCrossTransfer226?.()],
-  ['Importar extrato','file-import','Importar OFX, QIF ou CSV com conferência',()=>window.openModal('fcImportModal')]
- ]],
- ['Agendamentos e investimentos',[
-  ['Novo agendamento','calendar-plus','Conta a pagar ou receber',()=>window.openModal('newScheduleModal')],
-  ['Novo CDB','chart-line','Cadastrar aplicação',()=>window.openModal('newCdbModal')],
-  ['Resgatar investimento','money-bill-transfer','Transferir investimento para uma conta',()=>window.openInvestmentTransferFC?.()],
-  ['Editar investimento','pen-to-square','Escolher aplicação para editar',()=>window.__fc242Pick('inv','edit')],
-  ['Aporte / rendimento','sack-dollar','Registrar aporte ou rendimento no CDB',()=>window.__fc242Pick('inv','aporte')],
-  ['Excluir investimento','trash-can','Escolher aplicação para excluir',()=>window.__fc242Pick('inv','delete')],
-  ['Resgatar CDB','money-bill-transfer','Escolher aplicação para transferir',()=>window.__fc242Pick('inv','resgate')],
-  ['Pagar fatura','credit-card','Abrir cartões e faturas',()=>window.mGo('card')]
- ]],
- ['Cartões e terceiros',[
-  ['Importar / exportar faturas','right-left','Formato compatível com DJC Card Invoices',()=>window.fcStdOpen?.()],
-  ['Configurar cartão','credit-card','Editar fechamento, vencimento e limite',()=>{if(window.ensureCardEdit)window.ensureCardEdit();window.openModal('fcCardEditModal')}],
-  ['Reembolso geral','hand-holding-dollar','Registrar recebimento de terceiros',()=>window.tpOpenGeneral?.()],
-  ['Demonstrativo de terceiros','file-pdf','Pré-visualizar compras e parcelas',()=>window.mGo('tp')]
- ]],
- ['Dados, relatórios e manutenção',[
-  ['Backup e restauração JSON','database','Exportar ou importar banco completo',()=>window.openModal('backupModal')],
-  ['Criar ponto de restauração','camera-rotate','Salvar cópia antes de manutenção',()=>{bridge();window.fcCreateManualRestorePoint?.()}],
-  ['Manutenção do banco','screwdriver-wrench','Restaurar ponto ou zerar banco com confirmação',()=>window.__fc242Maintenance()],
-  ['Atualizar pontos de restauração','arrows-rotate','Recarregar a lista de cópias',()=>window.fcRefreshRestorePoints?.()],
-  ['Análises financeiras','chart-pie','Resumo de receitas, despesas e fluxo de caixa',()=>window.__fc242Analytics()],
-  ['Relatórios filtrados','filter','Filtrar lançamentos por período, conta, tipo e valor',()=>window.__fc242Report()],
-  ['Exportar CSV','file-csv','Exportar lançamentos',()=>window.exportReportToCSV?.()],
-  ['Relatório em PDF','file-pdf','PDF de análises (abra Análises primeiro)',()=>window.fcAnalyticsPdf?.()],
-  ['Manual em PDF','book-open','Manual e histórico de versões',()=>window.fcManualPdf?.()],
-  ['Sobre o FinControl','circle-info','Informações e versão',()=>window.openModal('aboutModal')]
- ]],
- ['Administração e sessão',[
-  ['Gerenciar usuários','users-gear','Criar, editar ou excluir usuários (permissão de administrador)',()=>window.openUserModal?.()],
-  ['Trocar senha','key','Alterar senha de acesso',()=>window.fPw?.(false)],
-  ['Sincronizar agora','cloud-arrow-up','Atualizar o banco em nuvem',()=>window.mSync?.()],
-  ['Sair com segurança','right-from-bracket','Salvar alterações e encerrar sessão',()=>window.mOut?.()]
- ]]
- ];
- // Stable callback table is retained in this closure; no inline code from labels.
- const all=groups.flatMap(x=>x[1]);
- let ci=0;
- const app=document.getElementById('mApp'),ov=document.createElement('div');ov.className='m-ov';ov.id='mOv';
- ov.innerHTML=`<div class="m-sh"><h2><span>Todos os comandos do desktop</span><button onclick="document.getElementById('mOv')?.remove()" style="font-size:22px;padding:6px 10px">✕</button></h2><p style="font-size:12px;color:var(--mut);margin:0 4px 8px">Atalhos para as operações avançadas da versão desktop, organizados para uso por toque.</p>${groups.map(([g,items])=>`<div class="m-cgroup">${g}</div>${items.map(x=>`<button class="m-command" onclick="window.__fc242Run(${ci++})"><i class="fa-solid fa-${x[1]}"></i><span><b>${esc(x[0])}</b><small>${esc(x[2])}</small></span></button>`).join('')}`).join('')}</div>`;
- ov.addEventListener('click',e=>{if(e.target===ov)ov.remove()});app.appendChild(ov);
- window.__fc242Actions=all.map(x=>x[3]);
-}
-window.__fc242Run=i=>{
- const fn=window.__fc242Actions&&window.__fc242Actions[i];if(!fn)return;
- try{bridge();closeMobileSheet();fn()}catch(e){console.error(e);alert('Não foi possível abrir este comando: '+(e.message||e))}
-};
-function closeMobileSheet(){const ov=$('mOv');if(ov)ov.remove()}
-window.mOpenCommands=commandSheet;
-window.__fc242Pick=(kind,action)=>{
- bridge();const u=window.getUserData?.();if(!u)return alert('Não foi possível carregar os dados do usuário.');
- const arr=kind==='acc'?(u.accounts||[]):(u.cdbInvestments||[]);
- if(!arr.length)return alert(kind==='acc'?'Nenhuma conta cadastrada.':'Nenhum investimento cadastrado.');
- const app=document.getElementById('mApp'),ov=document.createElement('div');ov.className='m-ov';ov.id='mOv';
- const title=kind==='acc'?'Escolha a conta':'Escolha o investimento';
- ov.innerHTML=`<div class="m-sh"><h2><span>${title}</span><button onclick="document.getElementById('mOv')?.remove()">✕</button></h2>${arr.map((a,i)=>`<button class="m-command" onclick="window.__fc242PickRun(${i})"><i class="fa-solid fa-${kind==='acc'?'building-columns':'chart-line'}"></i><span><b>${esc(a.name||a.description||'Investimento')}</b><small>${esc(a.bank||a.currency||'')}</small></span></button>`).join('')}</div>`;
- ov.addEventListener('click',e=>{if(e.target===ov)ov.remove()});app.appendChild(ov);
- window.__fc242PickRun=i=>{const a=arr[i];ov.remove();bridge();if(!a)return;
-  if(kind==='acc'&&action==='adjust')window.openBalanceAdjustmentFC?.(a.id);
-  else if(kind==='acc'&&action==='edit')window.openAccountEditor?.(a.id);
-  else if(kind==='acc'&&action==='delete')window.deleteAccount?.(a.id);
-  else if(kind==='inv'&&action==='edit')window.editInvestmentFC?.(a.id);
-  else if(kind==='inv'&&action==='delete')window.deleteInvestmentFC?.(a.id);
-  else if(kind==='inv'&&action==='aporte')window.fcOpenAporte?.(a.id);
-  else if(kind==='inv'&&action==='resgate')window.openInvestmentTransferFC?.(a.id);
- };
-};
-
-function toolSheet(title,content){
- const app=document.getElementById('mApp'),ov=document.createElement('div');ov.className='m-ov';ov.id='mOv';
- ov.innerHTML=`<div class="m-sh"><h2><span>${esc(title)}</span><button onclick="document.getElementById('mOv')?.remove()">✕</button></h2>${content}</div>`;
- ov.addEventListener('click',e=>{if(e.target===ov)ov.remove()});app.appendChild(ov);return ov;
-}
-window.__fc242Analytics=()=>{
- bridge();const u=window.getUserData?.();if(!u)return;
- const now=new Date(),ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0'),list=(u.transactions||[]).filter(t=>String(t.date||t.purchaseDate||'').slice(0,7)===ym&&!t.isTransfer);
- const inc=list.filter(t=>Number(t.amount)<0).reduce((a,t)=>a-Math.abs(Number(t.amount)||0),0);
- const out=list.filter(t=>Number(t.amount)>0).reduce((a,t)=>a+Number(t.amount||0),0);
- const cats={};list.filter(t=>Number(t.amount)>0).forEach(t=>{const c=t.category||t.description||'Outros';cats[c]=(cats[c]||0)+Number(t.amount||0)});
- const max=Math.max(1,...Object.values(cats));
- toolSheet('Análises financeiras',`<div class="m-grid"><div class="m-card"><small style="color:var(--mut)">Entradas no mês</small><b class="pos" style="font-size:18px">${money(inc)}</b></div><div class="m-card"><small style="color:var(--mut)">Saídas no mês</small><b class="neg" style="font-size:18px">${money(out)}</b></div></div><div class="m-card"><small style="color:var(--mut)">Resultado líquido · ${ym}</small><b style="font-size:24px">${money(inc-out)}</b><div class="m-bar"><i style="width:${Math.min(100,inc/(inc+out||1)*100)}%"></i></div></div><div class="m-cgroup">Distribuição das saídas por descrição/categoria</div>${Object.entries(cats).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([n,v])=>`<div style="padding:8px 2px;border-bottom:1px solid var(--bd)"><div style="display:flex;justify-content:space-between;gap:8px;font-size:12px"><b>${esc(n)}</b><b>${money(v)}</b></div><div class="m-bar"><i style="width:${v/max*100}%"></i></div></div>`).join('')||'<div class="m-empty">Sem despesas neste mês.</div>'}`);
-};
-window.__fc242Report=()=>{
- bridge();const u=window.getUserData?.();if(!u)return;
- const accounts=(u.accounts||[]),today=new Date(),ym=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0'),todayStr=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
- const ov=toolSheet('Relatórios com filtros',`<label>Data inicial</label><input id="r242From" type="date" value="${ym}-01"><label>Data final</label><input id="r242To" type="date" value="${todayStr}"><label>Descrição</label><input id="r242Q" type="search" placeholder="Buscar lançamento"><label>Conta / cartão</label><select id="r242Src"><option value="">Todas as origens</option>${accounts.map(a=>`<option value="acc_${esc(a.id)}">${esc(a.name)}</option>`).join('')}${(u.cards||[]).map(c=>`<option value="card_${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select><label>Tipo</label><select id="r242Type"><option value="">Todos</option><option value="OUT">Saídas</option><option value="IN">Entradas</option></select><div class="m-grid"><div><label>Valor mínimo</label><input id="r242Min" type="number" min="0" step=".01"></div><div><label>Valor máximo</label><input id="r242Max" type="number" min="0" step=".01"></div></div><button class="m-btn" style="margin-top:12px" onclick="window.__fc242RenderReport()">Aplicar filtros</button><div id="r242Results" style="margin-top:12px"></div><button class="m-btn s" style="margin-top:8px" onclick="window.__fc242ExportReport()">Exportar resultado CSV</button>`);
- window.__fc242ReportData=[];
- window.__fc242RenderReport=()=>{
-  const from=document.getElementById('r242From').value,to=document.getElementById('r242To').value,q=document.getElementById('r242Q').value.toLowerCase(),src=document.getElementById('r242Src').value,type=document.getElementById('r242Type').value,min=Number(document.getElementById('r242Min').value)||0,max=Number(document.getElementById('r242Max').value)||Infinity;
-  const list=(u.transactions||[]).filter(t=>{const d=t.date||t.purchaseDate||'',v=Math.abs(Number(t.amount)||0),s=t.cardId?'card_'+t.cardId:t.accountId?'acc_'+t.accountId:'';return (!from||d>=from)&&(!to||d<=to)&&(!q||String(t.description||'').toLowerCase().includes(q))&&(!src||src===s)&&(!type||(type==='OUT'?Number(t.amount)>0:Number(t.amount)<0))&&v>=min&&v<=max}).sort((a,b)=>String(b.date||b.purchaseDate).localeCompare(String(a.date||a.purchaseDate)));
-  window.__fc242ReportData=list;
-  document.getElementById('r242Results').innerHTML=`<div class="m-sm"><div><small>Registros</small><b>${list.length}</b></div><div><small>Saldo líquido</small><b>${money(list.reduce((n,t)=>n-(Number(t.amount)||0),0))}</b></div></div>`+list.slice(0,250).map(t=>`<div class="m-it"><div class="t"><small>${esc(t.date||t.purchaseDate||'')}</small><b>${esc(t.description||'Sem descrição')}</b></div><div class="r"><b class="${Number(t.amount)>0?'neg':'pos'}">${money(Math.abs(Number(t.amount)||0))}</b></div></div>`).join('')+(list.length>250?'<p class="m-empty">Exibindo os primeiros 250 resultados. O CSV inclui todos.</p>':'');
- };
- window.__fc242ExportReport=()=>{
-  const list=window.__fc242ReportData||[];if(!list.length)return alert('Não há resultados para exportar.');
-  const rows=[['Data','Descrição','Valor','Tipo','Conta/Cartão'],...list.map(t=>{const a=(u.accounts||[]).find(x=>x.id===t.accountId),c=(u.cards||[]).find(x=>x.id===t.cardId);return [t.date||t.purchaseDate||'',t.description||'',Number(t.amount)||0,Number(t.amount)>0?'Saída':'Entrada',(a||c||{}).name||'']})];
-  const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='FinControl_relatorio_mobile.csv';a.click();URL.revokeObjectURL(a.href);
- };
-};
-window.__fc242Maintenance=()=>{
- bridge();const pts=(()=>{try{return JSON.parse(localStorage.getItem('fincontrol_v214_restore_points')||'[]')}catch(_){return []}})();
- const html=`<p style="font-size:12px;color:var(--mut)">Crie uma cópia antes de qualquer manutenção. A restauração substitui os dados atuais.</p><button class="m-btn" onclick="window.fcCreateManualRestorePoint?.()">Criar ponto de restauração</button><label>Restaurar ponto salvo</label><select id="fc242RestoreSel">${pts.slice().reverse().map(p=>`<option value="${esc(p.id)}">${esc(new Date(p.createdAt).toLocaleString('pt-BR'))} · ${esc(p.label||'Ponto de restauração')}</option>`).join('')}</select><button class="m-btn s" style="margin-top:8px" onclick="window.__fc242Restore()">Restaurar ponto selecionado</button><div style="height:14px"></div><button class="m-btn r" onclick="if(confirm('ATENÇÃO: deseja zerar o banco de dados? Esta ação é irreversível sem uma cópia de restauração.')){window.fcCreateResetPointAndClear?.()}">Zerar banco de dados</button>`;
- toolSheet('Manutenção do banco de dados',html);
-};
-window.__fc242Restore=()=>{
- const sel=document.getElementById('fc242RestoreSel');if(!sel||!sel.value)return alert('Não há ponto de restauração selecionado.');
- let pts=[];try{pts=JSON.parse(localStorage.getItem('fincontrol_v214_restore_points')||'[]')}catch(_){}
- const p=pts.find(x=>String(x.id)===String(sel.value));if(!p||!p.db)return alert('O ponto selecionado não foi encontrado ou está incompleto.');
- if(!confirm('Restaurar este ponto? Os dados atuais serão substituídos.'))return;
- window.DB=p.db;window.saveDataToFile?.().then(()=>location.reload());
-};
-if(typeof originalDrawer==='function'){
- window.mDrawer=function(){originalDrawer();setTimeout(()=>{
-   const dr=document.querySelector('#mOv .m-dr');if(!dr||dr.querySelector('[data-v242-commands]'))return;
-   const b=document.createElement('button');b.className='m-row';b.setAttribute('data-v242-commands','1');
-   b.innerHTML='<span style="width:28px;text-align:center;color:var(--pri)"><i class="fa-solid fa-table-cells-large"></i></span><div class="t"><b>Todos os comandos do desktop</b><small style="color:var(--mut)">Ferramentas, importação, relatórios e administração</small></div>';
-   b.onclick=()=>{closeMobileSheet();commandSheet()};dr.appendChild(b);
- },0)};
-}
-const oldLogin=window.mLogin;
-if(typeof oldLogin==='function')window.mLogin=async function(){const r=await oldLogin.apply(this,arguments);setTimeout(bridge,50);return r};
-document.addEventListener('DOMContentLoaded',()=>{setTimeout(bridge,100)});
-const oldMGo=window.mGo;
-if(typeof oldMGo==='function')window.mGo=function(t){const r=oldMGo.apply(this,arguments);setTimeout(bridge,0);return r};
-})();
-</script>
 
 </body>
 </html>
