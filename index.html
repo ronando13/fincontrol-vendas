@@ -14,7 +14,7 @@
   var ua=navigator.userAgent||'',phone=/iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|Opera Mini/i.test(ua)||(!/iPad|Macintosh/.test(ua)&&(navigator.maxTouchPoints||0)>1&&Math.min(screen.width,screen.height)<=500);
   window.FC_MOBILE=v?v==='mobile':phone;if(window.FC_MOBILE)document.documentElement.classList.add('fc-m');})();
   </script>
-  <title>FinControl v2.43 Pro</title>
+  <title>FinControl v2.44 Pro</title>
   <meta name="description" content="Sistema completo de gestão financeira no estilo clássico Microsoft Money Plus com navegação superior e persistência em fincontrol_bd_203.json.">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -167,7 +167,7 @@
         <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 mb-3 text-2xl shadow-sm">
           <i class="fa-solid fa-vault"></i>
         </div>
-        <h1 class="text-xl font-extrabold tracking-tight text-slate-800 dark:text-white ml-1">FinControl <span class="text-indigo-600 dark:text-indigo-400">v2.43 Pro</span></h1>
+        <h1 class="text-xl font-extrabold tracking-tight text-slate-800 dark:text-white ml-1">FinControl <span class="text-indigo-600 dark:text-indigo-400">v2.44 Pro</span></h1>
         <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Sincronizado em nuvem</p>
       </div>
 
@@ -199,7 +199,7 @@
           <div class="w-4 h-4 rounded-full bg-white/25 border border-white/40 flex items-center justify-center text-[10px] shadow-xs">
             <i class="fa-solid fa-coins text-amber-200"></i>
           </div>
-          <span class="text-xs font-semibold tracking-wide drop-shadow-xs">FinControl v2.43 Pro</span>
+          <span class="text-xs font-semibold tracking-wide drop-shadow-xs">FinControl v2.44 Pro</span>
           <span class="text-[10px] text-blue-100 bg-blue-900/60 px-2 py-0.5 rounded border border-blue-400/40 hidden sm:inline-block">
             <i class="fa-solid fa-database text-amber-300 mr-1"></i>BD: Banco pessoal (GitHub Conectado)
           </span>
@@ -267,7 +267,7 @@
             <div class="hidden group-hover:block group-focus-within:block absolute right-0 top-full bg-white border border-[#8faecf] shadow-lg rounded-xs py-1 w-60 z-50 text-slate-800 text-xs">
               <a href="javascript:void(0)" onclick="openModal('backupModal')" class="block px-3 py-1 hover:bg-[#3399ff] hover:text-white"><span>Backup e Importação JSON</span></a>
               <a href="javascript:void(0)" onclick="exportReportToCSV()" class="block px-3 py-1 hover:bg-[#3399ff] hover:text-white"><span>Exportar CSV</span></a>
-              <a href="javascript:void(0)" onclick="openModal('aboutModal')" class="block px-3 py-1 hover:bg-[#3399ff] hover:text-white"><span>Sobre o FinControl v2.43 Pro</span></a>
+              <a href="javascript:void(0)" onclick="openModal('aboutModal')" class="block px-3 py-1 hover:bg-[#3399ff] hover:text-white"><span>Sobre o FinControl v2.44 Pro</span></a>
               <div class="border-t border-slate-200 my-1"></div>
               <a href="javascript:void(0)" onclick="logout()" class="block px-3 py-1 hover:bg-rose-600 hover:text-white"><span>Sair</span></a>
             </div>
@@ -319,7 +319,7 @@
             
             <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-[#c8ddf2] gap-3">
               <div>
-                <h1 class="text-2xl font-bold text-[#143e74] tracking-tight">Meu Dinheiro <span class="text-xs font-normal text-[#486b99]">(FinControl v2.43 Pro)</span></h1>
+                <h1 class="text-2xl font-bold text-[#143e74] tracking-tight">Meu Dinheiro <span class="text-xs font-normal text-[#486b99]">(FinControl v2.44 Pro)</span></h1>
                 <div class="flex items-center gap-2 mt-1.5 text-xs">
                   <span class="font-bold text-[#143e74]">Escolha uma tarefa:</span>
                   <select id="msMoneyTaskSelect" class="border border-[#7fa8d5] bg-white px-2 py-1 text-xs text-[#143e74] rounded-xs shadow-inner focus:outline-none">
@@ -466,6 +466,16 @@
                   </div>
                   <div class="p-2.5 space-y-2">
                     <div id="msMoneySpendingTrackerCards" class="space-y-1.5 max-h-52 overflow-y-auto divide-y divide-[#f2f7fc]"></div>
+                  </div>
+                </div>
+
+                <div class="ms-widget border border-[#94b9df] bg-white shadow-2xs">
+                  <div class="ms-widget-header flex items-center justify-between px-2.5 py-1 bg-gradient-to-b from-[#dceaf8] via-[#bdd7f3] to-[#a4c6eb] border-b border-[#7fa8d5] text-[#0f3869] font-bold text-xs">
+                    <span>Resumo dos Cartões e Metas</span>
+                    <button class="text-[#21528b] hover:text-[#0b284e] text-xs font-mono" onclick="fcCardAnalysis()" title="Abrir a análise completa na aba Análises"><i class="fa-solid fa-chart-line text-[10px]"></i></button>
+                  </div>
+                  <div class="p-2.5 space-y-2">
+                    <div id="fcHomeCardSum" class="max-h-96 overflow-y-auto"></div>
                   </div>
                 </div>
 
@@ -984,7 +994,7 @@
   <div id="aboutModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-xl w-full p-6 shadow-2xl text-slate-700 dark:text-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
-        <h3 class="text-base font-extrabold">FinControl <span class="text-indigo-500">v2.43 Pro</span></h3>
+        <h3 class="text-base font-extrabold">FinControl <span class="text-indigo-500">v2.44 Pro</span></h3>
         <button onclick="closeModal('aboutModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <p class="text-xs opacity-80 leading-relaxed">
@@ -2539,7 +2549,7 @@
           if (doc.me) col(TPM + 24, 'TOTAL DAS COMPRAS', doc.total, '#0f172a', true); else { col(TPM + 24, 'TOTAL DAS COMPRAS', doc.total, '#0f172a'); col(TPM + 360, 'JÁ REEMBOLSADO', doc.paid, '#059669'); col(TPM + 680, 'VALOR A PAGAR', doc.pend, doc.pend > 0.005 ? '#dc2626' : '#059669', true); }
         }
       });
-      g.font = `18px ${F}`; g.fillStyle = '#94a3b8'; g.textAlign = 'left'; g.fillText('Gerado pelo FinControl v2.43 Pro', TPM, H - 28);
+      g.font = `18px ${F}`; g.fillStyle = '#94a3b8'; g.textAlign = 'left'; g.fillText('Gerado pelo FinControl v2.44 Pro', TPM, H - 28);
       if (total > 1) { g.textAlign = 'right'; g.fillText(`Página ${idx + 1} de ${total}`, TPW - TPM, H - 28); }
       return c;
     }
@@ -2859,6 +2869,7 @@
       $('txPaymentSource').addEventListener('change', e => $('txInstWrap').classList.toggle('hidden', !e.target.value.startsWith('card_')));
       $('aboutModal').firstElementChild.classList.add('max-h-[85vh]', 'overflow-y-auto');
       $('aboutModal').firstElementChild.insertAdjacentHTML('beforeend', `<div class="border-t border-slate-200 dark:border-slate-700 pt-3 space-y-3"><h4 class="text-xs font-extrabold uppercase tracking-wide"><i class="fa-solid fa-clock-rotate-left text-indigo-500"></i> Registro de alterações</h4>
+        <div class="text-xs space-y-1"><div class="font-bold">v2.44 Pro</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Início: novo bloco “Resumo dos Cartões e Metas” com situação de cada cartão (meta de gasto, limite, fechamento/vencimento, pontos) e a sugestão de qual cartão usar para atingir as metas</li></ul></div>
         <div class="text-xs space-y-1"><div class="font-bold">v2.43 Pro</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Cartões: novos campos de benefícios (gasto mínimo, período, pontos por real/dólar, bônus, valor do milheiro e benefícios) e botão “Análise de cartões”, que gera na aba Análises a seção Benefícios dos cartões (metas, melhores datas de compra, limites, pontuação e melhor cartão para cada compra)</li></ul></div>
         <div class="text-xs space-y-1"><div class="font-bold">v2.42 Pro</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Cartões: filtro Conferir/Conferido, Marcar todos/Limpar, lista zebrada, botão Compra vermelho, Marcar como paga leva a Agendamentos e fontes mais legíveis</li></ul></div>
         <div class="text-xs space-y-1"><div class="font-bold">v2.41 Pro</div><ul class="list-disc pl-5 space-y-0.5 opacity-80"><li>Mobile: faturas dos cartões como no desktop (pagar/reabrir), Terceiros com demonstrativo e QR Pix, filtros do Extrato, investimentos (aporte, resgate, transferência), baixa/estorno/exclusão de agendamentos e novos gráficos no Início</li></ul></div>
@@ -3527,7 +3538,7 @@ const FC_CARDS_SRC="";
   };
   const todayLabel = () => new Date().toLocaleDateString('pt-BR');
 
-  document.title = 'FinControl v2.43 Pro';
+  document.title = 'FinControl v2.44 Pro';
 
   // Totais diários: somente contas cuja moeda é BRL; contas USD/EUR e demais moedas ficam fora.
   function updateAccountsTotals() {
@@ -4152,7 +4163,7 @@ function openPdf(chart){
    th,td{padding:7px 8px;border-bottom:1px solid #e2e8f0;text-align:left}th{font-size:11px;text-transform:uppercase;color:#64748b}.r{text-align:right}.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
    tfoot td{font-weight:700}.foot{margin-top:22px;font-size:10px;color:#94a3b8}@media print{.bar{display:none}body{padding:0}}</style></head><body>
    <div class="bar"><span>Pré-visualização. Use “Salvar como PDF” e escolha “Salvar como PDF” como destino de impressão.</span><button onclick="window.print()">Salvar como PDF / Imprimir</button><button class="g" onclick="window.close()">Fechar</button></div>
-   <h1>${esc(title)}</h1><div class="sub">${period?esc(period)+' · ':''}Gerado em ${esc(when)}${user?' · '+esc(user):''} · FinControl v2.43 Pro</div>
+   <h1>${esc(title)}</h1><div class="sub">${period?esc(period)+' · ':''}Gerado em ${esc(when)}${user?' · '+esc(user):''} · FinControl v2.44 Pro</div>
    ${img?`<img src="${img}" alt="Gráfico">`:''}<h2>Análise</h2><ul>${a.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
    <h2>Detalhamento</h2><table><thead><tr><th>Item</th><th class="r">Valor</th><th class="r">%</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Total</td><td class="r">${R(a.total)}</td><td class="r">100,0%</td></tr></tfoot></table>
    <div class="foot">Relatório gerado pelo FinControl. Valores em reais (BRL).</div>
@@ -4786,7 +4797,7 @@ const p2=n=>String(n).padStart(2,'0');
 const ymNow=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1);};
 const addM=(ym,k)=>{let y=+ym.slice(0,4),m=+ym.slice(5,7)+k;while(m>12){m-=12;y++;}while(m<1){m+=12;y--;}return y+'-'+p2(m);};
 const mlab=ym=>{const s=new Date(+ym.slice(0,4),+ym.slice(5,7)-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});return s.charAt(0).toUpperCase()+s.slice(1);};
-const VERSION='v2.43 Pro';
+const VERSION='v2.44 Pro';
 
 // ---------- 1. Início: caixa de seleção do mês ----------
 window.fcHomeSelect=function(u,ym){
@@ -4847,6 +4858,7 @@ const oAn=window.renderAnalyticsFC;if(typeof oAn==='function'&&!oAn.__pdf){const
 
 // ---------- 3. Manual descritivo e histórico de atualizações ----------
 const CHANGELOG=[
+  {v:'v2.44 Pro',d:'06/12/2026',t:['Início: novo bloco “Resumo dos Cartões e Metas”, com o resumo de cada cartão (progresso da meta de gasto mínimo, limite disponível, fechamento, vencimento, melhor dia de compra e pontos estimados) e a sugestão de qual cartão usar para atingir as metas. O bloco tem o botão “Ver análise completa”, que abre a seção Benefícios dos cartões em Análises.','O novo bloco pode ser exibido, ocultado e reordenado em Configurações › Tela Início, como os demais.','Versão v2.44 Pro exibida em todo o aplicativo, inclusive na tela de login e na versão Mobile. Manual e histórico de versões atualizados.']},
   {v:'v2.43 Pro',d:'06/12/2026',t:['Cartões: novos campos no cadastro em “Benefícios e pontuação”: gasto mínimo exigido pelo banco (mensal, trimestral ou anual), pontos por real e por dólar (base e com meta atingida), bônus ao atingir a meta, valor do milheiro e descrição dos benefícios (sala VIP, multiplicador etc.).','Novo botão “Análise de cartões”, à esquerda de Importar / Exportar, que gera a análise e abre a aba Análises na nova seção 5, Benefícios dos cartões: progresso da meta de gasto de cada cartão, quanto falta e por dia, limite disponível, datas de fechamento e vencimento, melhor dia de compra, pontos estimados e prioridades.','Simulador “Simular compra”: informa o melhor cartão para uma compra de determinado valor, considerando limite, meta, pontos e bônus.','Versão v2.43 Pro exibida em todo o aplicativo, inclusive na tela de login e na versão Mobile. Manual e histórico de versões atualizados.']},
   {v:'v2.42 Pro',d:'05/12/2026',t:['Cartões: nova caixa de seleção “Exibir” acima dos lançamentos da fatura (Todos os lançamentos, Conferir e Conferido) e botões Marcar todos e Limpar, que aplicam o conferido a todos os lançamentos exibidos.','Cartões: lista de lançamentos da fatura em formato zebrado, para facilitar a leitura das linhas.','Cartões: botão “Compra neste cartão” agora é vermelho; “Marcar como paga” leva para Agendamentos (no mês da fatura), onde o pagamento é feito e a fatura é marcada como paga; “Reabrir fatura” continua na própria aba.','Cartões: informações abaixo de cada cartão (fatura do mês, usado/limite, fechamento/vencimento e situação) e os três cards de totais do topo com fonte maior e mais legível.','Mobile: as mesmas melhorias de Cartões (filtro Conferir/Conferido, Marcar todos/Limpar, zebrado, botão Compra vermelho, fontes maiores). No celular o pagamento da fatura continua na própria tela de Cartões.','Versão v2.42 Pro exibida em todo o aplicativo, inclusive na tela de login (removidas as indicações de build). Manual e histórico de versões atualizados.']},
   {v:'v2.41 Pro',d:'04/12/2026',t:['Versão Mobile (celular) reformulada: editar lançamentos com todos os campos (valor, descrição, data, origem, fatura, comprador, observação e conferido), excluir com pergunta em compras parceladas (somente esta parcela ou esta e as seguintes) e conferido com um toque; novo lançamento com campo Fatura, parcelas e observação.','Mobile › Cartões: consulta de faturas igual ao desktop (resumo do mês, limite usado, próximo vencimento, status Paga/Vencida/Em aberto, seletor de meses com totais, total da fatura, meus gastos, terceiros e por pessoa), com Compra neste cartão, Marcar como paga (debita a conta) e Reabrir fatura (estorna).','Mobile › Terceiros: mesmos filtros e cálculos do desktop (pessoa, cartão, fatura, vencimento por dia 5/20 ou data limite, status, período e busca), totais por fatura, geração do demonstrativo com QR Code Pix (salvar JPG/PDF e compartilhar) e cadastro/teste do Pix.','Mobile › Extrato: filtros do desktop (Mês, Todo o período e De/Até) mais tipo, origem, conferência e busca, com totais. Contas: busca, totais e transferência. Investimentos: aporte, resgate para conta corrente e transferência entre investimentos, com histórico.','Mobile › Agendamentos: filtro Mês/Geral, edição, exclusão (somente este ou toda a série), baixa (pagar/receber) e estorno ou exclusão de baixas já realizadas.','Mobile › Início: novos gráficos (gastos por origem, por comprador, maiores gastos, patrimônio e faturas por cartão), além de Saldo, Diário, Mensal e Anual.','Correção: compras parceladas criadas no celular passam a gravar também os campos de parcela usados pelo desktop (antes apareciam como “À vista” na aba Cartões).','A versão desktop não foi alterada nesta versão.','Versão v2.41 Pro exibida em todo o aplicativo. Manual e histórico de versões atualizados.']},
@@ -4879,9 +4891,9 @@ const CHANGELOG=[
  {v:'v2.14 Pro',d:'data não registrada',t:['Simplificação financeira e segurança: resumo de saldos em BRL, zeragem financeira com confirmação, backup JSON e ponto de restauração.']},
  {v:'v2.13 e anteriores',d:'data não registrada',t:['Agenda (recorrência, parcelamento, edição de séries), transferência de investimentos, cotação de contas globais, relatório com gráficos de 12 meses, salvamento ao sair, modo mobile, logos de bancos e bandeiras, extrato por período, relatórios com exportação CSV, central de usuários. Detalhes em Sobre › Registro de alterações.']}];
 const MANUAL=[
- ['Visão geral',['Esta edição é a versão v2.43 Pro; a identificação da versão é exibida de forma consistente na tela de login, no topo do aplicativo, na janela Sobre, na Ajuda e nos relatórios. O FinControl Pro é um controle financeiro pessoal que reúne contas correntes, contas internacionais, cartões de crédito, investimentos em CDB, agendamentos de contas a pagar e a receber, extrato, compras para terceiros, análises e relatórios, com vários usuários no mesmo aplicativo.','Gravação em fila: ao criar, editar ou excluir um lançamento ou informação, a alteração é guardada na cópia local do navegador e entra em uma fila. Um aviso laranja ao lado do seu nome, no topo, mostra quantas atualizações estão pendentes de gravar; clique em “Gravar” para enviar tudo de uma vez ao banco em nuvem (só então aparece a janela “atualizando”). O botão de sincronização da barra também grava. O botão Logoff (ao lado do nome) força a gravação final no servidor e só encerra a sessão após confirmação; se a gravação falhar, você permanece conectado. “Recarregar BD” avisa que pendências seriam descartadas. O indicador de gravação mostra o estado e o horário do último salvamento no servidor.','O menu superior (faixa) tem as abas Início, Contas, Agendamentos, Investimentos, Extrato, Análises, Terceiros, Relatórios, Configurações, Cartões, Globais e Ajuda. Em Configurações, personalize a ordem pelo painel “Personalizar ordem das abas”; a escolha fica salva neste navegador. O botão de tema alterna entre claro e escuro. O aviso de pendências pisca em laranja até a gravação ser confirmada.']],
+ ['Visão geral',['Esta edição é a versão v2.44 Pro; a identificação da versão é exibida de forma consistente na tela de login, no topo do aplicativo, na janela Sobre, na Ajuda e nos relatórios. O FinControl Pro é um controle financeiro pessoal que reúne contas correntes, contas internacionais, cartões de crédito, investimentos em CDB, agendamentos de contas a pagar e a receber, extrato, compras para terceiros, análises e relatórios, com vários usuários no mesmo aplicativo.','Gravação em fila: ao criar, editar ou excluir um lançamento ou informação, a alteração é guardada na cópia local do navegador e entra em uma fila. Um aviso laranja ao lado do seu nome, no topo, mostra quantas atualizações estão pendentes de gravar; clique em “Gravar” para enviar tudo de uma vez ao banco em nuvem (só então aparece a janela “atualizando”). O botão de sincronização da barra também grava. O botão Logoff (ao lado do nome) força a gravação final no servidor e só encerra a sessão após confirmação; se a gravação falhar, você permanece conectado. “Recarregar BD” avisa que pendências seriam descartadas. O indicador de gravação mostra o estado e o horário do último salvamento no servidor.','O menu superior (faixa) tem as abas Início, Contas, Agendamentos, Investimentos, Extrato, Análises, Terceiros, Relatórios, Configurações, Cartões, Globais e Ajuda. Em Configurações, personalize a ordem pelo painel “Personalizar ordem das abas”; a escolha fica salva neste navegador. O botão de tema alterna entre claro e escuro. O aviso de pendências pisca em laranja até a gravação ser confirmada.']],
  ['Acesso e usuários',['Ao entrar, o aplicativo sempre abre na aba Início, no mês atual. A sessão é encerrada por inatividade (as atualizações pendentes são gravadas antes). A tela de login informa “Sincronizado em nuvem” e não mostra a janela de atualização do banco.','Cada usuário entra com e-mail e senha e tem o próprio banco de dados, criado no primeiro acesso. Ao entrar, o aplicativo informa se a licença é vitalícia ou quantos dias restam; a mesma informação fica na barra superior e em Configurações › Minha conta, onde você altera sua senha. Se a licença expirar, o acesso é bloqueado até a renovação. Usuários, licenças e senhas temporárias são gerenciados pelo administrador na página /admin.']],
- ['Início',['Mostra o resumo do mês escolhido: saldo das contas favoritas, contas a pagar e depósitos a receber, receitas × despesas, distribuição dos gastos (cartão, débito e terceiros) e rastreador de cartões com a fatura do mês e o limite.','Seletor de mês: use a caixa de seleção (ou as setas ‹ ›) para escolher o mês; “Mês atual” volta ao mês corrente. Todo o painel acompanha o mês escolhido.','Clique em uma conta, cartão ou valor para abrir o detalhe correspondente; o seletor “Ir” abre telas de lançamento e agendamento.']],
+ ['Início',['Mostra o resumo do mês escolhido: saldo das contas favoritas, contas a pagar e depósitos a receber, receitas × despesas, distribuição dos gastos (cartão, débito e terceiros) e rastreador de cartões com a fatura do mês e o limite.','Seletor de mês: use a caixa de seleção (ou as setas ‹ ›) para escolher o mês; “Mês atual” volta ao mês corrente. Todo o painel acompanha o mês escolhido.','Clique em uma conta, cartão ou valor para abrir o detalhe correspondente; o seletor “Ir” abre telas de lançamento e agendamento.','Resumo dos Cartões e Metas: bloco da coluna da direita que lista cada cartão com o progresso do gasto mínimo, o limite disponível, as datas de fechamento e vencimento, o melhor dia de compra, os pontos estimados e a sugestão de uso (por exemplo, qual cartão usar hoje para atingir a meta antes do fechamento). Depende dos dados de “Benefícios e pontuação” do cadastro do cartão; “Ver análise completa” abre a análise na aba Análises.']],
  ['Contas',['As contas aparecem em tabela, no mesmo modelo dos cartões, com o logotipo do banco: ordem (use as setas ou clique no número para escolher a posição), conta, saldo, entradas e saídas do mês, moeda, banco e ações, mais uma linha com o total em reais. “Nova Conta” cadastra; os ícones à direita atualizam o saldo, editam (nome, banco, tipo e moeda) ou excluem a conta.','“Ajustar saldo” corrige o valor da conta sem criar lançamento no extrato.','Clique na conta para ver os lançamentos do mês dela, navegar entre meses, editar ou excluir lançamentos. “Transferir entre Contas” move dinheiro entre suas contas (não conta como receita nem despesa).']],
  ['Novo lançamento',['Escolha Saída (despesa) ou Entrada (depósito, PIX recebido). Informe descrição, valor, data e a origem: uma conta ou um cartão.','Em cartão é possível parcelar; o sistema distribui as parcelas pelos meses de fatura conforme o dia de fechamento do cartão. “Comprei para outra pessoa” marca o lançamento como de terceiro.','Valor positivo é saída (reduz o saldo) e valor negativo é entrada; a escolha Entrada/Saída faz esse sinal automaticamente.','Ao lançar uma despesa em uma conta, se o saldo não cobrir o valor, o aplicativo mostra o saldo atual e o saldo que ficaria, e você escolhe entre cancelar e lançar mesmo assim.']],
  ['Extrato & Transações',['Nos meses futuros, um quadro de saldo projetado acumula o saldo atual com as contas a pagar e a receber da Agenda vinculadas à conta (início, previsões e fim do mês). Ele não altera o saldo real e ignora agendamentos sem conta vinculada.','Lista os lançamentos do mês (ou do período escolhido). Filtros: Origem (Todas, Contas ou Cartões) e, em seguida, a conta ou o cartão desejado.','Nos cartões, o mês é o da fatura. Editar ou excluir uma parcela pergunta se vale só para ela ou para ela e as seguintes. O check de conferência destaca os lançamentos já conferidos.','“Importar extrato” lê arquivos OFX, QIF e CSV do banco, mostra uma prévia e avisa sobre possíveis duplicados antes de importar.']],
@@ -5917,8 +5929,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if(typeof oLo==='function')window.logout=function(){window.FC_DB_OK=false;window.FC_DB_BLOCK=false;return oLo.apply(this,arguments);};
 
  /* ===== 2) Início: blocos e ordem configuráveis ===== */
- const BLK={fav:['Contas Favoritas','msMoneyFavAccountsList'],bills:['Contas, faturas e depósitos','msMoneyBillsDepositsList'],cash:['Painel Empresarial & Fluxo de Caixa','msMoneyMtdRev'],rem:['Lembretes & Vencimentos','msMoneyRemindersList'],dist:['Distribuição dos Gastos','msMoneyBarCard'],trk:['Rastreador de Cartões','msMoneySpendingTrackerCards']};
- const DEF=()=>({L:['fav','bills','cash'],R:['rem','dist','trk'],hidden:[]});
+ const BLK={fav:['Contas Favoritas','msMoneyFavAccountsList'],bills:['Contas, faturas e depósitos','msMoneyBillsDepositsList'],cash:['Painel Empresarial & Fluxo de Caixa','msMoneyMtdRev'],rem:['Lembretes & Vencimentos','msMoneyRemindersList'],dist:['Distribuição dos Gastos','msMoneyBarCard'],trk:['Rastreador de Cartões','msMoneySpendingTrackerCards'],cardsum:['Resumo dos Cartões e Metas','fcHomeCardSum']};
+ const DEF=()=>({L:['fav','bills','cash'],R:['rem','dist','trk','cardsum'],hidden:[]});
  const W=id=>{const e=document.getElementById(BLK[id][1]);return e&&e.closest('.ms-widget');};
  let COLS=null;
  function cols(){if(COLS)return COLS;const a=W('fav'),b=W('rem');if(a&&b&&a.parentElement&&b.parentElement)COLS=[a.parentElement,b.parentElement];return COLS;}
@@ -6164,7 +6176,7 @@ function wAccOld(u){if(S.sub&&S.sub.acc){const a=acc(u,S.sub.acc),l=u.transactio
 function wSchOld(u){const l=u.schedules.filter(x=>x.status==='PENDING').sort((a,b)=>String(a.dueDate).localeCompare(b.dueDate));return pad(`<div class="m-card">${l.length?l.map(x=>`<button class="m-row" onclick="vSch('${x.id}')"><div class="t"><b>${esc(x.description)}</b><small>${dmy(x.dueDate)}/${String(x.dueDate).slice(0,4)} · ${x.type==='PAYABLE'?'a pagar':'a receber'}</small></div><div class="v ${x.type==='PAYABLE'?'neg':'pos'}">${R(x.amount)}</div></button>`).join(''):'<div class="m-empty">Nada pendente.</div>'}</div>`)}
 function wInvOld(u){return pad(`<div class="m-card">${u.cdbInvestments.length?u.cdbInvestments.map(x=>`<div class="m-row"><div class="t"><b>${esc(x.name||x.description||'Investimento')}</b><small>${esc(x.bank||x.institution||'')}</small></div><div class="v">${R(x.amount)}</div></div>`).join(''):'<div class="m-empty">Nenhum investimento.</div>'}</div>`)}
 function wTpOld(u){const g={};u.transactions.filter(t=>t.isThirdParty&&!t.isReimbursed&&t.amount>0).forEach(t=>{const n=t.thirdPartyName||'Sem nome';g[n]=(g[n]||0)+t.amount});const k=Object.keys(g).sort((a,b)=>g[b]-g[a]);return pad(`<div class="m-card">${k.length?k.map(n=>`<div class="m-row"><div class="t"><b>${esc(n)}</b><small>pendente de reembolso</small></div><div class="v neg">${R(g[n])}</div></div>`).join(''):'<div class="m-empty">Nada pendente com terceiros.</div>'}</div>`)}
-function wCfg(u){return pad(`<div class="m-card"><div class="m-row"><div class="t"><b>${esc(SESS.user.name||'')}</b><small>${esc(SESS.user.email||'')}</small></div></div><button class="m-row" onclick="mDark()"><div class="t"><b>${ic('moon')} Tema claro/escuro</b></div></button><button class="m-row" onclick="mSync()"><div class="t"><b>${ic('rotate')} Sincronizar agora</b></div></button><button class="m-row" onclick="fPw(false)"><div class="t"><b>${ic('key')} Trocar senha</b></div></button><button class="m-row" onclick="mDesk()"><div class="t"><b>${ic('desktop')} Usar versão desktop</b></div></button></div><button class="m-btn r" onclick="mOut()">Sair</button><p class="m-empty">FinControl v2.43 Mobile</p>`)}
+function wCfg(u){return pad(`<div class="m-card"><div class="m-row"><div class="t"><b>${esc(SESS.user.name||'')}</b><small>${esc(SESS.user.email||'')}</small></div></div><button class="m-row" onclick="mDark()"><div class="t"><b>${ic('moon')} Tema claro/escuro</b></div></button><button class="m-row" onclick="mSync()"><div class="t"><b>${ic('rotate')} Sincronizar agora</b></div></button><button class="m-row" onclick="fPw(false)"><div class="t"><b>${ic('key')} Trocar senha</b></div></button><button class="m-row" onclick="mDesk()"><div class="t"><b>${ic('desktop')} Usar versão desktop</b></div></button></div><button class="m-btn r" onclick="mOut()">Sair</button><p class="m-empty">FinControl v2.44 Mobile</p>`)}
 /* ---------- ações ---------- */
 window.mDark=()=>{document.documentElement.classList.toggle('dark');localStorage.setItem('fc_dark_mode',document.documentElement.classList.contains('dark')?'1':'0')};
 window.mSync=async()=>{if(S.dirty)await flush();else{await load(true)}render()};
@@ -6201,7 +6213,7 @@ window.sSet=id=>{const u=U(),i=u.schedules.findIndex(x=>x.id===id),s=u.schedules
 window.dSch=id=>{if(!confirm('Excluir agendamento?'))return;const u=U();u.schedules=u.schedules.filter(x=>x.id!==id);close();commit()};
 /* ---------- login ---------- */
 function renderLogin(){
- const m=S.msg;A.innerHTML=`<div class="m-login"><div class="m-card"><div style="text-align:center;margin-bottom:18px"><div style="font-size:34px;color:var(--pri)">${ic('vault')}</div><h1 style="margin:6px 0 2px;font-size:22px">FinControl</h1><small style="color:var(--mut)">v2.43 Mobile</small></div>
+ const m=S.msg;A.innerHTML=`<div class="m-login"><div class="m-card"><div style="text-align:center;margin-bottom:18px"><div style="font-size:34px;color:var(--pri)">${ic('vault')}</div><h1 style="margin:6px 0 2px;font-size:22px">FinControl</h1><small style="color:var(--mut)">v2.44 Mobile</small></div>
  <label style="font-size:12px;font-weight:700;color:var(--mut)">E-mail</label><input id="lE" type="email" autocomplete="username" autocapitalize="none" autocorrect="off" inputmode="email" style="margin:4px 0 10px"><label style="font-size:12px;font-weight:700;color:var(--mut)">Senha</label><input id="lP" type="password" autocomplete="current-password" style="margin:4px 0 16px"><button class="m-btn" id="lB" onclick="mLogin()">Entrar</button><div class="m-err" id="lX">${esc(m)}</div></div></div>`;
  ['lE','lP'].forEach(i=>document.getElementById(i).addEventListener('keydown',e=>{if(e.key==='Enter')mLogin()}))}
 window.mLogin=async()=>{
@@ -6521,11 +6533,51 @@ function section(u){const now=new Date(),rows=analyse(u,now),info=rows.filter(r=
   return`<div id="fcCardAnSec" class="space-y-4">${head}${kp}<div id="fcCardAnSim">${sim()}</div><div class="grid grid-cols-1 lg:grid-cols-2 gap-4">${cardsHtml}</div>${tbl}<p class="text-[10px] text-slate-400">Estimativas com base nos lançamentos e cadastros atuais; confira as regras de cada banco. Gasto do período considera a fatura (mês de vencimento) e, em metas trimestrais/anuais, as faturas do trimestre/ano corrente.</p></div>`;}
 function paint(){const body=$('anBody'),u=U();if(!window.__fcCardAnOn||!body||!u)return;const o=$('fcCardAnSec');if(o)o.remove();
   try{body.insertAdjacentHTML('beforeend',section(u));}catch(e){console.warn('Análise de cartões:',e);}}
+window.fcCardAn={analyse,simulate};
 window.fcCardAnSim=function(v){window.__fcAnV=v;const h=$('fcCardAnSim');if(h){h.innerHTML=sim();const i=$('fcAnSimV');if(i){i.focus();const l=i.value.length;try{i.setSelectionRange(l,l);}catch(_){}}}};
 window.fcCardAnalysis=function(){const u=U();if(!u){alert('Faça login para gerar a análise.');return;}window.__fcCardAnOn=true;
   if(typeof window.showTab==='function')window.showTab('analytics');if(typeof window.renderAnalyticsFC==='function')window.renderAnalyticsFC();paint();
   const s=$('fcCardAnSec');if(s)setTimeout(()=>s.scrollIntoView({behavior:'smooth',block:'start'}),50);};
 const o=window.renderAnalyticsFC;if(typeof o==='function'&&!o.__cardan){const w=function(){const r=o.apply(this,arguments);try{paint();}catch(_){}return r;};w.__cardan=1;Object.keys(o).forEach(k=>{w[k]=o[k];});window.renderAnalyticsFC=w;}
+})();
+</script>
+
+<script data-fc-v244="homecards">
+(()=>{'use strict';
+const $=id=>document.getElementById(id),U=()=>window.getUserData&&window.getUserData();
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const N=n=>(Number(n)||0).toLocaleString('pt-BR',{maximumFractionDigits:2});
+const p2=n=>String(n).padStart(2,'0'),brD=d=>p2(d.getDate())+'/'+p2(d.getMonth()+1);
+function render(){const el=$('fcHomeCardSum'),u=U();if(!el)return;
+  const A=window.fcCardAn;if(!u||!A){el.innerHTML='';return;}
+  const rows=A.analyse(u,new Date());
+  if(!rows.length){el.innerHTML='<div class="text-[11px] italic text-slate-400 px-1">Nenhum cartão cadastrado.</div>';return;}
+  const unmet=rows.filter(r=>r.min>0&&!r.reached&&r.dEnd>=0).sort((a,b)=>a.dEnd-b.dEnd);
+  const reached=rows.filter(r=>r.reached);
+  const pts=rows.filter(r=>!(r.min>0)&&(r.base>0||r.boost>0)).sort((a,b)=>b.base-a.base);
+  let top='';
+  if(unmet.length)top='<b>Hoje, prefira:</b> '+unmet.map((r,i)=>(i+1)+'º '+esc(r.c.name)+' (faltam '+R(r.remaining)+' até '+brD(r.endCl)+')').join(', ')+'.';
+  else if(rows.some(r=>r.hasInfo))top='<b>Metas em dia.</b> '+(reached.length?'Metas atingidas: '+reached.map(r=>esc(r.c.name)).join(', ')+'. ':'')+(pts.length?'Para o restante, use '+esc(pts[0].c.name)+' ('+N(pts[0].base)+' pt/R$).':'');
+  else top='Cadastre gasto mínimo e pontos nos cartões (aba Cartões › editar) para receber sugestões.';
+  const item=r=>{const c=r.c,pct=r.min>0?Math.min(100,Math.max(0,r.spentPer/r.min*100)):0;let sug='',cls='text-slate-500';
+    if(r.min>0&&r.reached){sug=unmet.length?'Meta atingida — prefira '+esc(unmet[0].c.name)+' nas próximas compras.':'Meta atingida — compras rendem '+N(r.boost)+' pt/R$.';cls='text-emerald-600';}
+    else if(r.min>0){if(r.dEnd<0){sug='Prazo da meta encerrado.';cls='text-rose-600';}
+      else if(!r.feasible){sug='Limite disponível ('+R(r.avail)+') não cobre o que falta ('+R(r.remaining)+').';cls='text-rose-600';}
+      else{sug='Use este cartão: faltam '+R(r.remaining)+' até '+brD(r.endCl)+(r.dEnd>0?' (≈ '+R(r.perDay)+'/dia)':' (fecha hoje)')+'.';cls='text-amber-600';}}
+    else if(r.base>0||r.boost>0)sug='Rende '+N(r.base)+' pt/R$.';
+    else sug='Sem benefícios cadastrados.';
+    return`<div class="py-1.5 space-y-0.5"><div class="flex items-center justify-between gap-2"><span class="font-bold text-[11px] truncate">${esc(c.name)}</span><span class="text-[10px] text-slate-500 whitespace-nowrap">fecha ${brD(r.closeCur)} · vence ${brD(r.dueCur)}</span></div>
+     ${r.min>0?`<div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-1.5 ${r.reached?'bg-emerald-500':'bg-[#3b78bf]'}" style="width:${pct.toFixed(0)}%"></div></div><div class="text-[10px] text-slate-500">${R(r.spentPer)} de ${R(r.min)} (${pct.toFixed(0)}%)${r.hasInfo&&(r.base||r.boost)?' · ≈ '+N(r.ptsNow)+' pts':''}</div>`:''}
+     <div class="text-[10px] text-slate-500">Limite disponível: ${r.avail==null?'—':R(r.avail)} · Melhor compra: ${brD(r.best)}</div>
+     <div class="text-[10px] font-semibold ${cls}">${sug}</div></div>`;};
+  el.innerHTML=`<div class="text-[11px] mb-1.5 p-1.5 rounded bg-[#eef5fc] border border-[#cfe0f2] text-[#143e74]">${top}</div><div class="divide-y divide-[#f2f7fc]">${rows.map(item).join('')}</div><div class="text-right pt-1"><button type="button" onclick="fcCardAnalysis()" class="text-[10px] font-bold text-[#21528b] hover:underline">Ver análise completa »</button></div>`;}
+window.fcHomeCardSumRender=render;
+const o=window.renderMsMoneyDashboard;
+if(typeof o==='function')window.renderMsMoneyDashboard=function(u){const r=o.apply(this,arguments);try{render();}catch(e){console.warn('Resumo dos cartões:',e);}return r;};
+const oa=window.renderAll;
+if(typeof oa==='function')window.renderAll=function(){const r=oa.apply(this,arguments);try{render();}catch(_){}return r;};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{try{render();}catch(_){}});else{try{render();}catch(_){}}
 })();
 </script>
 
